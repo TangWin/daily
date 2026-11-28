@@ -1,0 +1,383 @@
+{
+ "schema_version": 1,
+ "type": "idea",
+ "date": "2026-11-29",
+ "day": {
+  "sample": "样本：主清单 139（HN42 Lobsters3 Reddit48 IH20 PH26） + Reddit 深翻页抱怨 103（5300 帖） + HN 句式评论/Ask/Show 544；未使用 X 付费 API。"
+ },
+ "items": [
+  {
+   "id": "idea-2026-11-29-01",
+   "date": "2026-11-29",
+   "type": "idea",
+   "rank": 1,
+   "title": "你买的有声书和电子书随时可能下不了：一键盘点各平台已购内容，趁还能下载时用官方渠道存好，记下每本书的授权状态，并提示哪些书在别处能买到无 DRM 版本",
+   "summary": "一个「已购书库保险箱」：①连接或导入各平台的购买记录（订单邮件、书库导出），合成一份总清单，标出每本书现在能不能下载、用什么官方工具下载、文件格式和授权限制；②在平台条款允许的范围内，引导用户用官方渠道（如 AudibleSync、官方桌面应用）把还能下的书尽快存到本地或 NAS，自动整理成 Audiobookshelf、Calibre 能直接识别的目录；③监控平台的政策和帮助页面变化，下载入口要关闭时提前提醒；④为每本书查 Libro.fm、出版社直销等无 DRM 渠道，以后买书时优先推荐真正能归你的版本。",
+   "url": "https://news.ycombinator.com/item?id=50680066",
+   "tags": [
+    "个人/生活",
+    "Mac/桌面"
+   ],
+   "raw_tags": [
+    "个人/生活",
+    "Mac/桌面工具"
+   ],
+   "score": null,
+   "score_label": "潜力 None/5 · 难度 None/5",
+   "detail": {
+    "problem": "Audible 取消了已购有声书在官方 App 之外的下载选项，Kindle 此前也关掉了电子书的「下载与传输」。很多人买了几百本书才意识到自己买的只是平台内的使用许可：App 越做越难用、离线时突然提示「无权访问」、平台哪天改政策，书就可能听不了、读不了。用户既不知道自己在各个平台一共买了什么、哪些还能下载，也不知道该把下一本书买在哪里才真正归自己。",
+    "target_users": "在 Audible、Kindle、Apple Books、Google Play 图书等平台买过大量书的重度读者和听众；用 Audiobookshelf、Plex 等自建媒体库的人；视障等依赖特定播放设备的用户；想支持无 DRM 书店的读者。",
+    "quotes": [
+     {
+      "text": "Whether or not the app is good or bad, if I purchase something, I should be able to own it, period. I didn't rent it, I purchased it. Now, I should be able to download, move around, load it on another of my device if I want, and listen however I want offline.",
+      "links": [
+       {
+        "label": "HN 评论（Audible removes download option for purchased audiobooks，954 分）",
+        "url": "https://news.ycombinator.com/item?id=50680066"
+       }
+      ]
+     },
+     {
+      "text": "People are also becoming more aware of how ephemeral streamed/in-app media is now that it's been around long enough for their favorite content to go from available to not -- even for stuff they've ostensibly \"purchased\". Almost everyone has experienced that now.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50678888"
+       }
+      ]
+     },
+     {
+      "text": "I was a member for over 12 years, 367 books, and always enjoyed the service - I think a very fair price, and good customer services every time I reached out. I had recently written a script to download all my books to move them to AudioBookshelf",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50680114"
+       }
+      ]
+     },
+     {
+      "text": "it this does not surprise me at all since Kindle did the same thing for all of their books that you bought through them also. you can not download them anymore either.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50680052"
+       }
+      ]
+     },
+     {
+      "text": "I wish there was an alternative, but many of the books I want are audible exclusives.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50678838"
+       }
+      ]
+     }
+    ],
+    "existing": "Libation、OpenAudible 等第三方书库导出工具；Audiobookshelf 自建有声书服务器；Calibre 电子书管理；Libro.fm、Downpour 等提供无 DRM 下载的书店；各平台自带的书库页面",
+    "defects": "导出工具各管一个平台，要自己摸索、经常因平台改版失效，也不提醒「下载窗口快关了」；平台书库页面不告诉你哪些书已经不能下载、授权条款怎么写；没有一个地方能把多个平台的已购清单合在一起，也没人告诉你同一本书在哪家能买到无 DRM 版本",
+    "solution": "一个「已购书库保险箱」：①连接或导入各平台的购买记录（订单邮件、书库导出），合成一份总清单，标出每本书现在能不能下载、用什么官方工具下载、文件格式和授权限制；②在平台条款允许的范围内，引导用户用官方渠道（如 AudibleSync、官方桌面应用）把还能下的书尽快存到本地或 NAS，自动整理成 Audiobookshelf、Calibre 能直接识别的目录；③监控平台的政策和帮助页面变化，下载入口要关闭时提前提醒；④为每本书查 Libro.fm、出版社直销等无 DRM 渠道，以后买书时优先推荐真正能归你的版本。",
+    "mvp": "先做 Audible 和 Kindle 两个平台：解析订单邮件或书库导出生成清单，显示每本书的可下载状态和官方下载步骤，配一个政策变化提醒；再接入 Libro.fm 的书目做「无 DRM 替代」查询。一次性买断或低价年费，面向书库超过 100 本的用户。",
+    "difficulty": null,
+    "potential": null
+   }
+  },
+  {
+   "id": "idea-2026-11-29-02",
+   "date": "2026-11-29",
+   "type": "idea",
+   "rank": 2,
+   "title": "作者和开源维护者被 AI 生成的报错淹没：自动把重复的报告归到一起、先核对是否已在勘误表里，只把真正的新问题交给本人，并给提交者一个透明的处理进度",
+   "summary": "一个「报错收件箱守门员」：①统一接收邮件、表单、Issue 的报错，自动解析出位置（书名、版次、页码行号或文件、版本、函数）；②把语义相同的报告聚成一组，先比对公开勘误表和已关闭的 Issue，已知问题直接回复提交者并附链接；③对新问题做可复现性初查（代码类自动跑最小用例），按置信度排队，只把最可能是真问题的交给作者本人；④给每位提交者一个公开进度页，被判重复的可以申诉；⑤维护者确认后自动更新勘误表，形成闭环。",
+   "url": "https://news.ycombinator.com/item?id=50681471",
+   "tags": [
+    "运营/客服",
+    "开发者工具"
+   ],
+   "raw_tags": [
+    "运营/客服",
+    "开发者工具"
+   ],
+   "score": null,
+   "score_label": "潜力 None/5 · 难度 None/5",
+   "detail": {
+    "problem": "88 岁的 Knuth 宣布暂停受理《计算机程序设计艺术》的报错，因为抽查发现最近几周的报告绝大多数是别人早就提交过的重复项，他得先更新已知勘误表才能继续看。同样的事正在开源项目、漏洞赏金、律师和政府机关里发生：AI 让写报告几乎零成本，但读报告依然要人花时间，结果是真正有价值的报告被埋没，维护者只能整体关门。",
+    "target_users": "有勘误或报错收件箱的技术书作者和出版社；开源项目维护者；运营漏洞赏金计划的小公司；接收大量来信和投诉的律所、政府窗口和社区组织。",
+    "quotes": [
+     {
+      "text": "\"Random sampling indicates that the vast majority of errors that have been reported in recent weeks are repeats of issues already submitted by others.\"",
+      "links": [
+       {
+        "label": "HN 评论引用 Knuth 原文（Moratorium，534 分、363 条评论）",
+        "url": "https://news.ycombinator.com/item?id=50681471"
+       }
+      ]
+     },
+     {
+      "text": "People are just submitting errors faster than he can publish updates. I don't blame him for pausing (it's remarkable he's still doing this at all at age 88), but this could also likely be solved by using LLMs to group identical reports, and auto-rejecting ones that weren't the first, with an appeal process.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50681471"
+       }
+      ]
+     },
+     {
+      "text": "Something I am missing here, the duplicates should be easy to automate away with AI?",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50680146"
+       }
+      ]
+     },
+     {
+      "text": "I just heard a story about how government and law offices in Germany are being overrun with piles of long AI-written briefs. Talked to a lawyer and she said the same.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50682611"
+       }
+      ]
+     },
+     {
+      "text": "Knuth ran this program since 1968, over half a century this ran without too many problems. In the last few years we have repeatedly seen projects close that relied on communal goodwill.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50682184"
+       }
+      ]
+     }
+    ],
+    "existing": "GitHub Issues 的重复标记和模板；各种 AI 工单分类工具（客服场景为主）；HackerOne、Bugcrowd 的分诊服务；作者自己维护的勘误网页",
+    "defects": "重复检测只按标题文字匹配，认不出「同一个错误、不同说法」；客服类工具不理解书的页码、行号、代码版本这种结构；赏金平台的分诊服务贵，个人作者和小项目用不起；提交者看不到自己的报告是不是已经有人报过，只能反复再发",
+    "solution": "一个「报错收件箱守门员」：①统一接收邮件、表单、Issue 的报错，自动解析出位置（书名、版次、页码行号或文件、版本、函数）；②把语义相同的报告聚成一组，先比对公开勘误表和已关闭的 Issue，已知问题直接回复提交者并附链接；③对新问题做可复现性初查（代码类自动跑最小用例），按置信度排队，只把最可能是真问题的交给作者本人；④给每位提交者一个公开进度页，被判重复的可以申诉；⑤维护者确认后自动更新勘误表，形成闭环。",
+    "mvp": "先做「勘误表 + 邮箱」版本：作者上传现有勘误表（网页或表格），系统接管一个专用收件地址，自动聚类、比对、回复已知问题，每周给作者一份只含新问题的摘要。开源项目版本做成 GitHub App。个人作者免费额度，出版社和赏金计划按量收费。",
+    "difficulty": null,
+    "potential": null
+   }
+  },
+  {
+   "id": "idea-2026-11-29-03",
+   "date": "2026-11-29",
+   "type": "idea",
+   "rank": 3,
+   "title": "客服机器人说的话能不能算数：和商家 AI 助手聊到付款、退款、延期等承诺时自动存证，生成带时间和截图的记录，并一键请商家用书面方式确认",
+   "summary": "一个「客服对话存证助手」浏览器扩展和手机端：①在常见客服聊天窗口自动保存完整对话，附带页面网址、时间戳和哈希，可选第三方时间戳服务，保证事后无法篡改；②自动识别涉及金额、日期、延期、退款、免费等关键承诺的句子并高亮；③一键生成给商家的确认邮件或站内信（「贵司客服于某日答复……请书面确认」），记录对方是否回复；④纠纷时导出带时间线的证据包，附上当地消费者保护和租赁法规的申诉渠道。",
+   "url": "https://news.ycombinator.com/item?id=50673721",
+   "tags": [
+    "电商",
+    "运营/客服",
+    "支付"
+   ],
+   "raw_tags": [
+    "电商",
+    "运营/客服",
+    "支付/计费"
+   ],
+   "score": null,
+   "score_label": "潜力 None/5 · 难度 None/5",
+   "detail": {
+    "problem": "北卡一位租客通过房东的 AI 助手得到「可以延到 11 月 23 日再交欠租」的答复，结果仍被驱逐，房东方面把责任推给机器人。越来越多的房东、银行、航空公司、电商用 AI 客服处理付款安排、退款和改期，用户却很难证明机器人说过什么：聊天窗口一关记录就没了，截图不完整，也不知道该怎么让这句话变成有效的书面承诺。",
+    "target_users": "通过物业或房东在线平台沟通的租客；和银行、电信、航空、电商 AI 客服谈账单、退款、改签的普通消费者；帮人处理消费纠纷的法律援助机构和消费者组织。",
+    "quotes": [
+     {
+      "text": "It's not my responsibility to verify the automation, employment position, or any other fact about the source of communication from any company.",
+      "links": [
+       {
+        "label": "HN 评论（Woman evicted after landlord's AI assistant told her she could delay rent，217 分、178 条评论）",
+        "url": "https://news.ycombinator.com/item?id=50673721"
+       }
+      ]
+     },
+     {
+      "text": "If the bot has a giant notice, \"I am a robot, you cannot trust anything I say\" what is the recipient to do with any received information? Hope it is true? Re-ask, demanding a human?",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50674527"
+       }
+      ]
+     },
+     {
+      "text": "a world in which all support chats and support email addresses of major and minor companies are basically useless, because the company can always claim that a statement was made by AI, would be INSANELY dumb",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50675746"
+       }
+      ]
+     },
+     {
+      "text": "The chatbot told her she had until Nov 23rd to pay the back rent, but that didn't undo the eviction.",
+      "links": [
+       {
+        "label": "HN 评论（同帖，补充法院记录细节）",
+        "url": "https://news.ycombinator.com/item?id=50674582"
+       }
+      ]
+     },
+     {
+      "text": "When the LLM makes an error, that should go in the customer's favor since they have not real recourse given the power imbalance.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50674120"
+       }
+      ]
+     }
+    ],
+    "existing": "手动截图和录屏；浏览器整页保存插件；部分平台提供的「发送聊天记录到邮箱」；消费者组织的投诉模板",
+    "defects": "截图难以证明时间和完整上下文，商家可以说是伪造或断章取义；多数 AI 客服窗口不提供导出；用户不知道哪些话属于需要书面确认的关键承诺；事后找律师时证据零散，很难整理成时间线",
+    "solution": "一个「客服对话存证助手」浏览器扩展和手机端：①在常见客服聊天窗口自动保存完整对话，附带页面网址、时间戳和哈希，可选第三方时间戳服务，保证事后无法篡改；②自动识别涉及金额、日期、延期、退款、免费等关键承诺的句子并高亮；③一键生成给商家的确认邮件或站内信（「贵司客服于某日答复……请书面确认」），记录对方是否回复；④纠纷时导出带时间线的证据包，附上当地消费者保护和租赁法规的申诉渠道。",
+    "mvp": "先做 Chrome 扩展：支持 Intercom、Zendesk、Drift 等主流客服组件和几家大型物业平台，自动保存对话、标出关键承诺、生成确认邮件模板和 PDF 证据包。免费基础版，证据包导出和第三方时间戳按次或包年收费；也可卖给法律援助机构做批量版。",
+    "difficulty": null,
+    "potential": null
+   }
+  },
+  {
+   "id": "idea-2026-11-29-04",
+   "date": "2026-11-29",
+   "type": "idea",
+   "rank": 4,
+   "title": "想从 2TB iCloud 降级又不敢删照片：先把照片、iCloud 云盘和共享图库完整存到本地并逐个核对，算清删掉哪些就能换小套餐，删除前提醒会影响到家人",
+   "summary": "一个「iCloud 降级向导」：①扫描照片、iCloud 云盘、信息附件、设备备份各占多少，按「大视频、连拍、重复、截图、多年未看」分类，算出要降到 200GB 或 50GB 需要移走哪些；②把要移走的内容完整存到外置硬盘或 NAS，保留编辑、实况照片和相簿结构，逐个做哈希核对并生成清单；③删除前标出共享图库里的项目，提醒会影响谁，可选只移走自己的内容；④删除分批进行，每批都可一键恢复；⑤完成后提示在设置里切换套餐，并定期提醒把新照片归档，避免再次爆满。",
+   "url": "https://www.reddit.com/r/macapps/comments/1y4i71g/i_built_a_mac_app_to_make_it_easy_to_get_off_the/",
+   "tags": [
+    "个人/生活",
+    "支付",
+    "Mac/桌面"
+   ],
+   "raw_tags": [
+    "个人/生活",
+    "支付/计费",
+    "Mac/桌面工具"
+   ],
+   "score": null,
+   "score_label": "潜力 None/5 · 难度 None/5",
+   "detail": {
+    "problem": "很多人每月为 2TB iCloud 付费，其实空间大多被多年前的 4K 视频和连拍占着。网上的建议是「导出、核对、再删除」，但核对这一步普通人根本做不到，于是只能一直付钱。更麻烦的是共享图库：从里面删照片会让家人那边也一起消失，而现有工具没法区分哪些照片是谁加的；iCloud 云盘里的文件、信息附件又各自分散。",
+    "target_users": "订阅 200GB 或 2TB iCloud、想降级省钱的 iPhone 和 Mac 用户；和伴侣、家人共用 iCloud 共享图库的家庭；手里有外置硬盘或 NAS、但不放心自己备份的人。",
+    "quotes": [
+     {
+      "text": "I got tired of paying for 2 TB just to keep old photos, and of the \"export, check, then delete\" advice where nobody can really do the check part.",
+      "links": [
+       {
+        "label": "r/macapps（Hardcopy 作者自述，24 分）",
+        "url": "https://www.reddit.com/r/macapps/comments/1y4i71g/i_built_a_mac_app_to_make_it_easy_to_get_off_the/"
+       }
+      ]
+     },
+     {
+      "text": "Problem: Deleting old photos from iCloud means trusting a backup you can't easily check, so most people just keep paying for 2 TB.",
+      "links": [
+       {
+        "label": "r/macapps（同帖正文）",
+        "url": "https://www.reddit.com/r/macapps/comments/1y4i71g/i_built_a_mac_app_to_make_it_easy_to_get_off_the/"
+       }
+      ]
+     },
+     {
+      "text": "This hits close to home—my 2 TB plan is almost entirely old 4K videos and burst shots from years ago.",
+      "links": [
+       {
+        "label": "r/macapps 评论（同帖）",
+        "url": "https://www.reddit.com/r/macapps/comments/1y4i71g/i_built_a_mac_app_to_make_it_easy_to_get_off_the/"
+       }
+      ]
+     },
+     {
+      "text": "Apple doesn't give apps any way to see which photos are in the Shared Library or who added them, so Hardcopy treats your whole library the same. If it removes an item that's in the Shared Library, it's removed for your partner too.",
+      "links": [
+       {
+        "label": "r/macapps 评论（Hardcopy 作者回复用户提问）",
+        "url": "https://www.reddit.com/r/macapps/comments/1y4i71g/i_built_a_mac_app_to_make_it_easy_to_get_off_the/"
+       }
+      ]
+     },
+     {
+      "text": "I really need to sort through my entire libary and only have what I actually want in iCloud.",
+      "links": [
+       {
+        "label": "r/macapps 评论（同帖）",
+        "url": "https://www.reddit.com/r/macapps/comments/1y4i71g/i_built_a_mac_app_to_make_it_easy_to_get_off_the/"
+       }
+      ]
+     }
+    ],
+    "existing": "Hardcopy（照片逐张哈希核对后再删除，只限 Mac 照片库）；Parachute（备份 iCloud 照片和云盘，但从不删除）；Apple 自带的「下载原件」和隐私数据导出；Google Photos 等迁移服务",
+    "defects": "Hardcopy 不处理 iCloud 云盘和共享相簿，也认不出共享图库里哪些照片是家人加的；Parachute 不帮你腾空间，所以没法真正换小套餐；没有工具告诉你「删掉哪些就够降到 200GB」；Windows 和只有 iPhone 的用户基本没得选",
+    "solution": "一个「iCloud 降级向导」：①扫描照片、iCloud 云盘、信息附件、设备备份各占多少，按「大视频、连拍、重复、截图、多年未看」分类，算出要降到 200GB 或 50GB 需要移走哪些；②把要移走的内容完整存到外置硬盘或 NAS，保留编辑、实况照片和相簿结构，逐个做哈希核对并生成清单；③删除前标出共享图库里的项目，提醒会影响谁，可选只移走自己的内容；④删除分批进行，每批都可一键恢复；⑤完成后提示在设置里切换套餐，并定期提醒把新照片归档，避免再次爆满。",
+    "mvp": "Mac 版先支持照片和 iCloud 云盘两类：空间分析、「降到某档要移走什么」的计算、带哈希核对的导出和分批删除恢复；共享图库先做到识别并默认跳过。一次性买断，按每年省下的订阅费来定价。",
+    "difficulty": null,
+    "potential": null
+   }
+  },
+  {
+   "id": "idea-2026-11-29-05",
+   "date": "2026-11-29",
+   "type": "idea",
+   "rank": 5,
+   "title": "基金、会议截稿总是错过：自动收集你领域的投稿和申请截止日，每周一和每月初发一封像助手写的邮件，告诉你本周要交什么、下个月要准备什么、哪件事已经来不及按原计划做",
+   "summary": "一个「截止日期周报」：①按研究方向订阅会议、期刊特刊和基金来源，自动抓取并跟踪截止日及延期变化，也可以转发通知邮件或粘贴网址添加；②为每个截止日按类型倒推里程碑（如推荐信提前四周、预算提前两周）；③每周一和每月初发一封口语化的邮件：本周必须交的、未来一个月要开始准备的、按原计划已经来不及的，并给出建议；④可以把合作者加进同一个项目，邮件里写清谁负责哪一块。",
+   "url": "https://www.reddit.com/r/productivity/comments/1y6ct5o/is_there_an_app_that_can_email_me_on_mondays_and/",
+   "tags": [
+    "支付"
+   ],
+   "raw_tags": [
+    "支付/计费"
+   ],
+   "score": null,
+   "score_label": "潜力 None/5 · 难度 None/5",
+   "detail": {
+    "problem": "学者、研究生和自由职业者要同时跟踪基金申请、会议投稿、期刊特刊、奖项提名等十几个截止日期，日期分散在各个网站和邮件里，经常错过几周甚至几个月才发现。日历提醒只在当天或前一周弹出，太晚也太容易被忽略；他们想要的是一份有整体视图、按周和月汇总、读起来像人写的提醒。",
+    "target_users": "高校教师、博士后和研究生；需要申请基金和资助的科研人员、艺术家、非营利组织；投稿会议和期刊的工程师与研究员；合作写申请书的小团队。",
+    "quotes": [
+     {
+      "text": "I am tired of missing deadlines (I am in academia, so it's usually grants and conferences). I will miss deadlines by weeks, if not months.",
+      "links": [
+       {
+        "label": "r/productivity（Is there an app that can email me on Mondays and on the first of every month about upcoming deadlines?，27 条评论）",
+        "url": "https://www.reddit.com/r/productivity/comments/1y6ct5o/is_there_an_app_that_can_email_me_on_mondays_and/"
+       }
+      ]
+     },
+     {
+      "text": "I know about Google Calendar reminders, but I am looking for something more personal and offering a holistic view of what's coming up. If it sounds human, that would probably help too.",
+      "links": [
+       {
+        "label": "r/productivity（同帖正文）",
+        "url": "https://www.reddit.com/r/productivity/comments/1y6ct5o/is_there_an_app_that_can_email_me_on_mondays_and/"
+       }
+      ]
+     },
+     {
+      "text": "sounds like you need a personal newsletter from your own calendar rather than another reminder app.",
+      "links": [
+       {
+        "label": "r/productivity 评论（同帖）",
+        "url": "https://www.reddit.com/r/productivity/comments/1y6ct5o/is_there_an_app_that_can_email_me_on_mondays_and/"
+       }
+      ]
+     },
+     {
+      "text": "the human version of this is a coauthor emailing 'hey the grant thing is due this week right' and then neither of you opens the portal until it's already closed.",
+      "links": [
+       {
+        "label": "r/productivity 评论（同帖）",
+        "url": "https://www.reddit.com/r/productivity/comments/1y6ct5o/is_there_an_app_that_can_email_me_on_mondays_and/"
+       }
+      ]
+     }
+    ],
+    "existing": "Google 日历、Fastmail 日历的邮件提醒；Todoist、TickTick 等待办应用；WikiCFP、aideadlin.es 等会议截止日汇总站；用 Apps Script、快捷指令或 AI 定时任务自己拼的周报",
+    "defects": "日历只会在单个事件前提醒，没有「本周、本月、哪些在滑坡」的整体视图；截止日要自己一个个录入，会议延期、基金改期也不会自动更新；待办应用按任务提醒，不懂一份申请需要提前几周找推荐信、准备预算；自己拼的脚本要维护，合作者也看不到",
+    "solution": "一个「截止日期周报」：①按研究方向订阅会议、期刊特刊和基金来源，自动抓取并跟踪截止日及延期变化，也可以转发通知邮件或粘贴网址添加；②为每个截止日按类型倒推里程碑（如推荐信提前四周、预算提前两周）；③每周一和每月初发一封口语化的邮件：本周必须交的、未来一个月要开始准备的、按原计划已经来不及的，并给出建议；④可以把合作者加进同一个项目，邮件里写清谁负责哪一块。",
+    "mvp": "先覆盖计算机和 AI 领域：接入公开的会议截止日数据，支持转发邮件和粘贴网址添加基金截止日，每周一和每月初发一封汇总邮件，附倒推里程碑。个人免费，课题组版按人数收费。",
+    "difficulty": null,
+    "potential": null
+   }
+  }
+ ]
+}
