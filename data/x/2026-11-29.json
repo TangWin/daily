@@ -1,0 +1,45 @@
+{
+ "schema_version": 1,
+ "type": "x",
+ "date": "2026-11-29",
+ "day": {
+  "digest": "Dan Koe 发了一条个人成长观点帖：迷茫时就去建造点什么，对的方向要靠反复试错去发现。",
+  "by_source": {
+   "thedankoe": "迷茫时去建造生意、身体或技能，方向是在不断选错中找到的。"
+  },
+  "updated_at": "2026-11-29T08:30:00+09:00"
+ },
+ "items": [
+  {
+   "id": "x-2126717365765218401",
+   "date": "2026-11-29",
+   "type": "x",
+   "source": "thedankoe",
+   "post_id": "2126717365765218401",
+   "url": "https://x.com/thedankoe/status/2126717365765218401",
+   "posted_at": "2026-11-29T00:38+08:00",
+   "kind": "post",
+   "text": "If you feel lost, build something.\n\nA business. Your body. A skill set. Anything that gives you a reason to learn and focus.\n\nDon't worry about choosing the right thing, because the right thing isn't chosen, it's discovered by choosing the wrong thing, over and over, until you find the one thing you can't pull yourself away from.",
+   "article_title": null,
+   "reply_to": null,
+   "quoted": null,
+   "links": [],
+   "translation_zh": "如果你感到迷茫，就去建造点什么。\n\n一门生意。你的身体。一套技能。任何能给你一个理由去学习和专注的东西。\n\n别担心选不对，因为对的东西不是选出来的，而是通过一次又一次地选错，直到你找到那件让你欲罢不能的事，才被发现的。",
+   "analysis": {
+    "summary": "Dan Koe 建议迷茫的人去“建造”点什么——生意、身体或技能，并认为真正适合自己的方向是在反复试错中发现的，而不是一开始就选对的。",
+    "points": [
+     "感到迷茫时，去建造点东西：一门生意、自己的身体、一套技能都可以",
+     "关键是它能给你学习和专注的理由",
+     "不必纠结一开始选对方向",
+     "对的方向是通过一次次选错、直到找到让你放不下的事才发现的"
+    ],
+    "why": "这是一条个人成长类的观点帖，不含数据或具体方法；核心主张是“行动先于确定方向”，用试错代替空想。属于作者的个人观点，适合当作心态提醒来看。",
+    "tags": [
+     "个人成长",
+     "创作者经济",
+     "行动力"
+    ]
+   }
+  }
+ ]
+}
