@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "type": "oss",
+  "date": "2026-11-29",
+  "day": {},
+  "items": [
+    {
+      "id": "oss-2026-11-29-open-artifact",
+      "date": "2026-11-29",
+      "type": "oss",
+      "rank": 1,
+      "title": "Open Artifact：让任何 Coding Agent 做出能打开、能改、能评论的 PPT/原型/表格/看板",
+      "summary": "宝玉把 baoyu-design 重做成开放格式：Claude Code、Codex、Cursor、DeepSeek Harness 等写出普通文件夹，本机打开就是 Slides/Design/Sheets/Docs/Whiteboard/Data/Motion 等 9 种编辑器，评论可以一键发回 Agent。11-28 刚发布 v0.18.0 和已签名的 macOS 桌面版，近 7 天 288 次提交，Issue 往往几十分钟内修好。",
+      "url": "https://github.com/JimLiu/open-artifact",
+      "tags": [
+        "Coding Agent",
+        "MCP",
+        "开发者工具",
+        "Artifact",
+        "本地优先"
+      ],
+      "raw_tags": [],
+      "score": 742,
+      "score_label": "★ 742",
+      "detail": {
+        "status": "picked",
+        "repo": "JimLiu/open-artifact",
+        "homepage": "https://openartifact.net/",
+        "stars": 742,
+        "forks": 74,
+        "license": "Apache-2.0",
+        "language": "TypeScript",
+        "latest_release": "v0.18.0",
+        "runners_up": [],
+        "body_md": "## Open Artifact：让任何 Coding Agent 做出能打开、能改、能评论的「作品」，评论再发回 Agent\n\n**为什么今天值得试：** 宝玉（JimLiu）把原来的 baoyu-design 重做成了一套不绑定 Agent 和模型的开放格式。在 Claude Code、Codex、Cursor、Copilot、DeepSeek Harness、Pi、Hermes 里输入 `/open-artifact slides …`，Agent 写出一个普通文件夹，本机页面就把它打开成真正的编辑器：可以改标题、挪便签、留评论、导出 PPTX/PDF/XLSX/MP4，再点「Send to agent」把评论发回原来的会话。北京时间 11-28 13:25 发布的 v0.18.0 把 Design、Slides、Docs、Sheets、Whiteboard 的手工编辑能力都补全了，同一天还出了已签名的 macOS 桌面版（Apple Silicon）。现在是**本机拿 Agent 做 PPT、原型、表格、看板时**体验最完整的一个版本。\n\n- 仓库：https://github.com/JimLiu/open-artifact （官网 https://openartifact.net/）\n- 许可证：Apache-2.0；主语言 TypeScript（画布/公式/导出引擎是 Rust→WebAssembly）；742★ / 74 fork；2026-11-17 10:25 北京时间建库（前身 baoyu-design，旧地址会跳转过来）\n\n### 解决什么问题、适合谁\n\n- 平时用 Claude Code / Codex / Cursor 干活，想让 Agent 直接产出 **PPT、UI 原型、设计规范、白板、表格、数据看板、文档、短动画**，而不只是一堆 Markdown 和 HTML 的人\n- 觉得「让 Agent 改一个字也得重新生成一遍」太费劲，想**自己动手微调，再用评论让 Agent 接着改**的人\n- 在做 Agent 产品、想给自己的 App 加上 claude.ai 那种 Artifact 能力的开发者（有 Node SDK `@open-artifact/harness-kit` 和 stdio 桥）\n\n### README 里的关键能力\n\n- **9 种类型，各自是一个独立 skill：** Slides（1920×1080，演讲者备注、过渡，导出 PDF/PPTX/HTML/PNG）、Design（无限画布 + `.dc.html` 画板、可点击原型）、Design System（色板对比度检查、组件预览，可装进其他作品）、Whiteboard、Sheets（完整公式引擎、图表，导出 XLSX/CSV）、Data（CSV/JSON 或 MCP 连接器做实时看板，Sources 能看到每个数字的来源）、Docs（建议修改、版本历史，可导入 Word/PDF）、Motion（HTML/CSS/JS 场景 + 生成配乐，导出 MP4/GIF）、Page（自由 HTML 小工具，带共享数据库和上传能力）\n- **全部在本机：** 一个本地 daemon 负责托管页面和 MCP 工具（`Artifact`、`ArtifactData`、`ArtifactComments`），不用注册账号、不上传文件、不限模型；作品就是普通文件，默认放在项目里或 `~/OpenArtifact`\n- **评论回流：** 页面上的评论通过 hooks 回到拥有这个作品的 Agent 会话；支持 MCP Apps 的客户端还有 `ShowArtifact`，可以直接在对话里编辑\n- **团队可以部署：** 可以部署到局域网、自己的服务器（Docker Compose + Caddy）或 Cloudflare Worker（D1 + Durable Objects），同事登录后一起改、一起评论，Agent 也能发布上去\n- **单个类型也能单独跑：** 从源码构建后，`node artifact-types/design/scripts/cli.mjs open ./my-design --type design` 起一个本地服务，`wait` 会一直等到有人点「Send to agent」\n\n### 近期活跃证据\n\n- **Issues：** 共 26 个，只剩 1 个开放（#61，内容无意义）。维护者修得很快：#60（删除作品后 outbox ID 被复用，导致 Link 消息丢失）北京时间 11-29 00:21 提交，00:45 修复提交、00:57 回帖说明原因和回归测试；#32（Windows 上 watch 进程残留）约 40 分钟修好；#21 有人建议做独立的 Mac App，两天内就出了 Desktop 和 DMG。中、英、繁体反馈都会回复，回复里会讲清楚原因\n- **Release：** 从 v0.9.1（11-19 11:03 北京时间）到 **v0.18.0（11-28 13:25 北京时间）**一共 26 版，另外有 5 个 Desktop 版本。0.18.0 加了 Design 多选/对齐/绘图工具、Slides 元素锁定和缩放、Docs 目录和字数统计、Sheets 命名区域/保护/版本，以及 Whiteboard 跳转链接和流动箭头导出 GIF/MP4\n- **提交：** 共 363 次，近 7 天 288 次，近 24 小时 33 次，最新一次是 11-29 06:58 北京时间；JimLiu 一个人写了 333 次，另有 11 位贡献者。最近主要在修 Link/自托管的可靠性，并补上 CI、贡献指南和 Issue 模板\n\n### 快速上手\n\n1. 装好 **Node.js 22.18+**，从 Releases 下载 `open-artifact-plugins.zip`，解压到一个以后不会移动的位置\n2. 按你用的 Agent 安装插件：Claude Code 把解压目录加为 marketplace，再装 `open-artifact@open-artifact`；Codex 用 `codex plugin marketplace add`；Cursor 把 `cursor/` 复制到 `~/.cursor/plugins/local/open-artifact` 然后 Reload Window；Pi 用 `pi install npm:pi-open-artifact`\n3. 新开一个会话，试 `/open-artifact slides a 6-slide pitch for this repo`，在浏览器里改完、留评论，再点「Send to agent」。只想用编辑器不接 Agent，可以直接装 macOS Desktop（darwin-arm64 DMG）\n\n### 风险 / 注意点\n\n- **项目很新，迭代很快：** 建库不到两周就发了 26 版，文件格式和插件安装方式都可能变；升级时要替换同一路径下的解压目录，Issue 里有人反馈不先停掉 daemon 就替换会导致内存一直涨\n- **基本是一个人在维护：** 九成以上的提交来自 JimLiu，后续进度取决于作者的精力；Desktop 目前只有 Apple Silicon Mac 版\n- **本机会常驻进程：** daemon 和每个会话的 watch 进程会一直跑在后台，插件还会给 Agent 加 hooks 和 MCP 工具；自托管站点要自己处理登录和权限。另外，各家 Agent 的支持程度不一样，比如 Codex 的 ShowArtifact 卡片只能显示 https 页面，详情见 plugins/README.md\n",
+        "source_file": null,
+        "date_inferred": false
+      }
+    }
+  ]
+}
