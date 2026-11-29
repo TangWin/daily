@@ -1,0 +1,44 @@
+{
+ "schema_version": 1,
+ "type": "x",
+ "date": "2026-11-30",
+ "day": {
+  "digest": "Dan Koe 发了一条观点短帖：既然能花 4 年读不在乎的学位，就能花 1 年重新学习去打造自己的东西。",
+  "by_source": {
+   "thedankoe": "用“4 年学位 vs 1 年自我再教育”的对比，鼓励人去做自己的事。"
+  },
+  "updated_at": "2026-11-30T08:22:00+09:00"
+ },
+ "items": [
+  {
+   "id": "x-2127106889146138715",
+   "date": "2026-11-30",
+   "type": "x",
+   "source": "thedankoe",
+   "post_id": "2127106889146138715",
+   "url": "https://x.com/thedankoe/status/2127106889146138715",
+   "posted_at": "2026-11-30T02:26+08:00",
+   "kind": "post",
+   "text": "If you can spend 4 years getting a degree to do something you don't care about you can spend 1 year reeducating yourself to build your own thing.",
+   "article_title": null,
+   "reply_to": null,
+   "quoted": null,
+   "links": [],
+   "translation_zh": "如果你能花 4 年拿一个学位，去做一件你并不在乎的事，那你也能花 1 年重新学习，去打造属于你自己的东西。",
+   "analysis": {
+    "summary": "Dan Koe 认为：既然人们愿意花 4 年读一个自己并不在乎的学位，那么花 1 年重新学习、做自己的事也完全可行。",
+    "points": [
+     "把 4 年学位投入与 1 年自我再教育做对比",
+     "前者指向“自己不在乎的事”，后者指向“打造自己的东西”",
+     "鼓励把时间投入到自主学习和自己的项目上"
+    ],
+    "why": "这是作者的观点性短句，延续他一贯的“自我教育 + 做自己的事业”主张；4 年与 1 年只是修辞对比，并非数据或可验证的结论。",
+    "tags": [
+     "自我教育",
+     "个人事业",
+     "创作者经济"
+    ]
+   }
+  }
+ ]
+}
