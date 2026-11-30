@@ -1,0 +1,44 @@
+{
+ "schema_version": 1,
+ "type": "x",
+ "date": "2026-12-01",
+ "day": {
+  "digest": "今天信源只有 Dan Koe 一条新帖：他反思若能重来会先学营销、销售等商业技能，再把兴趣变成生意。",
+  "by_source": {
+   "thedankoe": "反思：兴趣变现前先学营销、销售、说服、社媒和打造 offer。"
+  },
+  "updated_at": "2026-12-01T07:24:52+08:00"
+ },
+ "items": [
+  {
+   "id": "x-2127442966318833798",
+   "date": "2026-12-01",
+   "type": "x",
+   "source": "thedankoe",
+   "post_id": "2127442966318833798",
+   "url": "https://x.com/thedankoe/status/2127442966318833798",
+   "posted_at": "2026-12-01T00:41+08:00",
+   "kind": "post",
+   "text": "If I could go back in time, I would learn:\n\n- Marketing \n- Sales \n- Persuasion \n- Social media\n- Offer creation\n\nThen turn any of my interests into a business.\n\nMy problem was that I was so focused on my interests that I forgot I needed actual people to pay me for them.",
+   "article_title": null,
+   "reply_to": null,
+   "quoted": null,
+   "links": [],
+   "translation_zh": "如果能回到过去，我会去学：\n\n- 市场营销\n- 销售\n- 说服力\n- 社交媒体\n- 打造产品/服务（offer）\n\n然后把我的任何一个兴趣变成一门生意。\n\n我的问题在于，我太专注于自己的兴趣，忘了需要有真实的人愿意为它们付钱。",
+   "analysis": {
+    "summary": "Dan Koe 说如果能重来，他会先学营销、销售、说服、社交媒体和打造 offer，再把兴趣变成生意；他反思自己过去只顾兴趣，忽略了要有人付费。",
+    "points": [
+     "他列出想补的五项技能：市场营销、销售、说服力、社交媒体、打造 offer。",
+     "思路是先掌握这些商业技能，再把任意一个兴趣做成生意。",
+     "自我反思：过去过于专注兴趣本身，忘了需要真实付费的用户。"
+    ],
+    "why": "这是作者基于个人经历的观点，不是数据结论。核心提醒是：兴趣要变成收入，离不开获客与变现能力，这与他一贯的创作者经济/一人生意主张一致。",
+    "tags": [
+     "创作者经济",
+     "一人生意",
+     "营销与销售"
+    ]
+   }
+  }
+ ]
+}
