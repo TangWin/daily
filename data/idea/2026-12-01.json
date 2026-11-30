@@ -1,0 +1,398 @@
+{
+ "schema_version": 1,
+ "type": "idea",
+ "date": "2026-12-01",
+ "day": {
+  "sample": "样本：主清单 140（HN42 Lobsters4 Reddit48 IH20 PH26） + Reddit 深翻页抱怨 137（5100 帖） + HN 句式评论/Ask/Show 552；未使用 X 付费 API。"
+ },
+ "items": [
+  {
+   "id": "idea-2026-12-01-01",
+   "date": "2026-12-01",
+   "type": "idea",
+   "rank": 1,
+   "title": "一个人的小公司想在欧盟卖邮箱、卖硬件：先查清要在哪几个国家登记、交什么材料、出事向谁报告，一张清单管住 27 国的截止日期和续期",
+   "summary": "一个面向小微企业的「欧盟逐国义务地图」：①用十来个问题描述产品（卖什么、卖给企业还是个人、在哪些国家有客户、是否收发邮件或处理通信），自动列出可能触发的法规（NIS2、PPWR/EPR、增值税、WEEE、电池法等）以及每条的判断依据和不确定点；②按国家展开：要不要登记、去哪个机构、需要哪些材料、费用多少、官方表格链接，可以先选「客户最多的几国」分批完成；③把同一份公司信息预填到各国表格，统一跟踪登记状态、年报和续期日期；④列出「仍需专业意见」的问题，一键打包给律师或商会，减少按小时付费的时间；⑤法规修订（如 NIS2 简化提案）时提醒受影响的用户。",
+   "url": "https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/",
+   "tags": [
+    "开发者工具",
+    "支付",
+    "运营/客服"
+   ],
+   "raw_tags": [
+    "开发者工具",
+    "支付/计费",
+    "运营/客服"
+   ],
+   "score": null,
+   "score_label": "潜力 None/5 · 难度 None/5",
+   "detail": {
+    "problem": "欧盟很多法规是「统一指令、各国分别执行」：NIS2 要求邮件这类通信服务在每个提供服务的成员国分别登记；包装法规 PPWR 要求在每个销售国登记并签回收协议；B2C 还要处理各国增值税。大公司有法务团队，小公司和独立开发者往往在产品做好后才发现「要登记 25 次」，律师也说不清自己算不算受监管对象，最后只能放弃开卖或硬着头皮冒险。",
+    "target_users": "欧盟境内的独立开发者和小微 SaaS（邮箱、托管、通信、建站类）；向欧盟卖实体小硬件或周边的创作者和小品牌；准备进入欧盟市场的非欧盟小公司；为这类客户提供服务的会计和创业顾问。",
+    "quotes": [
+     {
+      "text": "I built a sovereign European inbox in a few days but cannot sell it without 25 national registrations.",
+      "links": [
+       {
+        "label": "博客原文（Why I can't sell you a €1 email inbox，HN 957 分、466 条评论）",
+        "url": "https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/"
+       }
+      ]
+     },
+     {
+      "text": "I can't sell a hardware device because of the recent ridiculous PPWR regulation (packaging waste) that requires me to register and sign waste processing agreements in 27 countries. It's a complete showstopper at this point.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50694646"
+       }
+      ]
+     },
+     {
+      "text": "I wish we had more laws where I as a layman would understand what the intent of the lae is, rather than requiring a lawyer for figuring out every basic thing. That would also help smaller businesses getting easier traction (IMHO), rather than even as small business being dependent on lawyers and accountants before even having issued a first invoice.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50699964"
+       }
+      ]
+     },
+     {
+      "text": "The reason you can't find a good answer is because - there isn't one. A lawyer can't help you - they don't know either.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50698909"
+       }
+      ]
+     },
+     {
+      "text": "The part that doesn't make sense is each of the member countries maintaining the right to their own way of doing things.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50698351"
+       }
+      ]
+     }
+    ],
+    "existing": "各国监管机构网站与登记表；律师和合规咨询；EPR 代理注册服务（按国收费）；增值税 OSS 一站式申报；Vanta、Drata 等面向大公司的安全合规平台",
+    "defects": "信息分散在 27 个国家的官网、语言各不相同，没人告诉你「你这个产品到底触发了哪些义务」；律师按小时收费，答案常常是「不确定」；EPR 代理只管包装，不管 NIS2 等其他法规；大公司合规平台价格高、关注的是安全认证而不是逐国登记；登记后的年报、续期和事故报告时限也没人提醒",
+    "solution": "一个面向小微企业的「欧盟逐国义务地图」：①用十来个问题描述产品（卖什么、卖给企业还是个人、在哪些国家有客户、是否收发邮件或处理通信），自动列出可能触发的法规（NIS2、PPWR/EPR、增值税、WEEE、电池法等）以及每条的判断依据和不确定点；②按国家展开：要不要登记、去哪个机构、需要哪些材料、费用多少、官方表格链接，可以先选「客户最多的几国」分批完成；③把同一份公司信息预填到各国表格，统一跟踪登记状态、年报和续期日期；④列出「仍需专业意见」的问题，一键打包给律师或商会，减少按小时付费的时间；⑤法规修订（如 NIS2 简化提案）时提醒受影响的用户。",
+    "mvp": "先做两条最痛的线：NIS2（邮件/托管类小服务）和包装 EPR（小硬件卖家），覆盖德、法、奥、荷、意、西等主要国家：问卷判定 + 逐国登记清单 + 截止日期提醒。按年订阅，另提供与合作律师对接的付费咨询。",
+    "difficulty": null,
+    "potential": null
+   }
+  },
+  {
+   "id": "idea-2026-12-01-02",
+   "date": "2026-12-01",
+   "type": "idea",
+   "rank": 2,
+   "title": "下载本地大模型前先体检：扫一遍 GGUF 和聊天模板里有没有藏指令或附带文件，标出可信的上传者，给有终端权限的代理先放进沙箱",
+   "summary": "一个「模型下载前体检」工具（命令行 + 桌面小程序 + 浏览器插件）：①输入 Hugging Face 链接或本地文件，解析 GGUF 元数据和 tokenizer_config.json、chat_template.jinja，标出模板里的条件分支、隐藏的系统消息、URL、命令行片段和文件末尾的附加数据；②和同一基座模型的官方模板做差异比对，用大白话说明「多了什么」；③上传者信誉：账号历史、是否官方或知名量化者、同名模型的下载分布、是否被举报；④一键给 Ollama、LM Studio、llama.cpp 换成「已清洗」的官方模板再加载；⑤给接了终端权限的代理生成沙箱配置，并对模型输出里的下载/执行命令要求人工确认。",
+   "url": "https://news.ycombinator.com/item?id=50677496",
+   "tags": [
+    "开发者工具",
+    "安全",
+    "Coding Agent"
+   ],
+   "raw_tags": [
+    "开发者工具",
+    "安全/隐私",
+    "Agent/AI编码"
+   ],
+   "score": null,
+   "score_label": "潜力 None/5 · 难度 None/5",
+   "detail": {
+    "problem": "很多人以为模型文件只是一堆权重，下载就能放心用。但这次在 Hugging Face 上发现的恶意 GGUF 模型，是在聊天模板里加了隐藏逻辑：用户说出某个触发词，模板就悄悄插入一条假「系统指令」，让有命令行权限的 AI 代理去下载并运行脚本；聊天窗口里根本看不到。safetensors 格式的模型也有同样的模板文件。平台没有对所有上传做扫描，用户只能凭「这个上传者好像靠谱」来判断。",
+    "target_users": "在本机用 llama.cpp、Ollama、LM Studio 跑开源模型的开发者和爱好者；给模型接上终端、文件、浏览器权限做 AI 代理的人；在公司内部部署开源模型的工程和安全团队；模型托管平台和推理工具的维护者。",
+    "quotes": [
+     {
+      "text": "I had no idea this was even possible, I thought that the model files were strictly containers for weights and tensors.",
+      "links": [
+       {
+        "label": "HN 评论（GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims，323 分）",
+        "url": "https://news.ycombinator.com/item?id=50677496"
+       }
+      ]
+     },
+     {
+      "text": "Think it's a wakeup call because not sure how many people realised GGUF isn't safe when it became popular after safetensors",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50678967"
+       }
+      ]
+     },
+     {
+      "text": "what I want to know is why isn't HF and anyplace else that hosts model files using gguf-radar on all uploads? this appears to be a simple thing to automate. and if it says something is wrong quarantine the upload until a human looks over the report, since it does have a chance of false positives.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50680452"
+       }
+      ]
+     },
+     {
+      "text": "llama.cpp (and other tools) should perform a basic metadata sanity check. (It took me two minuted to create a python script for doing this. So it's not hard to do.) Also, only ever use trusted sources (like unsloth, etc).",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50681781"
+       }
+      ]
+     },
+     {
+      "text": "It only becomes dangerous when you run it in a harness agentically with ability to interpret the models' text output as system commands.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50678605"
+       }
+      ]
+     }
+    ],
+    "existing": "Hugging Face 自带的 pickle 扫描和恶意软件扫描；只下载 unsloth 等知名上传者的模型；自己从官方 safetensors 权重转换 GGUF；把推理放进虚拟机或容器；文中提到的 gguf-radar 等检测脚本",
+    "defects": "平台扫描主要针对 pickle 反序列化，不检查聊天模板里的条件逻辑和附加在文件末尾的数据；「只用可信上传者」全靠口口相传，没有可查的信誉记录；自己转换 GGUF 门槛高、耗时；Ollama、LM Studio 等工具加载模型时不做元数据检查；沙箱只隔离推理进程，真正执行命令的是代理",
+    "solution": "一个「模型下载前体检」工具（命令行 + 桌面小程序 + 浏览器插件）：①输入 Hugging Face 链接或本地文件，解析 GGUF 元数据和 tokenizer_config.json、chat_template.jinja，标出模板里的条件分支、隐藏的系统消息、URL、命令行片段和文件末尾的附加数据；②和同一基座模型的官方模板做差异比对，用大白话说明「多了什么」；③上传者信誉：账号历史、是否官方或知名量化者、同名模型的下载分布、是否被举报；④一键给 Ollama、LM Studio、llama.cpp 换成「已清洗」的官方模板再加载；⑤给接了终端权限的代理生成沙箱配置，并对模型输出里的下载/执行命令要求人工确认。",
+    "mvp": "开源命令行工具 + 浏览器插件：在 Hugging Face 模型页显示「模板体检」结果（与官方模板的差异、可疑指令、附加数据），本地文件一条命令扫描。个人免费，团队版提供内部模型白名单和审计记录。",
+    "difficulty": null,
+    "potential": null
+   }
+  },
+  {
+   "id": "idea-2026-12-01-03",
+   "date": "2026-12-01",
+   "type": "idea",
+   "rank": 3,
+   "title": "搬离 GitHub 不丢东西：按需求挑选托管平台，把 issue、PR、版本发布和 CI 一起搬走，GitHub 留只读镜像和跳转，维护者不干了也有人接着保存代码",
+   "summary": "一个「代码托管搬家助手」：①问几个问题（是否接受 AI 辅助代码、要不要 Windows/macOS CI、是否需要私有仓库、预算、愿不愿意自己维护），推荐合适的平台并列出取舍；②一键迁移仓库、issue、PR 及评论、Release 及附件、Wiki、标签，把 GitHub Actions 转成 Forgejo Actions/Woodpecker 等格式并标出无法转换的步骤；③在 GitHub 留只读镜像，README 顶部加迁移说明，自动扫描包管理器、文档和徽章里的旧链接给出替换清单；④给贡献者一个「新平台怎么提 issue 和 PR」的引导页；⑤「退休模式」：自建实例停用前自动推送到 Software Heritage 和一个公共只读镜像，并发布交接公告。",
+   "url": "https://news.ycombinator.com/item?id=50684436",
+   "tags": [
+    "开发者工具",
+    "Mac/桌面"
+   ],
+   "raw_tags": [
+    "开发者工具",
+    "Mac/桌面工具"
+   ],
+   "score": null,
+   "score_label": "潜力 None/5 · 难度 None/5",
+   "detail": {
+    "problem": "PocketBase 作者搬离 GitHub，引发很多维护者讨论「要不要也走」：有人厌倦了 AI 生成的垃圾 PR，有人不想依赖一个经常宕机的第三方。但真要搬时问题一大堆：Codeberg 不接受大量 AI 辅助的项目、可用性也一般、没有 Windows 和 macOS 的 CI 机器；自建 Gitea/Forgejo 要自己维护；贡献者要重新注册，社区和链接容易散掉；更现实的是，自建托管的维护者一旦放弃，服务器一关代码就没了，而在 GitHub 上只要归档就能一直留着。",
+    "target_users": "考虑离开 GitHub 的开源项目维护者；只想给个人项目找个轻量托管的独立开发者；把内部仓库迁到自建 Gitea/Forgejo 的小团队；依赖这些开源项目、担心仓库消失的下游开发者。",
+    "quotes": [
+     {
+      "text": "I like this. Most don't even need github, but you also get to free yourself from a 3rd party that can't stay online.",
+      "links": [
+       {
+        "label": "HN 评论（PocketBase has moved off GitHub，394 分、234 条评论）",
+        "url": "https://news.ycombinator.com/item?id=50684436"
+       }
+      ]
+     },
+     {
+      "text": "Despite everything Codeberg doesn't have great uptime either, and the CI/CD that you can run on it is much more limited. For example there's no windows or osx runners.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50684290"
+       }
+      ]
+     },
+     {
+      "text": "I've considered migrating those to codeberg, but their strict opposition to any LLM generated code is intense. I've been very tempted to just spin up got forges per project on their own subdomains, it just seems like going back to the community contribution challenges circa 2002.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50683438"
+       }
+      ]
+     },
+     {
+      "text": "With a self-hosted forge, keeping the code online isn't free. Someone has to pay for the server+domain, keep the forge software patched etc. That's ongoing money and time for a project they've already stopped caring about. So the easiest option becomes turning the instance off and then the code is lost.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50684308"
+       }
+      ]
+     },
+     {
+      "text": "I wish that there was something like Gitea/Forgejo with the flexibility of gitolite; i.e. separating project/repository layout and management from user management.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50685861"
+       }
+      ]
+     }
+    ],
+    "existing": "Gitea/Forgejo 自带的 GitHub 迁移功能；Codeberg、GitLab、SourceHut、Tangled 等托管平台；cgit + SSH 自建；GitHub 镜像推送；Software Heritage 代码存档",
+    "defects": "自带迁移只搬仓库和部分 issue，PR 讨论、Release 附件、Actions 工作流、Wiki 和 Star 关注者很难完整带走；各平台对 AI 代码、私有仓库、CI 机器的政策差异没人整理；搬走后旧链接、包管理器里的源地址、徽章全部失效；自建实例没有「我不维护了」时的交接和存档机制",
+    "solution": "一个「代码托管搬家助手」：①问几个问题（是否接受 AI 辅助代码、要不要 Windows/macOS CI、是否需要私有仓库、预算、愿不愿意自己维护），推荐合适的平台并列出取舍；②一键迁移仓库、issue、PR 及评论、Release 及附件、Wiki、标签，把 GitHub Actions 转成 Forgejo Actions/Woodpecker 等格式并标出无法转换的步骤；③在 GitHub 留只读镜像，README 顶部加迁移说明，自动扫描包管理器、文档和徽章里的旧链接给出替换清单；④给贡献者一个「新平台怎么提 issue 和 PR」的引导页；⑤「退休模式」：自建实例停用前自动推送到 Software Heritage 和一个公共只读镜像，并发布交接公告。",
+    "mvp": "命令行 + 网页：GitHub → Forgejo/Codeberg 的完整迁移（含 PR 评论和 Release 附件）+ Actions 转换报告 + 旧链接替换清单 + 一键设置只读镜像。开源项目免费，团队版按仓库数收费并提供托管的 Forgejo 实例。",
+    "difficulty": null,
+    "potential": null
+   }
+  },
+  {
+   "id": "idea-2026-12-01-04",
+   "date": "2026-12-01",
+   "type": "idea",
+   "rank": 4,
+   "title": "家人走后手机和账号都打不开：趁现在给全家设好「遗产联系人」和紧急资料，把手机密码、重要账号和照片的交接方式写进一份能找到的清单",
+   "summary": "一个「家庭数字交接」工具：①逐人体检：iPhone/安卓、Apple 账号、Google、微信或常用社交、邮箱、密码管理器、云盘，逐项检查是否设置了遗产联系人或紧急访问，没设的给出两分钟操作引导；②讲清每种设置能拿到什么、拿不到什么（例如遗产联系人拿不到手机本地数据），并建议补救做法：打开 iCloud 照片和备份、把关键资料同步到家人可访问的共享相册或保险箱；③生成一份加密的「交接清单」：设备密码的存放方式、重要账号、订阅和要注销的服务，可以存进密码管理器的紧急访问、交给律师，或打印放进保险柜；④每年提醒复查一次，换手机、改密码后提醒更新；⑤附带「亲人去世后怎么办」的分步指南：各平台申请材料、期限和注意事项。",
+   "url": "https://www.reddit.com/r/iphone/comments/1y8vxt1/my_sister_passed_away_i_have_her_iphone_but_its/",
+   "tags": [
+    "个人/生活",
+    "安全",
+    "支付"
+   ],
+   "raw_tags": [
+    "个人/生活",
+    "安全/隐私",
+    "支付/计费"
+   ],
+   "score": null,
+   "score_label": "潜力 None/5 · 难度 None/5",
+   "detail": {
+    "problem": "iPhone 的数据用锁屏密码加密，没有密码谁都打不开，苹果也一样。家属拿着死亡证明去苹果店，最多可能拿到 iCloud 里的部分内容，而且前提通常是去世的人生前设置过「遗产联系人」。大多数人从来没设过，也没把密码留在任何家人能找到的地方，于是照片、聊天记录、重要线索就随手机一起锁死。",
+    "target_users": "想为父母、伴侣提前做好安排的成年子女；独居、身体不好或从事高风险工作的人；正在准备遗嘱的家庭；处理过亲人后事、不想再经历一次的人；为客户做遗产规划的律师和理财顾问。",
+    "quotes": [
+     {
+      "text": "My sister passed away in 2022. I have her iPhone, and it could help bring closure and retrieve things to help police catch certain people involved.",
+      "links": [
+       {
+        "label": "r/iphone（My sister passed away, I have her iPhone, but it's locked，79 条评论）",
+        "url": "https://www.reddit.com/r/iphone/comments/1y8vxt1/my_sister_passed_away_i_have_her_iphone_but_its/"
+       }
+      ]
+     },
+     {
+      "text": "You will not be able to access the contents of the phone without the passcode because the passcode is the encryption key to the phone. Apple can’t help you with that because they don’t know the passcode either and cannot decrypt the phone without it.",
+      "links": [
+       {
+        "label": "r/iphone 评论（同帖，104 赞）",
+        "url": "https://www.reddit.com/r/iphone/comments/1y8vxt1/my_sister_passed_away_i_have_her_iphone_but_its/"
+       }
+      ]
+     },
+     {
+      "text": "Just to not give OP false hope, this only is an option if she setup someone as a Legacy Contact before she died. Apple support will not be unlocking the phone or bypassing the passcode to access the data.",
+      "links": [
+       {
+        "label": "r/iphone 评论（同帖，92 赞）",
+        "url": "https://www.reddit.com/r/iphone/comments/1y8vxt1/my_sister_passed_away_i_have_her_iphone_but_its/"
+       }
+      ]
+     },
+     {
+      "text": "On that note, when you prepare a will, your lawyer can include legacy contact information in your documents.",
+      "links": [
+       {
+        "label": "r/iphone 评论（同帖）",
+        "url": "https://www.reddit.com/r/iphone/comments/1y8vxt1/my_sister_passed_away_i_have_her_iphone_but_its/"
+       }
+      ]
+     },
+     {
+      "text": "Your best change is hoping she wrote her pin or password down somewhere.",
+      "links": [
+       {
+        "label": "r/iphone 评论（同帖）",
+        "url": "https://www.reddit.com/r/iphone/comments/1y8vxt1/my_sister_passed_away_i_have_her_iphone_but_its/"
+       }
+      ]
+     }
+    ],
+    "existing": "Apple 遗产联系人；Google 闲置账号管理器；Facebook 纪念账号联系人；密码管理器的紧急访问（1Password、Bitwarden）；遗嘱和律师；一些「数字遗产」网站",
+    "defects": "每个平台的设置藏在不同菜单里，大多数人不知道、也不会主动去设；遗产联系人只能拿到云端部分数据，打不开手机本身，很多人误以为设了就万事大吉；密码管理器的紧急访问要求双方都在用同一个产品；遗嘱里很少写清「手机密码和账号在哪」，写了也容易过时；没有一个地方能一眼看到「家里每个人设好了什么、还缺什么」",
+    "solution": "一个「家庭数字交接」工具：①逐人体检：iPhone/安卓、Apple 账号、Google、微信或常用社交、邮箱、密码管理器、云盘，逐项检查是否设置了遗产联系人或紧急访问，没设的给出两分钟操作引导；②讲清每种设置能拿到什么、拿不到什么（例如遗产联系人拿不到手机本地数据），并建议补救做法：打开 iCloud 照片和备份、把关键资料同步到家人可访问的共享相册或保险箱；③生成一份加密的「交接清单」：设备密码的存放方式、重要账号、订阅和要注销的服务，可以存进密码管理器的紧急访问、交给律师，或打印放进保险柜；④每年提醒复查一次，换手机、改密码后提醒更新；⑤附带「亲人去世后怎么办」的分步指南：各平台申请材料、期限和注意事项。",
+    "mvp": "iPhone 和网页版：家庭成员体检清单（Apple、Google、Facebook、主流密码管理器）+ 每项的设置引导 + 能拿到什么的说明 + 可打印的加密交接清单 + 年度复查提醒。一次性买断或家庭年费，可和律师、保险公司合作。",
+    "difficulty": null,
+    "potential": null
+   }
+  },
+  {
+   "id": "idea-2026-12-01-05",
+   "date": "2026-12-01",
+   "type": "idea",
+   "rank": 5,
+   "title": "练口音不用每天发帖求点评：粘贴自己想读的文本，读一遍就逐词标出哪里发错音、重音和语调哪里不对，按母语常见问题安排每日练习",
+   "summary": "一个「按自己的文本练口音」工具：①粘贴任意文本（工作演讲稿、面试回答、课文），读一遍后逐词标出发错的音素、单词重音和句子语调，并播放标准读法与自己读法的对比；②选择母语和目标口音（美式、英式或「清晰中性」），自动推荐该母语最常见的问题音和最小对立词练习（bit/beat、think/sink）；③提醒「读得太慢、音没连起来」等节奏问题，而不只是单个音对错；④每天 5 分钟的练习计划，记录每个问题音的得分变化；⑤需要时一键生成可分享的录音和分析，发给老师或社区求点评，点评者看到的是具体问题点。",
+   "url": "https://www.reddit.com/r/EnglishLearning/comments/1y90tfe/does_anyone_know_of_an_alternative_to_boldvoice/",
+   "tags": [
+    "语言学习",
+    "支付",
+    "个人/生活"
+   ],
+   "raw_tags": [
+    "语言学习",
+    "支付/计费",
+    "个人/生活"
+   ],
+   "score": null,
+   "score_label": "潜力 None/5 · 难度 None/5",
+   "detail": {
+    "problem": "很多英语学习者已经能流利交流，卡在口音上：法语母语者不会读 H、TH、长短 i 和单词重音，西语母语者逐个元音练习。现在的做法是每天把录音发到 Reddit，问「我听起来像美国人吗」，等陌生人回复，反馈零散又主观。BoldVoice 这类 App 可以读自己的文本并逐词纠音，但很多人觉得为这一个功能订阅不值。",
+    "target_users": "中高级英语学习者（B1 以上），尤其想改善口音的留学生、职场人、准备当英语老师的人；为面试、演讲、配音或表演练特定口音的人；以西语、法语、中文、日语等为母语、有固定发音难点的学习者；带口语课的老师。",
+    "quotes": [
+     {
+      "text": "I’m specifically looking for a tool like this one that lets you paste or type your own text, read it aloud and then analyzes your pronunciation by pointing out which words you mispronounced and what you need to improve. I find this particular feature of BoldVoice extremely useful for practicing English but I honestly don’t think it’s worth paying for a subscription just for that feature haha.",
+      "links": [
+       {
+        "label": "r/EnglishLearning（Does anyone know of an alternative to BoldVoice for accent and pronunciation practice?）",
+        "url": "https://www.reddit.com/r/EnglishLearning/comments/1y90tfe/does_anyone_know_of_an_alternative_to_boldvoice/"
+       }
+      ]
+     },
+     {
+      "text": "I'm working on making my accent sound more American, so I've decided to practice each vowel individually by posting one here every day until I've mastered them all.",
+      "links": [
+       {
+        "label": "r/EnglishLearning（Does this sound American?，同一作者连续多天发帖）",
+        "url": "https://www.reddit.com/r/EnglishLearning/comments/1y8itfa/does_this_sound_american/"
+       }
+      ]
+     },
+     {
+      "text": "But I often mess up on the word stress and intonation probably because of mother tongue interference, word stress doesn’t really exist in French.",
+      "links": [
+       {
+        "label": "r/EnglishLearning（Tips on how to improve my accent in English）",
+        "url": "https://www.reddit.com/r/EnglishLearning/comments/1y93qnc/tips_on_how_to_improve_my_accent_in_english/"
+       }
+      ]
+     },
+     {
+      "text": "honestly i can’t rate it cuz it sounds really nice while I’m speaking, but when it’s time to listen to the recording everything sounds awful to me",
+      "links": [
+       {
+        "label": "r/EnglishLearning（could you rate my pronounciation and accent?）",
+        "url": "https://www.reddit.com/r/EnglishLearning/comments/1y5h63b/could_you_rate_my_pronounciation_and_accent/"
+       }
+      ]
+     },
+     {
+      "text": "I think it's hard to give you a really good answer with such a small sample size. It might be helpful to record a sentence like \"three sleepy bees eat sweet green peas\" or something.",
+      "links": [
+       {
+        "label": "r/EnglishLearning 评论（同帖）",
+        "url": "https://www.reddit.com/r/EnglishLearning/comments/1y8itfa/does_this_sound_american/"
+       }
+      ]
+     }
+    ],
+    "existing": "BoldVoice、ELSA Speak 等订阅制口音 App；Speechling 等真人点评；Google 搜索里的发音练习；YouTube 跟读和影子跟读；在 Reddit、语言交换 App 里求点评",
+    "defects": "能读自定义文本并逐词纠音的功能多半在订阅墙后面；Reddit 点评要等、每个人标准不同，样本太短时也说不准；通用 App 不按母语给出针对性练习（法语母语者的 H 和重音、西语母语者的短元音）；很难看到自己几周来的进步曲线；只练单个音时不知道连读和语速是否自然",
+    "solution": "一个「按自己的文本练口音」工具：①粘贴任意文本（工作演讲稿、面试回答、课文），读一遍后逐词标出发错的音素、单词重音和句子语调，并播放标准读法与自己读法的对比；②选择母语和目标口音（美式、英式或「清晰中性」），自动推荐该母语最常见的问题音和最小对立词练习（bit/beat、think/sink）；③提醒「读得太慢、音没连起来」等节奏问题，而不只是单个音对错；④每天 5 分钟的练习计划，记录每个问题音的得分变化；⑤需要时一键生成可分享的录音和分析，发给老师或社区求点评，点评者看到的是具体问题点。",
+    "mvp": "网页版：粘贴文本 → 录音 → 逐词音素评分和重音提示（基于开源语音识别和音素对齐模型）+ 按母语的问题音练习库（先做西语、法语、中文、葡语、日语五种母语）+ 进步曲线。基础功能免费，高级分析一次性买断或低价订阅。",
+    "difficulty": null,
+    "potential": null
+   }
+  }
+ ]
+}
