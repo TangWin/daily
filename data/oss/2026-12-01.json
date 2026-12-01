@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "type": "oss",
+  "date": "2026-12-01",
+  "day": {},
+  "items": [
+    {
+      "id": "oss-2026-12-01-llm.asm",
+      "date": "2026-12-01",
+      "type": "oss",
+      "rank": 1,
+      "title": "llm.asm：15 KB 纯汇编跑 Qwen3-0.6B，还能直接开机进 AI 系统",
+      "summary": "llm.asm 用零依赖的 x86-64 NASM 写完 Qwen3-0.6B 推理（15 KB）、可启动的裸机 OS（27 KB）和 Mini-GPT 训练器（34 KB），作者实测 CPU 解码比 llama.cpp Q8_0 快 18%–36% 且与 PyTorch 逐 token 一致。建库 6 天 78 次提交、17 位贡献者，12-01 凌晨刚合并十几个社区 PR。",
+      "url": "https://github.com/alesha-pro/llm.asm",
+      "tags": [
+        "模型",
+        "开发者工具",
+        "推理",
+        "汇编"
+      ],
+      "raw_tags": [],
+      "score": 4224,
+      "score_label": "★ 4224",
+      "detail": {
+        "status": "picked",
+        "repo": "alesha-pro/llm.asm",
+        "homepage": null,
+        "stars": 4224,
+        "forks": 645,
+        "license": "MIT",
+        "language": "Assembly",
+        "latest_release": null,
+        "runners_up": [],
+        "body_md": "## llm.asm：15 KB 纯汇编跑 Qwen3-0.6B，CPU 解码比 llama.cpp 快约两成，还能直接开机进 AI 系统\n\n**为什么今天值得试：** 想弄清 LLM 推理到底在 CPU 上做了什么，这是现在最直观的样本：一个 15 KB、零 libc 的静态 ELF 就能跑完整的 Qwen3-0.6B（分词、GQA、RoPE、KV-cache、采样全是手写 NASM），作者在 EPYC 7642 上测得 1–40 线程都比 llama.cpp CPU Q8_0 快 18%–36%，输出和 PyTorch 逐 token 对齐。建库 6 天，社区已经补上 AVX1/SSE2 老 CPU 构建、cgroup 线程上限、Qwen3-1.7B/4B 导出，北京时间 12-01 07:36 还在合 PR，现在上手正是问题被快速修掉的阶段。\n\n- 仓库：https://github.com/alesha-pro/llm.asm （无独立官网）\n- 许可证：MIT；主语言 Assembly（x86-64 NASM，导出脚本用 Python）；4224★ / 645 fork；2026-11-25 15:28 北京时间建库\n\n### 解决什么问题、适合谁\n它不是要替代 llama.cpp，而是把“小模型推理 + 训练”压到没有任何依赖的最小形态：可以当学习 Transformer 推理/SIMD 优化的可运行教材，也可以塞进没有操作系统、没有磁盘的环境里跑。适合做推理优化、量化内核、OS/嵌入式、内核安全的工程师，以及想亲手验证“CPU 推理瓶颈在哪”的人。\n\n### README 关键能力\n- **01 · Qwen3 推理（15.1 KB）：** 完整 Qwen3 架构，汇编里的 BPE 分词器与 HuggingFace 分词 100% 一致；`--chat` 多轮保留 KV-cache，支持 `--think`、温度/top-p 采样。`FAST_Q8=1` 用 AVX2+F16C 的 INT8×INT8 内核，峰值 126.8 tok/s（40 线程）、单线程 20.7 tok/s。\n- **02 · 裸机 OS（27.2 KB）：** 直接用 QEMU/KVM 或 U 盘启动进模型对话，74–94 ms 开机，16 vCPU 134.9 tok/s，输出和 Linux 版逐字节一致；可打 BIOS+UEFI 的 ISO（需自己构建，约 661 MiB）。\n- **03 · Mini-GPT 训练器（33.9 KB）：** 纯汇编从零训练字符级 GPT，带 80×24 盲文 TUI 实时画 loss 曲线，梯度和 PyTorch 的余弦相似度 1.0。\n- **04–06 实验项：** Ring -1 的 AMD SVM 虚拟机监控器用 MiniCPM5-2B 现场修内核崩溃、Linux 6.12 eBPF LSM 里的 INT8 RNN、以及 113 KB 的“零应用”临时 OS（12-01 02:30 北京时间新加）。\n- **生态：** 已有 Rust no_std 的 ringzero OS、AArch64 纯 A64 汇编移植（jpr5/llm.asm）基于它构建。\n\n### 近期活跃证据\n- **Release：** 还没有任何 Release 或 tag，只能从 `main` 构建；ISO 也要自己打（06 的权重和 ISO 放在 Hugging Face）。\n- **提交：** 建库 6 天共 78 次提交、17 位贡献者，作者 alesha-pro 约 45 次，其余来自社区 PR（jpr5 的分片导出和加载校验、ruledicaprio 的 AVX1 构建、qsb300 的 SSE2 构建等）。北京时间 12-01 01:15 起一口气合并十几个 PR，最近一次合并在 12-01 07:36。\n- **Issues：** Issue 26 个、开放 10 个；PR 49 个、已合并 29 个。讨论质量高：#29 有人在 Zen 4 上独立复现了字节级一致的构建和裸机对齐；#9/#10/#38 报的“线程数等于核数时吞吐暴跌”已经改成按 CPU 亲和性和 cgroup 配额自动定线程；#39 作者明确欢迎 Qwen3-4B 上游并指导拆 PR，次日就合入。\n\n### 1–3 步上手\n1. 准备支持 AVX2+FMA+F16C 的 x86-64 Linux：`sudo apt install nasm binutils && pip install numpy huggingface_hub`，然后 `git clone https://github.com/alesha-pro/llm.asm.git && cd llm.asm && make all`。\n2. 下载并导出权重：`hf download Qwen/Qwen3-0.6B config.json model.safetensors tokenizer.json --local-dir models/qwen3-0.6b-bf16`，再 `python3 scripts/export_weights.py --model-dir models/qwen3-0.6b-bf16 --out models/qwen3-0.6b-q8_0.asmbin --scale-dtype fp16`。\n3. 对话：`./build/asm-llm -m models/qwen3-0.6b-q8_0.asmbin --chat`（线程自动选择）；想试裸机版就 `make os-run MODEL=models/qwen3-0.6b-q8_0.asmbin SMP=16`。\n\n### 风险 / 注意点\n- **模型很小：** 主路径只支持 Qwen3 稠密结构，默认是 0.6B，回答质量有限；1.7B/4B 刚能导出运行，8B 以上（非共享 lm_head）、Q4 量化、MoE 还在 PR 里。只有 CPU，不用 GPU。\n- **平台限制：** 只支持 x86-64 Linux（Windows 版是社区在 #26 里手搓的，macOS 只能 `make all` 构建）；ARM 要用第三方移植。性能数字主要来自作者的 EPYC 和少数用户复现，你的机器要自己测，内存带宽和 NUMA 影响很大。\n- **实验阶段危险：** 04 是 Ring -1 虚拟机监控器、05 是内核 eBPF LSM、02/06 要从 U 盘引导，务必在虚拟机或闲置机器里试，别在主力机上直接装。\n- **其他：** 无 Release、建库不到一周，接口和文件格式（`.asmbin` v2/v3）还会变；README 里部分基准是作者自测，个别描述偏营销风格（如“beats GCC -O3”）。\n",
+        "source_file": null,
+        "date_inferred": false
+      }
+    }
+  ]
+}
