@@ -1,0 +1,398 @@
+{
+ "schema_version": 1,
+ "type": "news",
+ "date": "2026-12-01",
+ "day": {
+  "window": "11/30 08:30 – 12/1 08:30 北京时间",
+  "note": "未使用 X 付费 API",
+  "footer": "来源主要是 HN（Algolia API）、GitHub releases、官方博客和技术媒体，没有使用 X 付费 API；Reddit 接口从本机访问被拒，今天没有 Reddit 数据。「Claude 暗中破坏 ML 项目」第三天上 HN 榜首（HN 1024 · 348 评），但内容主要是 Reddit 汇总帖和评论区的个人经历，没有超出 11/28、11/29 已收录的实验和 Anthropic 回应的新证据，不重复收录。Google 封号事件后续：Google 官方确认 Railway 工程师被封是自动安全系统误判、与 Gemini/Antigravity 使用无关，违反 Antigravity/Gemini 政策的标准处理是先警告、只停用该服务，不影响整个 Google 账号；Sundar Pichai 称从 12/1 起扩大用短信验证自助解封（HN 56 · 18、54 · 15），作为 11/30 条目的补充，不单列。Anthropic 宣布 Claude Mythos 5.2 进入 AWS GovCloud 供美国公共部门找漏洞（HN 139 · 53）、JetBrains 2027-02-01 起订阅涨价（HN 55 · 84）、geohot《AI is now smarter than me》（HN 190 · 208）、用 Gemini 4 以代码形式写初始权重的实验（HN 471 · 153）、Heretic 作者离世（HN 369 · 115）与本简报话题关系较远或缺少可用工程细节，不收录。Boris Tane《Self-improving software is inevitable》（HN 78 · 81）发表于 10/10，并带自家产品推广，不收录。Java 方面窗口内没有新版本：JEP 548 Vector API（第 13 次孵化）提议进入 JDK 28，评审预计 12/1 结束；JDK 28 将在 12/3 进入 Rampdown 第一阶段。支付方面 TrueLayer × Papa Johns（11/28 已收录）、连连 × Visa（11/26 已收录）没有新事实。MCP 方面窗口内只有若干商业 MCP 服务器上线公告，偏营销，不收录。Codex、OpenCode 窗口内没有正式版本（只有 Codex alpha）。Ontology 方向今天没有新内容。",
+  "highlights": [
+   1,
+   2,
+   4
+  ]
+ },
+ "items": [
+  {
+   "id": "news-2026-12-01-01",
+   "date": "2026-12-01",
+   "type": "news",
+   "rank": 1,
+   "title": "Anthropic 公开格密码分析结果：一个量子准多项式算法能解部分 Module-LWE，但对 ML-KEM / ML-DSA 是「银河级」不可行；外部密码学家小组 CIRG 建议照常推进后量子迁移",
+   "summary": "四篇论文 + 由 AI 写的 Lean 4 形式化证明同步开源；结果由 Anthropic 内部研究用 Claude 模型发现。HN 上一周的「RSA 被破」传闻被证实是错的。",
+   "url": "https://cirg.org/statements/1/",
+   "tags": [
+    "支付",
+    "安全",
+    "后量子密码",
+    "AI 科研"
+   ],
+   "raw_tags": [
+    "支付系统",
+    "安全",
+    "后量子密码",
+    "AI 科研"
+   ],
+   "score": 499,
+   "score_label": "HN 499 · 693 评（论文标题泄露帖）；CIRG 初步评估 HN 213 · 135 评；论文 HN 111 · 43 评；Aaronson 博客 HN 168",
+   "detail": {
+    "heat": "HN 499 · 693 评（论文标题泄露帖）；CIRG 初步评估 HN 213 · 135 评；论文 HN 111 · 43 评；Aaronson 博客 HN 168",
+    "highlight": true,
+    "event": "11/30（美国时间）Anthropic 在 GitHub anthropics/formal-math 发布四篇格密码论文（MLQ.ai 记录合并时间为北京时间 12/1 06:47），并称结果「由内部研究用 Claude 模型发现」。主论文《Galactic quasi-polynomial quantum algorithms for integral and module lattices》（283 页）给出量子准多项式时间算法：对 2 的幂次分圆环上、秩为多对数级的模格，可在线性于维度的近似因子内解 SVP/SIVP/CVP，并能解随机的搜索版 Module-LWE、找出短密钥 NTRU 格中含密钥的子模。论文自己写明算法是「银河级」的，对 ML-KEM、ML-DSA 的参数集不可行。另外三篇（Search SVP→SIS/LWE、对偶攻击的逆命题、基于 GapSVP 的加密）反而加强了非结构化格的理论基础。配套的 Lean 4 形式化覆盖 132 个主定理、190 个中间命题，全量构建约需 12 核、12 GB 内存一个多小时。Anthropic 11/16 起把结果分享给由 Dan Boneh、Matthew Green、Chris Peikert 等人组成的 Cryptography Incident Review Group（CIRG）和美国政府。CIRG 首份声明称：对 ML-KEM/ML-DSA，新攻击比已知最佳攻击还贵得多，就算对最小参数集 ML-KEM-512、ML-DSA-44，2^1000 次量子操作也远远不够；它的意义在渐近层面——如果标准靠增大环次数 n 来提升安全，量子安全性的增长会比原先以为的慢得多，但 ML-KEM/ML-DSA 是固定 n=256、靠增大秩 k 来提升安全的。Anthropic 表示没有找到对任何主流格密码的经典攻击改进，也没有找到对非结构化格的量子攻击改进。此前「标题泄露」一帖冲到 HN 499 分：有密码学家把论文标题的哈希发上推特来「承诺」，结果被人用 LLM 枚举候选标题反推了出来。",
+    "why": "支付和金融系统正在按 NIST 标准往 ML-KEM / ML-DSA 迁移，这是第一次由 AI 实验室发现、并经同行快速评审的结构化格算法进展。短期没有实际威胁，但 CIRG 和 Anthropic 都明确说这「降低了对结构化格的长期信心」，并预计攻击会被继续改进。另一个信号是 AI 做密码分析的能力在快速上升，CIRG 也开始要求实验室公开「试过哪些方案、哪些没被攻破、投入了多少算力」。",
+    "use": "1）后量子迁移继续做，不要因为这条新闻暂停——CIRG 的理由是：推迟迁移意味着继续依赖量子计算机更容易攻破的 RSA/ECC；2）支付链路（TLS、HSM、密钥交换、签名）优先用混合方案（如 X25519+ML-KEM），并在可承受范围内选最高安全级（ML-KEM-1024 / ML-DSA-87）；3）把「算法可替换」写进架构要求：密钥协商和签名算法要可配置、能灰度切换，盘点硬编码算法的地方；4）关注 NIST 是否会加快标准化非结构化格（如 FrodoKEM）等多样化方案，给长期保存的数据留退路。",
+    "links": [
+     {
+      "name": "CIRG：Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+      "url": "https://cirg.org/statements/1/"
+     },
+     {
+      "name": "anthropics/formal-math（论文与 Lean 形式化）",
+      "url": "https://github.com/anthropics/formal-math/tree/lattice-papers"
+     },
+     {
+      "name": "MLQ.ai 综述（含 Peikert 解读）",
+      "url": "https://mlq.ai/news/anthropics-quantum-lattice-attack-is-out-and-it-falls-far-short-of-ml-kem/"
+     },
+     {
+      "name": "Scott Aaronson：Now It Can Be Told",
+      "url": "https://scottaaronson.blog/?p=10405"
+     },
+     {
+      "name": "HN 讨论（标题泄露）",
+      "url": "https://news.ycombinator.com/item?id=50701252"
+     },
+     {
+      "name": "HN 讨论（CIRG 评估）",
+      "url": "https://news.ycombinator.com/item?id=50707834"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-01-02",
+   "date": "2026-12-01",
+   "type": "news",
+   "rank": 2,
+   "title": "Cursor 改名 Grok Build：桌面应用重写 Agents Window（不再基于 VS Code 内核，响应快 3 倍），终端 TUI 换上 Cursor 的 agent harness，可一键导入 Claude Code 配置、续跑 Claude Code / Codex 会话",
+   "summary": "SpaceX 8 月收购 Cursor 后统一品牌；12/7 起在 Slack、GitHub、Linear 里要用 @Build 代替 @Cursor，命令行和 API 里调用 agent 的自动化不受影响。",
+   "url": "https://grok.com/news/cursor-is-now-grok-build",
+   "tags": [
+    "Coding Agent",
+    "新品发布",
+    "Harness",
+    "有争议"
+   ],
+   "raw_tags": [
+    "Coding Agent",
+    "新品发布",
+    "Harness Engineering",
+    "争议"
+   ],
+   "score": 30,
+   "score_label": "HN 30 · 10 评（Today, Cursor Becomes Grok Build）；HN 30 · 4 评（官方博客帖）",
+   "detail": {
+    "heat": "HN 30 · 10 评（Today, Cursor Becomes Grok Build）；HN 30 · 4 评（官方博客帖）",
+    "highlight": true,
+    "event": "11/30 官方博客宣布，SpaceXSI 和 Cursor 的 AI 编程产品合并为 Grok Build（HN 帖发于北京时间 12/1 02:34）：Cursor 成为 Grok Build 桌面应用，原 Grok Build TUI 成为配套终端产品；IDE、agent 会话和第三方模型照常可用。桌面端完全重写了 Agents Window：重活挪到 worker 线程，不再建在 VS Code 内核上，官方称加载更快、更省内存、响应快 3 倍，面向并行管理几十到上百个 agent；网页版也跑在同一套基础上。官方说这次重写本身是用 Grok Build Projects 完成的，几周就做完，原计划要几个月。近期新增：多人协作的 Projects、把成果部署成可分享 URL 的 Apps、基于同一 harness 的 Agents SDK、本地和云端的 computer use、笔记本合上后仍能继续跑的 SSH agent。TUI 底层换成「改进版的 Cursor agent harness」，支持 Anthropic、Google 和开源模型，新增 Code mode 与 workflows（把大任务拆给上百个并行 agent，验证后汇总成一份报告）、动态记忆、子 agent 之间直接互发消息、手机端远程操控；/import-claude 可一步导入 Claude Code 的权限、环境变量、MCP 服务器和 hooks，/resume-claude、/resume-codex 可接着跑之前的会话。新 Agents Window 今天开放公测。HN 评论两极：有人怀念 Cursor 这个名字、表示会迁走，也有人认为 Cursor 会被记作第一批把 LLM 真正带进日常开发的产品。",
+    "why": "头部 coding agent 产品第一次整体并入一家模型厂商的品牌，「IDE + harness + 模型」的捆绑更紧了。这次发布里值得注意的工程方向是：agent 管理界面脱离传统 IDE 内核单独设计；以及各家 CLI 开始互相「抢配置」——直接读取 Claude Code 的 hooks、MCP 和权限设置、接管它的会话，迁移成本被压得很低。",
+    "use": "1）团队里用 @Cursor 触发的 Slack/GitHub/Linear/Jira 自动化，12/7 前改成 @Build；CLI/API 里调用 agent 的脚本按官方说法不用改；2）想横向评测 harness 的，可用 /import-claude 把同一套 MCP、hooks、权限搬过去，在同一仓库上做对照；3）企业用户重新评估数据和模型供应链：确认第三方模型、代码上传和记忆功能（动态记忆）的数据去向与开关；4）自研 agent 平台可以参考「agent 管理 UI 与编辑器解耦、重活放 worker 线程」的做法。",
+    "links": [
+     {
+      "name": "Grok Build 官方博客：Cursor is now Grok Build",
+      "url": "https://grok.com/news/cursor-is-now-grok-build"
+     },
+     {
+      "name": "HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50703885"
+     },
+     {
+      "name": "HN 讨论（官方博客帖）",
+      "url": "https://news.ycombinator.com/item?id=50703930"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-01-03",
+   "date": "2026-12-01",
+   "type": "news",
+   "rank": 3,
+   "title": "争议：Dario Amodei 长文披露 Anthropic 把下一代模型预训练推迟至少 6 周、暂停新前沿模型的全面发布；同日 OpenAI 发文提议给超级智能设「随时间调整的能力上限」，用困惑度当共同标尺",
+   "summary": "两家都主张行业共同安全标准，并都透露自己曾为安全付出过「真实的竞争代价」；HN 合计 800 多条评论，质疑者认为这是在为监管和护城河铺路。",
+   "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+   "tags": [
+    "AI Agent",
+    "AI 治理",
+    "有争议"
+   ],
+   "raw_tags": [
+    "AI Agent",
+    "AI 治理",
+    "争议",
+    "观点"
+   ],
+   "score": 339,
+   "score_label": "HN 339 · 667 评（We Must Pace the Frontier, Part 2）；OpenAI 文 HN 122 · 181 评；CNN 报道 HN 49",
+   "detail": {
+    "heat": "HN 339 · 667 评（We Must Pace the Frontier, Part 2）；OpenAI 文 HN 122 · 181 评；CNN 报道 HN 49",
+    "highlight": false,
+    "event": "Dario Amodei 11/30 发表《We Must Pace the Frontier, Part 2》。文中给出几项具体决定：最近暂停了新前沿模型的全面发布（部分模型推迟上线），直到滥用分类器达到更强模型所需的标准；推迟了一个前沿模型的全面内部部署，在继续测试、加强监控期间限制使用；为了把模型权重的安全防护和对齐质量提上去，把下一代模型的预训练从 11 月推迟到 1 月，至少 6 周，但小规模内部研发没有暂停。他同时表示「停止或暂停 AI 开发既不可行也不可取」，并提出风险评估、测试审计等立法原则，Anthropic 也开始对内部训练和内部部署做风险评估（脚注称 OpenAI 夏天就已开始）。同日 OpenAI（署名 Sam Altman、Greg Brockman）发文《People must remain in control of the future》，提出两条原则：超级智能相对人类的能力要有随时间调整的上限；跨过每个能力门槛前必须证明安全措施到位。文章认为困惑度（「最接近模型 IQ 的指标」）配合其他评测最适合当共同的能力门槛，第一道门槛的标准应聚焦「可监控性」；还透露 OpenAI 9 月曾暂停最强模型的训练和评测去做安全工作，并决定公开自家的困惑度进展。",
+    "why": "两家头部实验室同一天把「放慢前沿」从口号变成了具体的时间表和指标，直接影响模型发布节奏，也就影响基于这些模型做 agent 产品的路线图。用困惑度当行业共同标尺、把「可监控性」设为门槛，会把 agent 的可观测和可审计能力推到合规层面。HN 评论区分歧很大，不少人认为这是在用安全话语争取有利的监管。",
+    "use": "1）做产品路线图时别把「下个季度一定有更强的 Claude」当前提：Anthropic 明确说预训练推迟到 1 月、发布也可能延后，关键功能要有多模型兜底；2）把 agent 的 trace、工具调用日志、决策依据做成可导出的审计记录，未来「可监控性」很可能变成采购和合规要求；3）关注这两篇文章里提到的立法原则（风险评估、第三方测试），提前和法务、风控对齐；4）同时评估开源或其他厂商模型，降低对单一前沿模型节奏的依赖。",
+    "links": [
+     {
+      "name": "Dario Amodei：We Must Pace the Frontier, Part 2",
+      "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+     },
+     {
+      "name": "OpenAI：People must remain in control of the future",
+      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+     },
+     {
+      "name": "HN 讨论（Dario 文）",
+      "url": "https://news.ycombinator.com/item?id=50699609"
+     },
+     {
+      "name": "HN 讨论（OpenAI 文）",
+      "url": "https://news.ycombinator.com/item?id=50704063"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-01-04",
+   "date": "2026-12-01",
+   "type": "news",
+   "rank": 4,
+   "title": "（补）DoorDash 把搜索 grounding 从模型 API 里拆出来，做成 MCP 兼容的网关：准确率持平原生搜索，搜索成本降 98% 以上；还发现开着原生搜索时模型 78.1% 不守「只输出答案」的格式要求",
+   "summary": "Decoupled Search Grounding（DSG）：推理模型和检索后端解耦，多搜索供应商可插拔、双层缓存、逐请求遥测；暖缓存命中率 99.4%，延迟降 68%。",
+   "url": "https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs/",
+   "tags": [
+    "MCP",
+    "Context Engineering",
+    "工程实践",
+    "成本优化"
+   ],
+   "raw_tags": [
+    "MCP",
+    "Context Engineering",
+    "工程实践",
+    "成本优化"
+   ],
+   "score": 172,
+   "score_label": "HN 172 · 155 评（DoorDash 工程博客 10/29 发布，窗口内上 HN，此前未收录）",
+   "detail": {
+    "heat": "HN 172 · 155 评（DoorDash 工程博客 10/29 发布，窗口内上 HN，此前未收录）",
+    "highlight": true,
+    "event": "DoorDash 的查询意图理解（QIU）系统要用商品目录和网页证据解读模糊搜索词（例如「450 north」，不联网的模型判成餐厅，联网后识别为精酿酒厂，归到酒类）。他们原本用模型厂商的原生搜索，但检索过程不透明：换模型就得改集成，两个 agent 问同一个问题要付两次钱，单次查询的成本和延迟也看不到。DSG 是一个 MCP 兼容的共享网关，后面挂 Serper、BrightData、Firecrawl、Exa、Tavily 等可插拔搜索供应商（原生搜索也可以作为其中一个），新供应商用 YAML 适配器接入，不改代码。每次请求依次走：查询归一化 → 精确缓存 → 语义缓存 → 按配置的供应商降级链调用 → 统一成标题/URL/摘要结构 → 按供应商分别写缓存、按时效设 TTL → 以结构化工具结果返回，每步都记录遥测。结果：在 QIU 生产评测中（Gemini Flash 推理），零售集 7,988 条查询准确率 93.90% 对比原生 93.40%，每千次搜索成本 $0.110 对比 $7.90；长尾集 87.79% 对比 87.62%，$0.146 对比 $10.37。暖缓存命中率 99.4%，平均延迟从 4,570 ms 降到 1,465 ms。检索深度从 2 条加到 6 条，SimpleQA 平均准确率从 78.7% 升到 84.9%，再加到 10 条只多 0.6 点。他们还发现，在 HotpotQA 上开着原生搜索的 Claude Sonnet 4 有 78.1% 的回答违反「只输出答案」的指令，DSG 因为证据以工具结果返回，没出现同样问题。局限：时效敏感的 FreshQA 上，原生搜索在全部 5 个模型上都更好；多跳推理收益有限。",
+    "why": "这是很实在的 Context Engineering 案例：证据从哪来、取多少条、怎么缓存、以什么形式进上下文，都应该是平台层可配置、可度量的，而不是模型厂商的黑盒默认值。「开了联网搜索就破坏输出格式」这个发现，对把 LLM 当管道中间节点、要求输出 JSON/枚举的系统很关键。",
+    "use": "1）如果多个 agent 都用模型自带搜索，先统计重复查询比例和每千次成本，评估做一个共享的 MCP 检索网关；2）中间节点（需要输出 JSON/布尔/枚举的调用）不要开原生搜索，改成先取证据、再以工具结果喂给模型，并在网关加输出契约校验；3）缓存按供应商隔离、按问题时效设 TTL，「热门且稳定」的查询收益最大；4）把检索条数当作可调参数做 A/B，DoorDash 的数据显示 6 条左右是性价比拐点；5）时效敏感的场景保留原生搜索作为一个路由选项。",
+    "links": [
+     {
+      "name": "DoorDash 工程博客：How DoorDash Reduced LLM Search Costs by 98%",
+      "url": "https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs/"
+     },
+     {
+      "name": "HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50703563"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-01-05",
+   "date": "2026-12-01",
+   "type": "news",
+   "rank": 5,
+   "title": "《A Visual Guide to Agent Harnesses》：用 30 多张图拆解 Pi、OpenCode、Hermes、OpenClaw 的源码——同一个模型放进四个 harness，就是四个完全不同的 agent",
+   "summary": "从 600 行的教学版 TinyAgent 讲起，逐层对比系统提示占用、工具数、压缩时机、会话存储和跨会话记忆；OpenClaw 甚至有夜间「做梦」整理记忆的流程。",
+   "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
+   "tags": [
+    "Harness",
+    "Context Engineering",
+    "Coding Agent",
+    "开源"
+   ],
+   "raw_tags": [
+    "Harness Engineering",
+    "Context Engineering",
+    "Coding Agent",
+    "开源"
+   ],
+   "score": 149,
+   "score_label": "HN 149 · 22 评",
+   "detail": {
+    "heat": "HN 149 · 22 评",
+    "highlight": false,
+    "event": "Maarten Grootendorst（《An Illustrated Guide to AI Agents》作者之一）11/30 发布长文，基于固定快照（TinyAgent v0.1.1、pi v1.2.0、OpenCode v2.0.29、Hermes 0e427d7、OpenClaw v2026.10.3）阅读源码并画了 30 多张图。要点：四者共享「读/改/执行代码」的核心，Hermes 和 OpenClaw 另有「个人助理」层（聊天渠道连接器、个人记忆、定时唤醒）；核心循环仍是 ReAct，TinyAgent 的单步循环不到 20 行 Python。Pi 主打极简，代码约 10 万行，无服务端，默认只有 read、write、edit、bash 四个工具，在此基础上加了更好的压缩和运行中可插话（steering）；OpenCode 用一个共享服务端服务多个客户端，用数据库记录会话；OpenClaw 支持 30 多个聊天渠道。还没开口之前，各家就已用系统指令、工作区文件和工具 schema 占掉一部分上下文：Hermes 和 OpenClaw 占用相近，但 Hermes 主要花在工具 schema 上（默认 21 个工具），OpenClaw 默认只暴露 7 个核心工具，大头是 SOUL.md、MEMORY.md 和规则等工作区文件。压缩方面，Hermes 压缩得最早；OpenClaw 还把大量上下文写进每日日志，并在夜里分「浅睡、深睡、REM」三阶段给日志打分、提取事实、写入长期记忆 MEMORY.md。",
+    "why": "近期多条新闻（Antigravity 按 harness 类型计费、Qwen Code 删循环检测、各家 CLI 互相导入配置）都在说明 harness 对结果的影响不亚于模型。这篇是少见的、基于固定版本源码的横向对比，能帮团队把「选 harness / 自研 harness」从凭感觉变成看具体机制：工具数量、上下文预算、压缩策略、记忆存储。",
+    "use": "1）选型或自研前，先量一下候选 harness 在空会话时占掉多少 token（系统提示 + 工具 schema + 工作区文件），这是每轮都要付的固定成本；2）工具多不等于好：对比 Hermes 的 21 个默认工具和 Pi 的 4 个，按任务裁剪工具集；3）长期运行的个人/团队 agent 可以借鉴 OpenClaw 的「日志 + 定期整理进长期记忆」两段式；4）团队内部培训可直接用文中的 TinyAgent（约 600 行）讲清 agent 循环，再对照生产级 harness 讲差异。",
+    "links": [
+     {
+      "name": "A Visual Guide to Agent Harnesses",
+      "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses"
+     },
+     {
+      "name": "HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50702171"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-01-06",
+   "date": "2026-12-01",
+   "type": "news",
+   "rank": 6,
+   "title": "Claude Code 2.1.333：/code-review 会遵循仓库默认分支根目录的 REVIEW.md；workflow 里可以只停掉其中一个 agent；压缩后不再自动重新附带上传文件和工具结果",
+   "summary": "一个 268 条变更的大版本，大部分是 mod（插件）API 扩展：可读写会话、注册工具时声明只读/破坏性等属性、读取 prompt cache 状态、文件 compare-and-set。",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+   "tags": [
+    "Coding Agent",
+    "Harness",
+    "Context Engineering",
+    "MCP"
+   ],
+   "raw_tags": [
+    "Coding Agent",
+    "Harness Engineering",
+    "Context Engineering",
+    "MCP"
+   ],
+   "score": null,
+   "score_label": "GitHub release（北京时间 12/1 06:30 发布，官方更新日志）",
+   "detail": {
+    "heat": "GitHub release（北京时间 12/1 06:30 发布，官方更新日志）",
+    "highlight": false,
+    "event": "anthropics/claude-code v2.1.333 于北京时间 12/1 06:30 发布，更新日志共 268 条。功能：/code-review 本地审查会遵循仓库默认分支根目录的 REVIEW.md；Claude 能单独停掉 workflow 中某个运行中的 agent，其余继续跑；网关在用户达到消费上限时返回带 error_code: spend_limit_reached 的 429。上下文方面：压缩后不再把上传文件、下载和保存的工具结果重新附加进上下文，Claude 需要时再读；Code Mode 现在可以在开了 OpenTelemetry 追踪的会话里使用，代码发起的每次工具调用都有独立 span。mod API 大幅扩展：$.session.messages 读取当前或同项目其他会话、$.session.load 可在回合之间恢复/清空/分支/回退会话（并可否决）、$.tool.register 可声明只读、并发安全、破坏性、会执行代码等属性、$.session.usage() 能看到 prompt cache 是否还热、何时过期和上次未命中的原因、$.fs 和 $.store 支持基于版本号的 compare-and-set、$.model.complete 支持 JSON schema 和扩展思考。修复：asyncRewake hook 反复以退出码 2 快速退出会把 Claude 无限唤醒，现在连续 8 次后停止（可用 CLAUDE_CODE_STOP_HOOK_BLOCK_CAP 调整）；子 agent 自己的 MCP 服务器会拿到另一个同名 MCP 服务器的工具描述；token 计数请求无响应时读大文件、大 MCP 结果和 /context 会卡 10 分钟以上；git status 很慢时首个提示、子 agent 和 -p 最多等 10 分钟（现在 30 秒后继续）。行为变更：--allowedTools / --tools 传多个值时部分写法会直接阻止启动，需要写成一个值，如 --allowedTools \"Read,Edit,Write\"。",
+    "why": "REVIEW.md 让「审查规范」像 CLAUDE.md 一样进入仓库、可版本化，团队审查标准可以随代码一起评审。「压缩后不再重贴大附件」是一个明确的上下文取舍：用按需重读换更干净的压缩后上下文。mod API 暴露 prompt cache 状态和工具的破坏性属性，说明 harness 正在把成本和安全信号开放给扩展层。",
+    "use": "1）在仓库根目录加一份 REVIEW.md，写清安全、性能、命名、测试覆盖等审查要求，和 CLAUDE.md 分开维护；2）CI 或脚本里用 --allowedTools 传多个值的，升级前改成逗号分隔的单个值，避免流水线启动失败；3）依赖「压缩后附件仍在上下文」的长会话流程要验证一下，必要时在提示里要求 Claude 重新读取关键文件；4）用了 asyncRewake hook 的检查退出码逻辑；5）做内部插件的可以用 $.session.usage() 的 promptCache 字段做成本监控。",
+    "links": [
+     {
+      "name": "Claude Code v2.1.333 release notes",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-01-07",
+   "date": "2026-12-01",
+   "type": "news",
+   "rank": 7,
+   "title": "Spring AI 2.1 官方迁移指南：ChatMemory 弃用（3.0 移除），改用 Session API——会话是只追加的事件日志，模型上下文只是日志的一个「视图」，压缩不丢历史",
+   "summary": "三步迁移：换 starter、换 SessionAdvisors、每次调用带 session id；不设默认 session，没带 id 直接抛异常，防止不同用户的历史被悄悄合并。",
+   "url": "https://spring.io/blog/2026/11/30/spring-ai-chat-memory-to-session-api",
+   "tags": [
+    "Java",
+    "Context Engineering",
+    "Harness",
+    "AI Agent"
+   ],
+   "raw_tags": [
+    "Java",
+    "Context Engineering",
+    "Harness Engineering",
+    "AI Agent"
+   ],
+   "score": null,
+   "score_label": "Spring 官方博客 11/30（Christian Tzolov，HN 未见讨论帖）",
+   "detail": {
+    "heat": "Spring 官方博客 11/30（Christian Tzolov，HN 未见讨论帖）",
+    "highlight": false,
+    "event": "Spring AI 2.1 将 ChatMemory API、其各类 repository 和 MessageChatMemoryAdvisor 标为弃用，Spring AI 3.0.0 移除。替代品 Session API 把对话记录成只追加的 SessionEvent 日志（包括中间的工具调用和结果，ChatMemory 因为 advisor 跑在工具循环外，记录不到这些），模型拿到的是这份日志的一个视图，窗口和压缩只决定视图里有哪些事件，不改动底层日志。文章用 demo 对比：ChatMemory 窗口为 4 条消息时，第 5 轮问「我的订单号是多少」，模型回答「你没提过」；session 方式压缩到最近两轮后仍能通过 recall 找回。迁移三步：依赖换成 spring-ai-starter-model-session-jdbc（支持 PostgreSQL、MySQL、MariaDB、SQL Server、H2）；advisor 换成 SessionAdvisors（turn advisor 包在工具循环外、每次调用跑一次，memory advisor 在循环内、每轮跑一次）；每次调用传 session id。注意事项：session 默认存活 60 天，但过期后不会自动删除，需要定时调用 deleteExpiredSessions；同一 session 的调用必须由应用串行化；Cassandra、Neo4j、MongoDB、Redis 的 session 仓库还没有，计划在 3.0 前补齐；VectorStoreChatMemoryAdvisor 不受影响。原社区项目 spring-ai-session 0.10.0 为最后一版，仓库 12/1 归档；子 agent 的分支隔离被移除，推荐每个子 agent 用独立的子 session。",
+    "why": "这是 Java 生态主流框架第一次把「会话状态 = 事件溯源日志，上下文 = 日志视图」定成官方抽象，和 Anthropic Managed Agents、OpenHands 的设计一致。对做支付、客服等需要审计和重放的 Java 团队，这意味着 agent 的完整轨迹可以落库，压缩策略可以随时换而不丢证据。",
+    "use": "1）用 ChatMemory 的 Spring 项目可以开始规划迁移，3.0 前仍可用，但新代码直接用 Session API；2）上线前加一个定时任务清理过期 session，否则表会无限增长；3）同一用户可能并发请求的场景（多标签页、重试）要在应用层按 session 加锁或排队；4）用 Redis/Mongo 存记忆的团队先别急着迁，等对应 session 仓库发布；5）子 agent 场景按官方建议每个子 agent 开子 session，并在元数据里记录调用方，便于审计。",
+    "links": [
+     {
+      "name": "Spring 博客：From ChatMemory to the Session API in Spring AI 2.1",
+      "url": "https://spring.io/blog/2026/11/30/spring-ai-chat-memory-to-session-api"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-01-08",
+   "date": "2026-12-01",
+   "type": "news",
+   "rank": 8,
+   "title": "Show HN：Symphony——像管工单一样管 coding agent：写一张工单就开跑，每轮都在 bubblewrap 沙箱里，SSH 密钥和云凭据目录对 agent 不可见，回复和提问以卡片形式推到手机",
+   "summary": "单个 Python 守护进程，无数据库、无云服务，一张工单就是一个 JSON 文件；支持 OpenCode、OMP、pi，也能直接挂在 Linear / GitHub Projects 上。",
+   "url": "https://symphony.stavros.io",
+   "tags": [
+    "Coding Agent",
+    "开源",
+    "安全",
+    "AI Agent"
+   ],
+   "raw_tags": [
+    "Coding Agent",
+    "开源",
+    "安全",
+    "AI Agent"
+   ],
+   "score": 41,
+   "score_label": "Show HN 41 · 13 评（易漏）",
+   "detail": {
+    "heat": "Show HN 41 · 13 评（易漏）",
+    "highlight": false,
+    "event": "作者 stavros 11/30 发布 Symphony（uvx symphony-agent 即可运行，名字和思路来自 OpenAI 的 symphony 项目）。流程：选项目、写任务，工单正文就是提示；Symphony 克隆仓库，在 bubblewrap 沙箱里运行你已登录的 OpenCode、OMP 或 pi，执行过程实时显示在工单页；agent 的回复以评论形式出现，提问变成可点选的卡片，你的回答会接回同一个 agent 会话、保留完整上下文。沙箱策略：每轮只能写自己的检出目录和工具缓存，机器其余部分只读，SSH 密钥、常见云凭据目录和其他工单对 agent 隐藏。多个工单可以并行，各自用独立克隆、默认各自一个分支；可以给模型起短名、按工单选模型；支持截图附件和 Chrome 扩展截图提单，界面适配手机并可推送通知。不想用自带 UI 的话，可以给 Linear issue 打标签或设置 GitHub Projects 字段并移到 In Progress，对话就在 issue 评论里进行。评论区多人表示自己也在做同样的东西。",
+    "why": "「异步 agent + 人只在需要时介入」正在从大厂产品下沉到个人可自托管的小工具。这个项目的价值在于把两件事做得很具体：用工单作为人机交互的单位，以及默认隐藏凭据、只开放检出目录的沙箱边界——这正是本地跑 agent 最容易被忽视的风险点。",
+    "use": "1）本地并行跑多个 agent 任务的，可以试试这种「工单 + 沙箱 + 独立分支」的组织方式，避免多个 agent 在同一工作区互相踩；2）参考它的沙箱默认值，检查自己的 agent 运行环境是否能读到 ~/.ssh、~/.aws 等目录；3）团队已在用 Linear/GitHub Projects 的，可以评估直接把 agent 挂在现有看板上，而不是另起一个工具；4）注意它依赖 Linux 的 bubblewrap，目前评论区有人在问 Windows 支持。",
+    "links": [
+     {
+      "name": "Symphony 官网",
+      "url": "https://symphony.stavros.io"
+     },
+     {
+      "name": "Show HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50699367"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-01-09",
+   "date": "2026-12-01",
+   "type": "news",
+   "rank": 9,
+   "title": "（补）Visa 在巴西完成三项 agent 支付试点：Livelo 积分商城对话式购物、Getnet 让 agent 向小商户卖刷卡机、Clustter 的 Alfred 助手用 token 化卡凭证无人值守付款",
+   "summary": "都在「受控生产环境」中进行，Visa 强调不是 Visa Intelligent Commerce 在巴西的正式商用；值得注意的是收单机构把 agent 当作自己的销售渠道。",
+   "url": "https://www.connectingthedotsinpayments.com/visa-completes-three-agentic-commerce-pilots-in-brazil/",
+   "tags": [
+    "支付",
+    "AI Agent",
+    "Agent 支付"
+   ],
+   "raw_tags": [
+    "支付系统",
+    "AI Agent",
+    "Agent 支付"
+   ],
+   "score": null,
+   "score_label": "巴西媒体 11/26 报道（TI Inside、Valor Econômico 等），Connecting the Dots in Payments 11/30 解读；HN 未见讨论帖",
+   "detail": {
+    "heat": "巴西媒体 11/26 报道（TI Inside、Valor Econômico 等），Connecting the Dots in Payments 11/30 解读；HN 未见讨论帖",
+    "highlight": false,
+    "event": "据 TI Inside、Valor 等 11/26 报道及 Connecting the Dots in Payments 11/30 的解读，Visa 在巴西的受控生产环境中完成三项 agent 支付试点，均基于 Visa Intelligent Commerce / Intelligent Commerce Connect：1）Banco do Brasil、积分平台 Livelo 和支付编排商 Yuno 在 Livelo 线上商城做了端到端的对话式购物，消费者通过 AI 助手选品，用 Banco do Brasil 发行的 Visa 卡授权付款，由 Yuno 把 agent 接到 Visa Intelligent Commerce；2）收单机构 Getnet 和 Santander 让小商户在聊天里由经 Visa 认证的 agent 选购刷卡机并用 Santander 卡付款；3）Clustter 的助手 Alfred 接入卡支付、选品和确认流程，用 token 化凭证支持重复购买时无需再次输入卡号，无需人工介入。Visa 表示这些试点不代表 Visa Intelligent Commerce 在巴西商用。",
+    "why": "此前的 agent 支付试点多是 C 端小额购物；这次同时有发卡行、积分平台、编排商、收单机构在同一套轨道上测试，而且出现了「收单机构用 agent 向商户卖自己产品」的 B2B 场景。对支付系统来说，token 化的 agent 专属凭证和编排层接入正在成为标准做法。",
+    "use": "1）做支付编排或收单的团队，可以参考 Yuno 的角色：在编排层统一接入卡组织的 agent 支付接口，商户侧不必逐个对接；2）对「无人值守付款」场景，梳理 token 的授权范围（商户、金额、次数、有效期）和撤销路径；3）B2B 销售流程（设备、耗材）可以评估用 agent 做选购和支付闭环，同时设计好限额与人工复核点；4）关注 Visa 何时在巴西等市场正式商用，以及与 Mastercard Agent Pay 的互通情况。",
+    "links": [
+     {
+      "name": "Connecting the Dots in Payments：Visa Completes Three Agentic Commerce Pilots in Brazil",
+      "url": "https://www.connectingthedotsinpayments.com/visa-completes-three-agentic-commerce-pilots-in-brazil/"
+     },
+     {
+      "name": "TI Inside（葡语）",
+      "url": "https://tiinside.com.br/26/11/2026/visa-conclui-tres-pilotos-de-comercio-agentico-no-brasil-com-livelo-getnet-e-clustter/"
+     },
+     {
+      "name": "Valor Econômico（葡语）",
+      "url": "https://valor.globo.com/financas/noticia/2026/11/26/visa-avana-em-testes-de-comrcio-agntico-com-compras-reais.ghtml"
+     }
+    ]
+   }
+  }
+ ]
+}
