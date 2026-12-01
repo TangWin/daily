@@ -1,0 +1,409 @@
+{
+ "schema_version": 1,
+ "type": "idea",
+ "date": "2026-12-02",
+ "day": {
+  "sample": "样本：主清单 141（HN42 Lobsters5 Reddit48 IH20 PH26） + Reddit 深翻页抱怨 143（5200 帖） + HN 句式评论/Ask/Show 575；未使用 X 付费 API。"
+ },
+ "items": [
+  {
+   "id": "idea-2026-12-02-01",
+   "date": "2026-12-02",
+   "type": "idea",
+   "rank": 1,
+   "title": "量子密码新闻吵翻天时先查清自己用了什么：一键盘点代码、服务器、SSH 密钥和证书里的加密算法，标出哪些要换、哪些先别动，换的时候能平滑切过去",
+   "summary": "一个面向小团队的「加密算法清单 + 迁移助手」：①一条命令扫描代码仓库（依赖里的加密库和调用方式）、服务器（SSH 服务端与客户端配置、已授权的密钥类型、TLS 配置、VPN）、证书和云上的 KMS 密钥，生成一张「在哪、用什么算法、保护什么数据、数据要保密多少年」的表；②根据最新研究和标准（NIST、IETF、OpenSSH 默认值）给每一项打状态：已是混合方案可以先观望、建议换、必须换；③给出能直接用的配置片段（如 OpenSSH 启用 sntrup761x25519 或 mlkem768x25519、禁用 RSA 短密钥），以及兼容性预检，避免把老客户端锁在外面；④订阅「这条新闻影响我吗」：新论文或标准变化时，只对清单里受影响的条目发提醒；⑤导出给客户安全问卷用的说明。",
+   "url": "https://news.ycombinator.com/item?id=50695914",
+   "tags": [
+    "安全",
+    "开发者工具",
+    "个人/生活"
+   ],
+   "raw_tags": [
+    "安全/隐私",
+    "开发者工具",
+    "个人/生活"
+   ],
+   "score": null,
+   "score_label": "潜力 None/5 · 难度 None/5",
+   "detail": {
+    "problem": "Anthropic 发布了针对格密码（ML-KEM/Kyber 等后量子算法的基础）的量子算法论文，HN 上有人说「后量子方案可能出问题」，也有人说「你用的是混合方案，别慌」。真正的难点不是判断谁对，而是大多数小团队根本不知道自己的系统里用了哪些算法：TLS 用什么密钥交换、SSH 密钥是 RSA 还是 Ed25519、代码里哪个库在做哈希和签名、证书何时到期。语言和库也没有给出「照着这样用就安全」的统一接口，等到真要迁移时只能临时到处翻。",
+    "target_users": "中小 SaaS 和开发团队的 CTO 或运维负责人；独立开发者和自托管用户（SSH、VPN、备份链路）；需要回答客户安全问卷的 B2B 小公司；面向金融、医疗等长期保密数据的团队。",
+    "quotes": [
+     {
+      "text": "Regardless, it was a good opportunity for us to audit all SSH keys. I wish GitHub et al would implement a mechanism that allows us to specify which types of keys are allowed to be used, but I digress.",
+      "links": [
+       {
+        "label": "HN 评论（Anthropic has made a major breakthrough in theoretical cryptanalysis，646 分、619 条评论）",
+        "url": "https://news.ycombinator.com/item?id=50695914"
+       }
+      ]
+     },
+     {
+      "text": "At least have crypto agility to add this when needed, and pay attention to where you may be exposing “store now, decrypt later”",
+      "links": [
+       {
+        "label": "HN 评论（Post-quantum encryption adoption，428 分、246 条评论）",
+        "url": "https://news.ycombinator.com/item?id=50698467"
+       }
+      ]
+     },
+     {
+      "text": "I want to implement \"safe\" apis, but the languages, engine and package ecosystems do not provide a set of safe \"just hash like this\", \"verify like this\" and now you're safe.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50703543"
+       }
+      ]
+     },
+     {
+      "text": "Really, you shouldn't panic and switch immediately. You're using a hybrid, and this is a quantum attack, that may not impact the scheme you're using.",
+      "links": [
+       {
+        "label": "HN 评论（Cryptanalytic result from Anthropic: paper title leaked，555 分、770 条评论）",
+        "url": "https://news.ycombinator.com/item?id=50705163"
+       }
+      ]
+     },
+     {
+      "text": "But in SSH, we have sntrup761x25519-sha512 which can be used right now to protect sensitive communications and not just interactive sysadmin logins, but SSH tunnels and rsync over SSH backups as well.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50707835"
+       }
+      ]
+     }
+    ],
+    "existing": "大公司用的密码资产盘点工具（IBM Quantum Safe Explorer、Keyfactor、SandboxAQ AQtive Guard 等）；SSL Labs、testssl.sh 扫描对外 TLS；Semgrep/CodeQL 自定义规则；手动翻 ssh-keygen、openssl 配置",
+    "defects": "企业级工具价格高、部署重，小团队用不起；testssl.sh 只看对外网站，不看 SSH、内部服务、代码里的库调用和备份链路；没有人把「这条新闻跟我有没有关系」翻译成可执行清单；盘点完也不知道该先换哪个、换了会不会把老客户端挡在外面；新闻每隔几周一个，结论不断变化，没人持续提醒",
+    "solution": "一个面向小团队的「加密算法清单 + 迁移助手」：①一条命令扫描代码仓库（依赖里的加密库和调用方式）、服务器（SSH 服务端与客户端配置、已授权的密钥类型、TLS 配置、VPN）、证书和云上的 KMS 密钥，生成一张「在哪、用什么算法、保护什么数据、数据要保密多少年」的表；②根据最新研究和标准（NIST、IETF、OpenSSH 默认值）给每一项打状态：已是混合方案可以先观望、建议换、必须换；③给出能直接用的配置片段（如 OpenSSH 启用 sntrup761x25519 或 mlkem768x25519、禁用 RSA 短密钥），以及兼容性预检，避免把老客户端锁在外面；④订阅「这条新闻影响我吗」：新论文或标准变化时，只对清单里受影响的条目发提醒；⑤导出给客户安全问卷用的说明。",
+    "mvp": "CLI + 网页报告：先覆盖 SSH（服务端与 authorized_keys）、对外 TLS、Python/Node/Go/Java 依赖里的加密库三类，输出算法清单和状态评级，附 OpenSSH/Nginx 配置建议；按仓库或服务器数量订阅，开源扫描器 + 付费的持续监控和提醒。",
+    "difficulty": null,
+    "potential": null
+   }
+  },
+  {
+   "id": "idea-2026-12-02-02",
+   "date": "2026-12-02",
+   "type": "idea",
+   "rank": 2,
+   "title": "广告主和运营别再装到假 App：按官方开发者、包名和权限核对「Meta 广告管理」「店铺后台」这类高价值 App，装好之后变脸、弹出内嵌登录页就立刻警告",
+   "summary": "一个「高价值账号 App 真伪核验」工具：①维护常被冒充的商务类 App 清单（广告后台、店铺后台、支付、钱包、社媒管理），记录官方开发者账号、包名、官网下载链接和正常权限；②手机端扫描已装 App，与清单比对，发现名字或图标相似但开发者不同的立刻提示；③浏览器和手机分享菜单里一键检查「这个 App 是官方的吗」，并直接给出官方下载链接；④对已装 App 做定期截图和界面指纹比对，App 名义上是记账工具、实际显示的是登录页，就判定为「变脸」，提示卸载并引导用户在官网退出所有会话、更换密码、检查广告账户；⑤给代投公司和小团队一个共享看板，统一管理成员手机上的商务 App。",
+   "url": "https://news.ycombinator.com/item?id=50715121",
+   "tags": [
+    "电商",
+    "运营/客服",
+    "开发者工具"
+   ],
+   "raw_tags": [
+    "电商",
+    "运营/客服",
+    "开发者工具"
+   ],
+   "score": null,
+   "score_label": "潜力 None/5 · 难度 None/5",
+   "detail": {
+    "problem": "攻击者用「报价工具」「店铺记账」之类的名义通过审核，上架后通过远程更新把界面换成「Meta 广告管理工具」，在 App 内嵌入真实的 Facebook 登录页，拿走登录后的会话，再用广告主的账号和信用卡投放诈骗广告。其中两个假 App 还买了 App Store 搜索结果首位广告。苹果和谷歌只在上架时审核，之后内容变了很难发现；广告主、电商运营和社媒代运营每天都要在手机上装各种后台 App，很难分辨哪个是官方发布的。",
+    "target_users": "在 Meta、Google、TikTok、亚马逊等平台投广告的中小商家和代投公司；电商店主和代运营；管理客户社媒账号的营销机构；负责员工手机安全的小公司 IT；加密钱包用户（同类「装好后变脸」套路）。",
+    "quotes": [
+     {
+      "text": "Apple approved these apps as a quotes tool, a shop ledger and an audience map. When you open one, it becomes \"Meta Ads Manager\", opens Facebook's real login inside the app, and takes your logged-in session.",
+      "links": [
+       {
+        "label": "HN 评论（引用原文，Fake Meta Ads Manager apps passed App Store review; two ran as Apple's top ad，396 分、168 条评论）",
+        "url": "https://news.ycombinator.com/item?id=50715121"
+       }
+      ]
+     },
+     {
+      "text": "As TFA points out, the problem is that Apple/Google do review the apps/ads initially, but then, after approval, they transform their content into the scam content they intended to run.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50717600"
+       }
+      ]
+     },
+     {
+      "text": "You can just search right now in the App Store for \"Morpho\" and you'll find a \"Morpho: Network\" app. That app says it's some sort of TODO/Note taking app.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50715364"
+       }
+      ]
+     },
+     {
+      "text": "Once you open the app, it immediately downloads another bundle using OTA updates and shows an entirely different app where you \"connect your wallet\". You can imagine what happens next (:",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50715364"
+       }
+      ]
+     },
+     {
+      "text": "Not a single one did the MOST BASIC thing: doing a search in the app store for the most-targetted scam.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50715332"
+       }
+      ]
+     }
+    ],
+    "existing": "平台官网上的「官方 App 下载」链接；App Store 的开发者名称；Meta 商务管理平台的安全中心与双重验证；企业 MDM（Jamf、Intune）的 App 白名单；Lookout、Norton 等手机安全软件",
+    "defects": "普通用户在搜索结果里很难分辨广告位和官方 App，开发者名称也能起得很像；手机安全软件主要查恶意代码，查不出「审核时正常、上架后远程换皮」；MDM 只有公司统一管理的设备才有，小商家和自由职业者没有；会话被盗后两步验证也拦不住；没人维护「各平台官方商务 App 的真实开发者、包名、下载链接」清单",
+    "solution": "一个「高价值账号 App 真伪核验」工具：①维护常被冒充的商务类 App 清单（广告后台、店铺后台、支付、钱包、社媒管理），记录官方开发者账号、包名、官网下载链接和正常权限；②手机端扫描已装 App，与清单比对，发现名字或图标相似但开发者不同的立刻提示；③浏览器和手机分享菜单里一键检查「这个 App 是官方的吗」，并直接给出官方下载链接；④对已装 App 做定期截图和界面指纹比对，App 名义上是记账工具、实际显示的是登录页，就判定为「变脸」，提示卸载并引导用户在官网退出所有会话、更换密码、检查广告账户；⑤给代投公司和小团队一个共享看板，统一管理成员手机上的商务 App。",
+    "mvp": "先做一个网页 + iOS/Android 快捷入口：输入或分享 App 链接，判断是否为 Meta、Google Ads、TikTok Ads、Shopify、亚马逊卖家等前 30 个常被冒充 App 的官方版本；附「被盗会话后 10 分钟自救清单」。面向代投公司按成员收费，个人免费。",
+    "difficulty": null,
+    "potential": null
+   }
+  },
+  {
+   "id": "idea-2026-12-02-03",
+   "date": "2026-12-02",
+   "type": "idea",
+   "rank": 3,
+   "title": "新产品上线该投哪些目录站：实测每个目录的免费名额要排多久、链接是不是 dofollow、有没有被收录、真实带来多少访问，一次填好资料批量提交并追踪结果",
+   "summary": "一个「目录站实测数据库 + 批量提交追踪」：①众包和自动抓取每个目录的现状：免费位排到哪天、是否要求徽章或关注、免费链接是否 dofollow、是否被 Google 收录、近 30 天来自该目录的平均访问；②按产品类型（AI 工具、开发者工具、Mac App、B2B SaaS）推荐「本月就能上线且真有用」的前 15 个，而不是 200 个；③填一次产品资料（名称、一句话、截图、分类、替代品），浏览器插件自动填各家表单，跳过推销步骤；④自动追踪每个提交：何时上线、链接属性、是否收录、带来的访问和注册（接入 Plausible/GA4 的来源数据），30 天后生成复盘；⑤把用户留下的评价和背书汇总成永久的「社会证明」页面，弥补发布日排行榜清零的问题。",
+   "url": "https://news.ycombinator.com/item?id=50721327",
+   "tags": [
+    "开发者工具",
+    "增长/转化",
+    "Mac/桌面"
+   ],
+   "raw_tags": [
+    "开发者工具",
+    "增长/转化",
+    "Mac/桌面工具"
+   ],
+   "score": null,
+   "score_label": "潜力 None/5 · 难度 None/5",
+   "detail": {
+    "problem": "独立开发者上线新产品时，常听到「去提交几十个创业目录站」。实际情况是：很多目录的免费位要排几个月甚至几年，免费链接多是 nofollow，「免费」往往要求先在自己网站挂对方徽章，表单还会连续推销付费套餐。大家常用 Ahrefs 的 DR 分数来挑目录，可是 12 月 1 日 Ahrefs 切换到 DR4 后，212 个目录站里 183 个掉分，分数高低和真正有没有用也对不上。Product Hunt 式的 24 小时排行榜过了当天就清零，留不下长期的曝光。",
+    "target_users": "刚上线产品的独立开发者和小团队；做 AI 工具、小型 SaaS、Mac/iOS App 的创作者；为客户做冷启动推广的营销自由职业者；想把「目录提交」当作长期外链和 AI 引用来源的 SEO 从业者。",
+    "quotes": [
+     {
+      "text": "183 went down, 18 went up, 11 didn't move. Median DR went from 57 to 49, median change -6. 73 lost 10 points or more. The largest drop was 71 to 13.",
+      "links": [
+       {
+        "label": "HN 帖子正文（Ahrefs switched to DR4 today: 183 of 212 startup directories lost rating）",
+        "url": "https://news.ycombinator.com/item?id=50721327"
+       }
+      ]
+     },
+     {
+      "text": "The directories I don't recommend have a higher median DR4 (51) than the ones I do (47), because many of the big ones give new products a nofollow link on the free listing.",
+      "links": [
+       {
+        "label": "HN 帖子正文（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50721327"
+       }
+      ]
+     },
+     {
+      "text": "for a lot of these directories the free tier is a nofollow link with a multi-year queue (DevHunt's free queue is around 2031 at current pace), so the domain DR barely matters for that tier anyway.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50721814"
+       }
+      ]
+     },
+     {
+      "text": "Some free slots are far out: TinyLaunch Dec 21, Next Big Product Feb 12, Smol Launch Feb 15. 10words estimates its free queue at 3,376 days.",
+      "links": [
+       {
+        "label": "Indie Hackers（I submitted one product to 24 free directories in one evening）",
+        "url": "https://www.indiehackers.com/post/i-submitted-one-product-to-24-free-directories-in-one-evening-heres-what-actually-happened-7CUDU7xZHs2TLT1m3Lfz"
+       }
+      ]
+     },
+     {
+      "text": "\"Free\" usually means \"free if you add our badge.\" Put the badges in your footer before you start, or half the forms stall.",
+      "links": [
+       {
+        "label": "Indie Hackers（同帖）",
+        "url": "https://www.indiehackers.com/post/i-submitted-one-product-to-24-free-directories-in-one-evening-heres-what-actually-happened-7CUDU7xZHs2TLT1m3Lfz"
+       }
+      ]
+     },
+     {
+      "text": "The leaderboard completely wipes to zero. The traffic drops off a cliff. And 48 hours later, you are left staring at an empty dashboard with almost zero permanent social proof to show future paying customers.",
+      "links": [
+       {
+        "label": "r/SaaS（The Launch Day Trap: Why 24-hour upvote sites are failing indie SaaS founders）",
+        "url": "https://www.reddit.com/r/SaaS/comments/1y8lq1f/the_launch_day_trap_why_24hour_upvote_sites_are/"
+       }
+      ]
+     }
+    ],
+    "existing": "各种「免费目录清单」的 Notion 表和 GitHub 列表；代提交服务（Listed48 等，按次收费）；Ahrefs、Semrush 的 DR/流量数据；Product Hunt、Uneed、Fazier 等发布平台本身",
+    "defects": "清单大多是静态的，不写排队时长、是否要挂徽章、免费链接是否 dofollow，很快过时；代提交服务只管提交不管结果；DR 分数看不出这个目录页有没有被搜索引擎收录、会不会被 AI 搜索引用；提交后没人记录每个目录什么时候上线、带来多少访问和注册；每个表单都要重复填一遍同样的资料",
+    "solution": "一个「目录站实测数据库 + 批量提交追踪」：①众包和自动抓取每个目录的现状：免费位排到哪天、是否要求徽章或关注、免费链接是否 dofollow、是否被 Google 收录、近 30 天来自该目录的平均访问；②按产品类型（AI 工具、开发者工具、Mac App、B2B SaaS）推荐「本月就能上线且真有用」的前 15 个，而不是 200 个；③填一次产品资料（名称、一句话、截图、分类、替代品），浏览器插件自动填各家表单，跳过推销步骤；④自动追踪每个提交：何时上线、链接属性、是否收录、带来的访问和注册（接入 Plausible/GA4 的来源数据），30 天后生成复盘；⑤把用户留下的评价和背书汇总成永久的「社会证明」页面，弥补发布日排行榜清零的问题。",
+    "mvp": "公开的目录实测表（先覆盖 100 个常见目录：排队时长、徽章要求、dofollow、收录状态，每周自动更新）+ 浏览器插件一键填表 + 提交进度追踪表。目录表免费吸引流量，插件和追踪按产品一次性收费。",
+    "difficulty": null,
+    "potential": null
+   }
+  },
+  {
+   "id": "idea-2026-12-02-04",
+   "date": "2026-12-02",
+   "type": "idea",
+   "rank": 4,
+   "title": "流媒体画质被偷偷降级：一键查出这部片在你的设备和账号上实际拿到的分辨率、码率和 HDR，告诉你是缺解码器、HDCP 还是平台限流，值得收藏的片子再推荐画质最好的蓝光版本",
+   "summary": "一个「流媒体画质体检 + 版本推荐」工具：①浏览器插件或电视端小工具，在播放时读取实际分辨率、码率、编码和 HDR 状态，并持续记录，生成「这部片你实际看到的是 1080p、平均码率 5 Mbps」的报告；②逐项检查降级原因：浏览器是否支持该平台的 4K、是否缺 HEVC/AV1 解码器授权、显示器和线材是否支持 HDCP 2.2、套餐档位、网络测速，并给出对应修复步骤；③同一部片横向对比：各平台的最高画质、平均码率、是否有杜比视界和全景声，以及 4K 蓝光版本的码率和修复质量；④收藏清单：标记想要最佳画质的影片，推荐评价好的发行版本，有折扣时提醒；⑤社区共享数据，持续追踪各平台是否悄悄降低码率。",
+   "url": "https://news.ycombinator.com/item?id=50719635",
+   "tags": [
+    "Coding Agent",
+    "电商",
+    "个人/生活"
+   ],
+   "raw_tags": [
+    "Agent/AI编码",
+    "电商",
+    "个人/生活"
+   ],
+   "score": null,
+   "score_label": "潜力 None/5 · 难度 None/5",
+   "detail": {
+    "problem": "很多人付了 4K 套餐，看到的却是糊成一片的画面：Netflix、Amazon 等平台会根据设备、浏览器、解码器授权和网络悄悄降低分辨率和码率，但不会告诉用户原因。有人在 Reddit 翻了很久才知道要花 1 美元买 HEVC 扩展；有人换了官方 App 后 4K 和 HDR 都没了也查不出原因。同一部电影在不同平台、不同版本的画质差别很大，想买实体蓝光的人也不知道哪个发行版本修复得好。",
+    "target_users": "买了 4K 电视、投影仪或高端显示器的影迷；在电脑或浏览器上看流媒体、经常被降级的用户；家庭影院和 Jellyfin/Plex 自建媒体库用户；开始重新收藏 4K 蓝光的收藏者。",
+    "quotes": [
+     {
+      "text": "First, I had to find out by scouring Reddit that I needed to purchase a $1 license for HEVC. Thig got me 4k, HDR, and surround sound atmos working. Netflix makes very sure that you can not know why it downgrades you. It doesn't give you any information, the FAQ is purposely very vague.",
+      "links": [
+       {
+        "label": "HN 评论（Best Buy putting 4k UHD discs back on store shelves，681 分、556 条评论）",
+        "url": "https://news.ycombinator.com/item?id=50719635"
+       }
+      ]
+     },
+     {
+      "text": "At some point after an overhaul of the official app, Netflix just stopped serving 4k and HDR but I still got the surround sound. This time I couldn't figure out how to fix it.",
+      "links": [
+       {
+        "label": "HN 评论（同上）",
+        "url": "https://news.ycombinator.com/item?id=50719635"
+       }
+      ]
+     },
+     {
+      "text": "It's part cost cutting, part audience maximisation. They can sell \"4k\" to more people if they compress it down.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50713142"
+       }
+      ]
+     },
+     {
+      "text": "There is a massive bitrate and quality difference between average 4k streaming and these 4k UHDs.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50712515"
+       }
+      ]
+     },
+     {
+      "text": "I'd just go for distributors that take restoration seriously, like Criterion[0]. Is there a list of good distributors somewhere? I couldn't find any.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50712444"
+       }
+      ]
+     }
+    ],
+    "existing": "Netflix 的「Ctrl+Alt+Shift+D」调试面板和测速页；各平台帮助中心的设备要求说明；Blu-ray.com 的评测与码率数据；caps-a-holic 等截图对比站；Reddit 和 AVS 论坛的经验帖",
+    "defects": "调试面板只有懂行的人知道，看到数字也不知道为什么被降级；帮助中心的设备要求写得含糊、各平台各不相同；码率和版本评测分散在论坛，不和「我现在用的平台」放在一起比较；没有工具能同时检查浏览器、解码器授权、HDCP、显示器和 App 版本这一整条链路；买碟的人要自己逐个查版本",
+    "solution": "一个「流媒体画质体检 + 版本推荐」工具：①浏览器插件或电视端小工具，在播放时读取实际分辨率、码率、编码和 HDR 状态，并持续记录，生成「这部片你实际看到的是 1080p、平均码率 5 Mbps」的报告；②逐项检查降级原因：浏览器是否支持该平台的 4K、是否缺 HEVC/AV1 解码器授权、显示器和线材是否支持 HDCP 2.2、套餐档位、网络测速，并给出对应修复步骤；③同一部片横向对比：各平台的最高画质、平均码率、是否有杜比视界和全景声，以及 4K 蓝光版本的码率和修复质量；④收藏清单：标记想要最佳画质的影片，推荐评价好的发行版本，有折扣时提醒；⑤社区共享数据，持续追踪各平台是否悄悄降低码率。",
+    "mvp": "Chrome/Edge 插件：在 Netflix、Prime Video、Disney+、Apple TV 网页播放时显示实际分辨率和码率，并给出降级原因检查清单（浏览器、解码器、HDCP、套餐）；配套网页列出热门影片在各平台和蓝光版本的画质对比。基础免费，通过蓝光购买链接分成和高级记录收费。",
+    "difficulty": null,
+    "potential": null
+   }
+  },
+  {
+   "id": "idea-2026-12-02-05",
+   "date": "2026-12-02",
+   "type": "idea",
+   "rank": 5,
+   "title": "ChatGPT 的对话会凭空消失：自动把每段聊天和上传的文件存一份到本地，定期和云端比对，发现消息或整段对话不见了立刻提醒，并附上可交给客服的证据",
+   "summary": "一个「AI 对话保险箱」：①浏览器插件和桌面端在你聊天时实时把每条消息、上传的文件和项目结构保存到本地（或你自己的云盘），全文可搜索；②每天自动和云端历史比对：整段对话不见了、中间少了几条消息、项目被合并或删除，都会立刻提醒，并标出差异；③一键生成「丢失报告」（对话标题、时间、缺失的消息、本地备份的哈希和截图），方便提交给客服；④支持从本地备份恢复阅读，或者把对话内容整理后重新导入继续聊；⑤可同时覆盖 ChatGPT、Claude、Gemini 等，按项目归档。",
+   "url": "https://www.reddit.com/r/ChatGPT/comments/1y9rfyy/chatgpt_silently_lost_conversation_messages/",
+   "tags": [
+    "运营/客服",
+    "Coding Agent",
+    "Mac/桌面"
+   ],
+   "raw_tags": [
+    "运营/客服",
+    "Agent/AI编码",
+    "Mac/桌面工具"
+   ],
+   "score": null,
+   "score_label": "潜力 None/5 · 难度 None/5",
+   "detail": {
+    "problem": "越来越多人把 ChatGPT 当作记录想法、个人日记和研究笔记的地方，但对话可能毫无提示地丢失：有人深夜的一整段对话找不到了，上传的截图还在资料库里，对话却搜不到；有人在聊天过程中眼看着几条回复消失；有人删除一个同名空项目，连带几个月的项目对话一起没了。官方导出要手动申请，客服工单「已升级」后就没有下文，用户也说不清到底丢了什么。",
+    "target_users": "把 ChatGPT、Claude 等当作日记、写作或研究工具的重度用户；用项目功能管理长期工作的自由职业者和研究者；需要保留 AI 对话记录作为工作凭证的人（咨询、法律、教育）；在手机、网页和桌面端之间切换、经常遇到同步问题的用户。",
+    "quotes": [
+     {
+      "text": "I use ChatGPT extensively to document my thoughts, personal reflections, and research ideas. Discovering that entire conversations can potentially disappear without any warning makes me seriously concerned about the reliability of the platform as a long-term repository of information.",
+      "links": [
+       {
+        "label": "r/ChatGPT（ChatGPT silently lost conversation messages，27 条评论）",
+        "url": "https://www.reddit.com/r/ChatGPT/comments/1y9rfyy/chatgpt_silently_lost_conversation_messages/"
+       }
+      ]
+     },
+     {
+      "text": "More importantly, is there a reliable way to automatically back up every conversation outside ChatGPT so that this never happens again?",
+      "links": [
+       {
+        "label": "r/ChatGPT（同帖）",
+        "url": "https://www.reddit.com/r/ChatGPT/comments/1y9rfyy/chatgpt_silently_lost_conversation_messages/"
+       }
+      ]
+     },
+     {
+      "text": "I deleted the empty one, and somehow my main project disappeared along with it. All my conversations, months of work and project history were gone in an instant.",
+      "links": [
+       {
+        "label": "r/ChatGPT 评论（同帖）",
+        "url": "https://www.reddit.com/r/ChatGPT/comments/1y9rfyy/chatgpt_silently_lost_conversation_messages/"
+       }
+      ]
+     },
+     {
+      "text": "what I started doing is taking screenshots and comparing them to the JSON files and what I had on my screenshots did not match their files",
+      "links": [
+       {
+        "label": "r/ChatGPT 评论（同帖）",
+        "url": "https://www.reddit.com/r/ChatGPT/comments/1y9rfyy/chatgpt_silently_lost_conversation_messages/"
+       }
+      ]
+     },
+     {
+      "text": "If those chats matter, I'd request a full data export now and keep a copy somewhere else, rather than rely on the history sidebar.",
+      "links": [
+       {
+        "label": "r/ChatGPT 评论（同帖）",
+        "url": "https://www.reddit.com/r/ChatGPT/comments/1y9rfyy/chatgpt_silently_lost_conversation_messages/"
+       }
+      ]
+     }
+    ],
+    "existing": "ChatGPT 官方「导出数据」（邮件发送 ZIP，需手动申请）；各种「导出为 Markdown/PDF」的浏览器插件；手动复制粘贴到笔记软件；第三方多模型聊天客户端（自己保存记录）",
+    "defects": "官方导出要手动触发，没人会每天做；导出插件只导出当前页面，不会发现历史对话被删或被截断；不同设备之间的本地/云端记录不一致时，用户无法判断是没同步还是真丢了；丢失后没有证据说明「哪段对话、哪几条消息、何时消失」，客服难以处理；上传的文件和对话分开存放，恢复时对不上",
+    "solution": "一个「AI 对话保险箱」：①浏览器插件和桌面端在你聊天时实时把每条消息、上传的文件和项目结构保存到本地（或你自己的云盘），全文可搜索；②每天自动和云端历史比对：整段对话不见了、中间少了几条消息、项目被合并或删除，都会立刻提醒，并标出差异；③一键生成「丢失报告」（对话标题、时间、缺失的消息、本地备份的哈希和截图），方便提交给客服；④支持从本地备份恢复阅读，或者把对话内容整理后重新导入继续聊；⑤可同时覆盖 ChatGPT、Claude、Gemini 等，按项目归档。",
+    "mvp": "Chrome 插件：自动本地备份 ChatGPT 的全部对话（含项目和上传文件的文件名）+ 每日与云端列表比对的「消失提醒」+ 丢失报告导出 + 本地全文搜索。免费基础版，付费版支持多设备同步到自有云盘和多平台。",
+    "difficulty": null,
+    "potential": null
+   }
+  }
+ ]
+}
