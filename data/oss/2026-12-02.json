@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "type": "oss",
+  "date": "2026-12-02",
+  "day": {},
+  "items": [
+    {
+      "id": "oss-2026-12-02-safe-anything",
+      "date": "2026-12-02",
+      "type": "oss",
+      "rank": 1,
+      "title": "safe-anything：一条命令同时查代码漏洞、泄露密钥和 AI Agent 配置里的危险权限",
+      "summary": "safe-anything 是 MIT 开源的 Rust 单文件安全扫描器：112 条规则覆盖注入/XSS、几十家云与 AI 密钥、Docker/Actions/Terraform 错配、锁文件漏洞（OSV.dev），以及 Claude Code/Codex/Cursor 的 bypassPermissions、未锁版本 MCP、hooks 里的 curl|sh 等 Agent 配置风险；零配置、可当 MCP 服务器和 GitHub Action。v1.2.0 刚发，近 7 天约 100 次提交。",
+      "url": "https://github.com/erkamyaman/safe-anything",
+      "tags": [
+        "安全",
+        "AI Agent",
+        "MCP",
+        "开发者工具",
+        "Coding Agent"
+      ],
+      "raw_tags": [],
+      "score": 958,
+      "score_label": "★ 958",
+      "detail": {
+        "status": "picked",
+        "repo": "erkamyaman/safe-anything",
+        "homepage": null,
+        "stars": 958,
+        "forks": 119,
+        "license": "MIT",
+        "language": "Rust",
+        "latest_release": "v1.2.0",
+        "runners_up": [],
+        "body_md": "## safe-anything：一条命令同时查代码漏洞、泄露密钥和 AI Agent 配置里的危险权限\n\n**为什么今天值得试：** 天天用 Claude Code / Codex / Cursor 的人，最容易忽略的风险不在业务代码里，而在 `.claude/settings.json`、`.mcp.json`、hooks 和 skills 这些“决定 Agent 能做什么”的文件里。safe-anything 把这类检查和常规 SAST、密钥扫描、依赖漏洞检查合成一个零配置的 Rust 单文件工具，0.1 秒级扫完一个仓库，还能当 MCP 服务器让 Agent 在提交前、装别人的 skill/MCP 前自己先扫。v1.2.0 刚发（11-30 16:39 北京时间），12-02 08:19 北京时间还在合 PR。我在一个故意配错的目录里实测 `npx safe-anything@1.2.0 . --offline`：`bypassPermissions`、预批准的 `Bash`、没锁版本的 `npx` MCP 三项都被准确指出，并给了修法。\n\n- 仓库：https://github.com/erkamyaman/safe-anything （无独立官网；作者 erKam Yaman，也是此前推过的 rust-anything 作者）\n- 许可证：MIT；主语言 Rust；958★ / 119 fork；2026-11-23 00:44 北京时间建库；crates.io 与 npm 都有包\n\n### 解决什么问题、适合谁\n想在本地或 CI 里低成本挡住“明显的坑”：SQL/命令注入、XSS、`eval`、硬编码密钥、`.env` 提交、`NEXT_PUBLIC_`/`VITE_` 前缀把密钥打进前端包、Docker/GitHub Actions/K8s/Terraform 错配、锁文件里的已知漏洞版本，以及 AI Agent 配置的过度授权。适合个人开发者、vibe coding 出来的项目、给团队统一 Agent 配置的人，以及想在装第三方 skill / MCP 前先过一遍的人。\n\n### README 关键能力\n- **四类检查、112 条规则**：每条带 CWE 编号、OWASP 分类和修复说明。代码规则覆盖 JS/TS、Python、Go、Rust、Java、Kotlin、Scala、PHP、Ruby、C# 和 SQL；密钥规则覆盖 AWS、GitHub、OpenAI、Anthropic、Hugging Face、OpenRouter 等几十家，输出里自动打码。\n- **Agent 配置检查**：`bypassPermissions` / `--dangerously-skip-permissions`、预批准 `Bash`、`enableAllProjectMcpServers`、未锁版本的 `npx`/`uvx`/`docker` MCP、明文 MCP 令牌、`http://` 远程 MCP、hooks/skills 里的 `curl | sh`、提示注入文本、读取 `~/.ssh` 或云凭据的 skill、指令里的隐形 Unicode。\n- **依赖检查**：读 npm/yarn/pnpm/bun、Cargo、pip/poetry/uv/pdm、go.mod、Gemfile、composer、pubspec、Swift Package.resolved 等锁文件，对照 OSV.dev 给出最近的修复版本；这是唯一的联网动作，`--offline` 可关。\n- **能进流水线**：发现 high/critical 时退出码 1，扫描没完成（OSV 连不上、文件读不了）退出码 2 并说明原因，不会假装“没问题”；支持 `--json`、`--sarif`、基线文件（`--write-baseline` / `--baseline` 只拦新增问题，基线里存的是打码后整行的 SHA-256），以及官方 GitHub Action。\n- **给 Agent 用**：`safe-anything mcp` 启动 MCP 服务器（工具 `scan`、`list_rules`），也可作为 Claude Code 插件安装，附带教 Agent 如何分诊和修复的 skill。\n- **作者实测**：Apple M4 上扫 OWASP Juice Shop 1195 个文件 0.03 s、67 个发现（2–3 个误报）；express 0 个、flask 2 个（都算误报）、modelcontextprotocol/servers 1 个（`pull_request_target`）。README 自己承认最吵的规则是 `code.xss-inner-html`。\n\n### 近期活跃证据\n- **Release：** 11-23 起共 5 版，最新 v1.2.0（11-30 16:39 北京时间）一次性新增 18 条密钥规则、大幅扩展 `sql-injection`、支持 bun.lock、64 MB 内锁文件一遍读完（3 MB 的 package-lock 从 4.3 s 降到 0.12 s），23 位贡献者参与。\n- **提交：** 共约 167 次提交、32 位贡献者（erkamyaman 34、OnurrUgur 30、pranavarya007 19、brixtonpham 15），近 7 天约 100 次；最近一次 12-02 08:19 北京时间（修复“显式指定的文件读不了时误报干净”，#281），同时合入了隐形 Unicode 检测的扩展（#282）。\n- **Issues：** Issue 143 个、开放 8 个（另有 1 个 Renovate 看板），PR 147 个、已合并 134 个。外部用户报的问题修得很快：#280（12-01 09:36 北京时间报）次日早上就合入修复；#126 依赖里的 RUSTSEC 公告也已升级处理。但绝大多数 Issue 是作者自己拆的“规则漏报/误报”小任务，再由社区认领，真实用户讨论还不多。\n\n### 1–3 步上手\n1. 不装也能试：`npx safe-anything .`（或 `cargo install safe-anything && safe-anything .`）；先离线跑一次 `safe-anything . --offline --severity medium` 看噪音。\n2. 已有旧问题的仓库：`safe-anything . --write-baseline .safe-anything-baseline.json`，之后在 pre-commit / CI 里用 `--baseline` 只拦新增问题；CI 用 `erkamyaman/safe-anything@v1.2.0` 配 `upload-sarif` 把结果放进 Security 标签页。\n3. 交给 Agent：`claude mcp add safe-anything -- safe-anything mcp` 或 `codex mcp add safe-anything -- safe-anything mcp`，让它在提交前、安装别人的 skill/MCP 前先 `scan`。\n\n### 风险 / 注意点\n- **只是模式匹配**：README 明说它用正则加少量解析找已知模式，不做数据流追踪；“扫描干净”只代表这 112 种问题没找到，不等于代码安全，不能替代 CodeQL/Semgrep 或人工审查。\n- **很新、规则变化快**：建库约 10 天，规则几乎每天在加减，升级后基线哈希可能变（v1.2.0 就要求重写基线）；CI 里建议锁版本。\n- **社区讨论偏“刷 PR”**：Issue 多是作者拆好的小任务、大量一次性贡献者认领，质量靠作者把关；`xss-inner-html` 等规则会有误报。\n- **隐私**：依赖检查会把包名和版本发给 OSV.dev，敏感环境用 `--offline`；Claude Code 插件 / MCP 意味着让 Agent 运行一个第三方二进制，先在非敏感仓库试。README 还特意声明没有任何 safe-anything 币或代币，遇到打着这个名字卖币的都别信。\n",
+        "source_file": null,
+        "date_inferred": false
+      }
+    }
+  ]
+}
