@@ -1,0 +1,43 @@
+{
+ "schema_version": 1,
+ "type": "x",
+ "date": "2026-12-03",
+ "day": {
+  "digest": "今日 Dan Koe 发了一条关于心态的短帖：成功的人在失败或亏损后会迅速放下，立刻转向下一步。",
+  "by_source": {
+   "thedankoe": "观察到成功人士的共同点是失败后立刻放下、往前走，因为迟早都要放下，不如现在就做。"
+  },
+  "updated_at": "2026-12-03T07:22:00+08:00"
+ },
+ "items": [
+  {
+   "id": "x-2128164363651502519",
+   "date": "2026-12-03",
+   "type": "x",
+   "source": "thedankoe",
+   "post_id": "2128164363651502519",
+   "url": "https://x.com/thedankoe/status/2128164363651502519",
+   "posted_at": "2026-12-03T00:28+08:00",
+   "kind": "post",
+   "text": "A pattern I've noticed in successful people is that they simply move on.\n\nIf they lose money, they move on. If they fail, they immediately start thinking about what's next.\n\nThey understand that they will have to move on at some point, so they just choose to do it now.",
+   "article_title": null,
+   "reply_to": null,
+   "quoted": null,
+   "links": [],
+   "translation_zh": "我在成功人士身上注意到一个规律：他们就是会放下、往前走。\n\n赔了钱，他们往前走。失败了，他们立刻开始想下一步做什么。\n\n他们明白自己迟早都得往前走，所以干脆选择现在就走。",
+   "analysis": {
+    "summary": "Dan Koe 分享一个观察：成功的人在亏钱或失败后会迅速放下，立刻转向下一步。",
+    "points": [
+     "成功人士的共同规律是“放下、往前走”（move on）。",
+     "亏钱或失败后，他们马上思考接下来做什么。",
+     "既然迟早都要放下，他们选择现在就放下。"
+    ],
+    "why": "这是作者基于个人观察的观点，不是数据或研究结论。核心在于缩短失败后的沉溺时间、把注意力转向下一步，契合他一贯谈的心态与个人成长主题。",
+    "tags": [
+     "心态",
+     "个人成长"
+    ]
+   }
+  }
+ ]
+}
