@@ -1,0 +1,403 @@
+{
+ "schema_version": 1,
+ "type": "news",
+ "date": "2026-12-02",
+ "day": {
+  "window": "12/1 08:30 – 12/2 08:30 北京时间",
+  "note": "未使用 X 付费 API",
+  "footer": "来源主要是 HN（Algolia API，窗口内共 1,387 条 story）、GitHub releases、官方博客和技术媒体，没有使用 X 付费 API；Reddit 没有纳入。HN 前排的 Advent of Code 2026（HN 743）、巴菲特去世（HN 682 · 252 评）、Michael Caine 去世、Ty 1.0（Python 类型检查器，HN 404）、App Store 假冒 Meta 广告管理器应用（HN 401）等与本简报话题无关，不收录。格密码后续：Cloudflare《Post-quantum cryptography is still safe》（HN 229 · 40 评）和 argmin.net 的《Cryptopocalypse》（HN 453 · 254 评）是 12/1 已收录的 Anthropic 格密码结果的延伸讨论，结论仍是照常推进后量子迁移，不重复收录。Hetzner Inference API（HN 530 · 174 评）属于推理基础设施上新，与 agent 工程关系较远，不单列；Cloudflare Clairic / Clairic-flash 开放权重（HN 301 · 60 评）博客发表于 11/18，不算窗口内的新事件。Show HN：Draftmux（在独立编辑器里和 agent 一起打磨 PR 描述、Slack 消息并实时预览，HN 196 · 92 评）、GoModel 开源 AI 网关（HN 57 · 31 评）、《From one Claude Code session to a team of agents》个人经验分享（HN 59 · 31 评）偏工具或个人经验，不单列。「Claude 默默拒绝让监控摄像头代码描述种族和年龄」（HN 44 · 12 评）只有推文来源，不收录。Coding Agent 版本：Claude Code 2.1.333 已在 12/1 收录，2.1.334 的缓存相关改动并入第 1 条；Codex 窗口内只有 0.174 alpha；Qwen Code 只有 0.29.2-preview 和 nightly，Gemini CLI 只有 preview/nightly；Copilot CLI 1.0.118 新增 COPILOT_ALLOW_PROCESS_SPAWN=0（禁止运行时启动任何子进程，包括 shell 和 Git）、Assisted Permissions 可免确认删除未修改的已跟踪文件和向非默认分支的非强制推送，属小版本，只在这里提一句。Java 方面除第 8 条外，Spring AI、LangChain4j、MCP Java SDK 窗口内没有新版本；Spring AI 2.1 发布文里预告的 Spring AI Agent 孵化项目（计划 12 月初）尚未公开。MCP 方面窗口内只有商业 MCP 服务器上线和「哪款笔记应用的 MCP 最好」之类内容，不收录。Ontology 方向今天没有新内容。",
+  "highlights": [
+   1,
+   2,
+   3
+  ]
+ },
+ "items": [
+  {
+   "id": "news-2026-12-02-01",
+   "date": "2026-12-02",
+   "type": "news",
+   "rank": 1,
+   "title": "实测：Claude 默认 5 分钟的 prompt cache 让 coding agent 账单多出 23%——开发者离开 5–30 分钟再回来，Claude 81% 要整段重写缓存，GPT（30 分钟 TTL）只有约 2%",
+   "summary": "网关公司 Requesty 用 30 天真实 coding-agent 流量量化了「缓存 TTL」这项价目表上没写的成本，并实测了几种补救办法：最划算的是空闲 4.5 分钟发一次 max_tokens:0 的保活请求，半路把热缓存切到 1 小时反而会整段重写。",
+   "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+   "tags": [
+    "Context Engineering",
+    "Coding Agent",
+    "成本"
+   ],
+   "raw_tags": [
+    "Context Engineering",
+    "Coding Agent",
+    "成本"
+   ],
+   "score": 324,
+   "score_label": "HN 324 · 141 评",
+   "detail": {
+    "heat": "HN 324 · 141 评",
+    "highlight": true,
+    "event": "Requesty 统计了 10/24–11/22 期间 Claude Code、OpenCode、Codex、Pi、Kilo 经它转发的流量（只用 token 和计费计数，不看 prompt 内容）：开发者停顿超过 5 分钟后重建缓存，占 Claude 总账单的 23.1%，GPT 是 9.3%；差距几乎全部来自 5–30 分钟的停顿（Claude 15.2%，GPT 0.8%）。两家的缓存倍率一样（读 0.05x、写 1.25x），区别只在默认 TTL：Claude Opus/Sonnet 5.5 是 5 分钟（1 小时选项写入 2.0x），GPT-6.1 Sol 至少 30 分钟（Responses API 有 12 小时选项，写入 2.5x）。实测曲线：Anthropic API 上 4:45–5:00 的完整命中率 98.4%，5:15–5:30 掉到 6.5%；Anthropic 和 Vertex 从请求开始计时，推理很慢的回合会吃掉自己的 5 分钟。举例：一个 21 万 token 的 Opus 5.5 会话，停 8 分钟后，本该 0.04 美元的缓存读取变成 1.05 美元的缓存写入。补救办法实测：① 空闲 4.5 分钟后把上一次请求原样重发、max_tokens 设为 0（去掉 stream），按对话深度限制保活次数，净省 8–9%；② 停顿后第一次请求再「冷切换」到 1 小时，净省 5–7%；③ 从第一轮就用 1 小时，87–89% 的会话反而更贵；④ 在热的 5 分钟缓存上半路改成 1 小时标记，Anthropic API 和 Vertex 会读 0 token、按 2.0x 整段重写。其他限制：max_tokens:0 不能和开启的 thinking、结构化输出、强制 tool_choice、Batches 同用；count_tokens 不会刷新缓存；1 小时标记必须放在 5 分钟标记之前，否则 HTTP 400。同一窗口里 Claude Code 2.1.334 也在 modelPricing 和网关 pricing.overrides 里加了 cacheWrite5m / cacheWrite1h 两档价格，并让 --system-prompt 里 __SYSTEM_PROMPT_DYNAMIC_BOUNDARY__ 以上的部分单独设一个缓存断点。HN 评论里有人指出文章明显是 AI 写的、篇幅注水，作者又是卖网关的，数据需要自己复核。",
+    "why": "按单价比较模型会漏掉这一项：同样每百万 token 2 美元的 Sonnet 5.5 和 GPT-6.1 Sol，每次「喝杯咖啡」的期望成本差 34 倍（0.28 美元对 0.008 美元）。对自建 agent 平台的团队来说，缓存 TTL、断点位置和保活策略都属于 harness 设计，直接决定账单，而且问题集中在超过 1 小时、占约八成花费的长会话里。",
+    "use": "1）今天就从自己的 usage 日志里统计：距上一轮超过 300 秒、cache_read_input_tokens 接近 0、cache_creation_input_tokens 接近整段 prompt 的回合，这就是你的「停顿账单」；2）自研 harness（包括 Spring AI / LangChain4j 应用）把静态的系统提示和工具定义放在 1 小时断点，对话消息用 5 分钟，并保证 1h 标记在前；主线程超过第 5 轮再按深度加 max_tokens:0 保活，子 agent 和短任务不保活；3）不要在热缓存上中途升级到 1 小时，要切就在停顿后的第一轮切；4）评估模型成本时，用带人工停顿的多小时真实工作日回放，而不是只看价目表。",
+    "links": [
+     {
+      "name": "Requesty：Claude's 5-minute timer is 23% of your coding bill",
+      "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache"
+     },
+     {
+      "name": "Claude Code v2.1.334 release notes",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334"
+     },
+     {
+      "name": "HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50717029"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-02-02",
+   "date": "2026-12-02",
+   "type": "news",
+   "rank": 2,
+   "title": "后续：11/25 在 HN 求助「被指蒸馏 Claude」的那家公司，在黑五后最忙的一周被直接停用 claude-opus-5-5——被标记的其实是回归评测流量，作答后一周无人回复",
+   "summary": "做电商客服 agent 的 KonvoAI 说，他们走零数据留存（ZDR）推理通道，每天在 Claude 上花约 1,000 美元；靠跨模型族自动回退，商户没有感知。",
+   "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
+   "tags": [
+    "AI Agent",
+    "供应商风险",
+    "评测"
+   ],
+   "raw_tags": [
+    "AI Agent",
+    "供应商风险",
+    "评测"
+   ],
+   "score": 434,
+   "score_label": "HN 434 · 323 评",
+   "detail": {
+    "heat": "HN 434 · 323 评",
+    "highlight": true,
+    "event": "作者（KonvoAI，weli.dev 博客）在 11/25 发过 Ask HN：推理服务商的 Trust & Safety 来信说他们的部分流量「疑似违反 Anthropic 使用政策」（即蒸馏），限 24 小时自证。他们当天几小时内回复：被标记的是发布前的回归测试——一组固定的脚本化客服对话，在当前版本和改动版本上各跑多次，再由模型打分；说明了流量来源、所用 key、prompt 内容，确认输出从未用于训练，并主动提出可以用单独的 key 让对方加白名单、在请求里加元数据，还愿意提供代码、本地和生产日志、电话沟通。之后一周没有任何回复，12/1（作者当地时间）下午所有请求开始返回 `model: \"claude-opus-5-5\" is suspended for this organization`，没有事先通知、没有原因、没有申诉入口。业务没中断，是因为每个调用都配置了另一个模型族的回退，请求自动转到 OpenAI GPT；之后他们把受影响的部分固定到一个仍可用的旧 Claude 模型。作者列出日常模型花费约 1,300 美元/天，其中近 1,000 美元是 Opus 5.5；他还指出，被标记和停用的恰好都是 ZDR 通道，而 Anthropic 自己的 API 无法通过他们的服务商提供零留存，并质疑这类政策实际效果是在惩罚最在乎隐私的客户。评论区一部分人认为任何企业都该为这种情况准备多供应商或本地模型，另一部分人批评 Anthropic 缺少人工支持和申诉流程。",
+    "why": "这是继 11/25 Goodhart Labs 评测被反蒸馏分类器中断之后，第一例公开的「评测流量 → 被停用」完整案例：重复度高、成批发出的相似 prompt，正是所有认真做 LLM 回归测试的团队每天都会产生的流量形态。对把 Claude 放在客服、风控、支付等关键链路上的团队，这是实打实的单点故障风险。",
+    "use": "1）关键链路给每个 LLM 调用配置不同模型族的自动回退（并定期演练），回退路径也要跑同一套评测；2）把评测流量和生产流量分开：独立的组织/项目和 key、请求里带可识别的元数据，并提前和供应商或代理商确认这种流量形态是被认可的；3）在合同或采购评估里写明停用前通知期、原因说明和申诉流程，金融类场景尤其要求；4）记录并保留评测流量的用途证明（代码、日志、数据去向），被标记时能当天提交。",
+    "links": [
+     {
+      "name": "Anthropic suspended us in the most critical time of the year（weli.dev）",
+      "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/"
+     },
+     {
+      "name": "HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50716345"
+     },
+     {
+      "name": "11/25 原 Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50630809"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-02-03",
+   "date": "2026-12-02",
+   "type": "news",
+   "rank": 3,
+   "title": "AWS re:Invent 发布 Greenlight（预览）：用自然语言写 agent 规则，自动推理转成确定性规则，在 agent 的 harness 之外逐个动作强制检查；同时推出 IAM for agents 和按用户设预算上限的 Bedrock Gateway",
+   "summary": "官方示例就是「允许客服 agent 退款，但必须先完成规定检查、金额不超过批准额度」；以 Claude Code / Codex 插件和 Kiro power 的形式提供，规则部署到 AgentCore Gateway 和开源沙箱 Strands Box。",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/",
+   "tags": [
+    "AI Agent",
+    "支付",
+    "安全",
+    "治理"
+   ],
+   "raw_tags": [
+    "AI Agent",
+    "支付系统",
+    "安全",
+    "治理"
+   ],
+   "score": 3,
+   "score_label": "HN 3 · 1 评（Greenlight 帖，热度低但与支付风控直接相关）",
+   "detail": {
+    "heat": "HN 3 · 1 评（Greenlight 帖，热度低但与支付风控直接相关）",
+    "highlight": true,
+    "event": "12/1 AWS 宣布 Greenlight 预览：团队用自然语言写规则，Greenlight 也能从业务数据、流程文档、安全标准、runbook 和 agent 过往的 trace 里起草或推断规则，再用自动推理（AWS 十多年来用于 IAM Access Analyzer、S3 Block Public Access 的那套技术）把规则转成数学表示，找出规则之间的缺口和冲突，包括「几项权限组合起来可能导致意外动作」。规则批准后部署到 agent 的 harness 之外——AgentCore Gateway 和开源 agent 沙箱 Strands Box——agent 看不到也改不了，每个动作执行前都做确定性检查，违规就拦截；运行后 Greenlight 还会根据新的 trace 提议更新规则，由人比对批准。开发者在 Claude Code、Codex 插件或 Kiro 里输入「govern my agent」即可开始。预览区域为美东（弗吉尼亚、俄亥俄）、美西（俄勒冈）、法兰克福、爱尔兰、斯德哥尔摩和悉尼。公开的早期用户里有抵押贷款审计公司 LoanLogics（每个动作留下可审计的「为何通过」记录）、薪酬 SaaS Paylocity、Delta，Datadog 会把自家 AI Gateway 接上 Greenlight，用来限制累计模型花费。同场发布：IAM for agents 给每个 agent 独立身份，可以定义权限并查看它做过的动作；Bedrock Gateway（受限预览）可按用户、组或 IAM 角色设美元上限，超限的请求在到达模型前就被拦下，额度调整全部记入 CloudTrail；Bedrock 智能路由可以先以影子模式跑真实流量；AgentCore 按会话、trace、span 估算成本，内置评估器降价 10 倍、自定义评估器降价 3 倍；CloudWatch Omni 的 agent 实验在发布前给出通过/不通过的结论。",
+    "why": "「agent 能不能自己退款、转账」一直卡在两点：规则写在 prompt 里，agent 可以绕开；人工逐笔审批又无法规模化。Greenlight 把策略执行放到 agent 进程外，并做形式化的冲突检查，思路和支付系统里的限额/风控引擎一致。这是大云厂商第一次把它做成托管服务，并直接接入主流 coding agent。",
+    "use": "1）不管用不用 AWS，先把 agent 的高风险动作（退款、调额、转账、删数据）从 prompt 约束改成网关层的确定性策略：金额上限、前置检查、白名单，在 MCP 网关或工具代理里强制执行；2）给每个 agent 独立身份和最小权限，审计日志能回答「哪个 agent、凭什么规则、做了什么」；3）在模型网关上按用户/团队/agent 设硬预算，超限直接拒绝，而不是事后告警；4）关注 Greenlight 预览是否开放东京、新加坡等更多亚太区域（目前亚太只有悉尼），以及 Strands Box 的开源实现，可以参考它的规则表达方式来设计自己的策略 DSL。",
+    "links": [
+     {
+      "name": "AWS What's New：AWS Greenlight (Preview)",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/"
+     },
+     {
+      "name": "About Amazon：AWS Greenlight lets organizations trust AI agents",
+      "url": "https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents"
+     },
+     {
+      "name": "AWS News Blog：AWS builds for more ambitious agents",
+      "url": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/"
+     },
+     {
+      "name": "AgentCore 成本可见性",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-02-04",
+   "date": "2026-12-02",
+   "type": "news",
+   "rank": 4,
+   "title": "亚马逊发布首个开放权重模型 Ergo：1.1T 参数 MoE、每 token 激活 55B、1M 上下文，主打软件工程和 agent；Bedrock 上每百万 token 输入 1 美元、输出 3 美元，400+ token/s",
+   "summary": "官方称在其报告的 7 个编码基准上居美国开放权重模型第一；可直接接入 Claude Code、Codex、OpenCode 和 Kiro。许可证是亚马逊自定义的 Ergo Open-Weights License，不是 OSI 开源许可。",
+   "url": "https://www.aboutamazon.com/amazon-ergo",
+   "tags": [
+    "Coding Agent",
+    "开源模型",
+    "AI Agent"
+   ],
+   "raw_tags": [
+    "Coding Agent",
+    "开源模型",
+    "AI Agent"
+   ],
+   "score": 874,
+   "score_label": "HN 874 · 368 评（另有 TechCrunch 帖 174）",
+   "detail": {
+    "heat": "HN 874 · 368 评（另有 TechCrunch 帖 174）",
+    "highlight": false,
+    "event": "12/1 Amazon Frontier Model Research 发布 Ergo，权重已上 Hugging Face（Amazon-FMR/Ergo，另有 bf16、mxfp8 版本）。规格：MoE，总参数 1.1T、每 token 激活 55B，上下文 1M token、最长输出 128K。Bedrock 定价：输入 1 美元、缓存输入 0.03 美元、输出 3 美元（每百万 token），在 Trainium3 上输出超过 400 token/s；Turbo 模式在 Trainium3 + 基于 SRAM 的 Trainium3SR 上可达 2,200 token/s，受限预览、价格未公布。官方公布的成绩（标注「our runs」的为自测）：DeepSWE pass@1 74.2（Kimi K3.1 Pro 77.9、Opus 5.5 71.3、GPT-6 Astra 71.2）；AutomationBench-AA 70.0（第三方榜单）；Terminal-Bench Science 0.1 只有 21.3（GPT-6 Astra 67.9、Opus 5.5 61.2）。在亚马逊内部的留出任务集 FMR-Bench 上 65.4，高于其他开放权重模型，但明显低于 Opus 5.5（85.3）和 GPT-6 Astra（80.8）；平均每个任务 14.3 分钟、1.41 美元，官方称比 Opus 5.5 快 3.5 倍、成本为十分之一。Bedrock 上零数据留存；自托管时安全防护由使用者自己负责。许可证允许免费运行、微调、再分发和商用，但需遵守可接受使用政策。",
+    "why": "这是美国大厂少见的前沿级开放权重编码模型，价格和速度都瞄准「agent 跑很多步」的场景。对需要私有化部署或数据不出域的金融团队，它是 Kimi、GLM、Qwen 之外的新选项；但它在长程终端任务上与闭源前沿模型差距很大，基准成绩也以自测为主。",
+    "use": "1）把 Ergo 作为子 agent / 例行改动的低价模型加入对比：用自己的 Java 代码库和真实工单跑 A/B，重点看工具调用稳定性和长任务完成率，不要只看 DeepSWE；2）私有化前先让法务审一遍 Ergo Open-Weights License 和 AUP，确认和公司开源/合规政策是否兼容；3）1.1T 总参数自托管成本很高，先用 Bedrock（ZDR）验证效果，再评估 mxfp8 版本的部署资源；4）结合第 1 条：在 Bedrock 上它的缓存输入是 0.03 美元，算总成本时把缓存命中率一起算进去。",
+    "links": [
+     {
+      "name": "Introducing Amazon Ergo（About Amazon）",
+      "url": "https://www.aboutamazon.com/amazon-ergo"
+     },
+     {
+      "name": "Hugging Face：Amazon-FMR/Ergo",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo"
+     },
+     {
+      "name": "HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50718402"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-02-05",
+   "date": "2026-12-02",
+   "type": "news",
+   "rank": 5,
+   "title": "后续：Google 改写 Antigravity 服务条款第 6 条——明确允许从 Claude Code、Codex 等其他 harness 把未修改的 agy（含 agy -p 无头模式）当工具或子 agent 调用；违规只停用 Antigravity，不再波及整个 Google 账号",
+   "summary": "仍然禁止三件事：把 Antigravity 的 OAuth 令牌拿到官方运行时之外用、把 harness 改造成「裸模型代理」、多人共享/轮换账号——11/29 报过的 Pi「Google AI Ultra 订阅登录」这类桥接正好落在禁区。",
+   "url": "https://antigravity.google/terms",
+   "tags": [
+    "Coding Agent",
+    "AI Agent",
+    "合规"
+   ],
+   "raw_tags": [
+    "Coding Agent",
+    "AI Agent",
+    "合规"
+   ],
+   "score": 20,
+   "score_label": "HN 20 · 5 评（条款更新帖）；Flavio Copes 条款解读 HN 65 · 25 评",
+   "detail": {
+    "heat": "HN 20 · 5 评（条款更新帖）；Flavio Copes 条款解读 HN 65 · 25 评",
+    "highlight": false,
+    "event": "11/30 报过 Antigravity CLI 额度 4 倍扣费和「用 Gemini 会不会被封整个 Google 账号」的争议。12/1 Antigravity 负责人 Varun Mohan 宣布更新条款和 FAQ，Sundar Pichai 转发并表示已与团队开会，会在账号安全、流程和支持上继续改进。新的第 6 条原文要点：禁止（a）把 Antigravity 提供的权益或凭据（如 OAuth 令牌）直接用在官方运行时之外的第三方软件中；（b）修改或绕过 Antigravity 运行时，或把 harness 改造成外部 agent 循环或推理后端的裸模型代理；（c）在多个用户之间共享、合用或转售个人权益。但通过受支持的接口运行未修改的 harness 是允许的：用第三方 UI 包装（例如通过 ACP）、从另一个 harness 把它当工具或子 agent 调用、以无头模式使用 CLI、通过自定义 agent、MCP 服务器、skill、规则、hook、插件等扩展机制配置。违规的后果是停用 Antigravity 访问，并有申诉恢复的路径，不影响更广的 Google 账号。FAQ 同步把「从其他 harness 调用 agy -p」从「不支持」改成明确允许。需要注意：Google 的自动安全系统怀疑账号被盗或多账号欺诈时，仍可能临时锁定整个 Google 账号（Google 称正在扩大短信自助解锁）。",
+    "why": "这给「多 harness 编排」划出了清晰的合规边界：可以在 Claude Code / Codex 里把 Antigravity 当一个子 agent 用（它自己跑循环），但不能把订阅额度拆出来当便宜的模型 API。同样的「订阅 vs API」边界问题，Anthropic、OpenAI 的订阅条款里也存在。",
+    "use": "1）团队里如果有人用 OAuth 桥接（OpenCode/Pi/OpenClaw 插件）调用 Gemini 订阅，立即改成 Gemini API key（AI Studio 或企业平台）；2）多 agent 编排时，把外部订阅型 agent 封装成「子 agent 工具」——只传任务、收结果，不复用它的令牌；3）CI 和定时任务里用 agy -p 现在是允许的，但每个用户用自己的账号，不要共用一个订阅；4）开发用的订阅账号尽量和个人主账号分开，关键账号的恢复方式不要依赖单一 Gmail。",
+    "links": [
+     {
+      "name": "Google Antigravity 服务条款",
+      "url": "https://antigravity.google/terms"
+     },
+     {
+      "name": "Antigravity FAQ",
+      "url": "https://antigravity.google/docs/faq"
+     },
+     {
+      "name": "Flavio Copes：What gets accounts banned（含条款原文与对照表）",
+      "url": "https://flaviocopes.com/google-ai-account-bans/"
+     },
+     {
+      "name": "HN 讨论（条款更新）",
+      "url": "https://news.ycombinator.com/item?id=50711136"
+     },
+     {
+      "name": "HN 讨论（Flavio 文章）",
+      "url": "https://news.ycombinator.com/item?id=50712458"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-02-06",
+   "date": "2026-12-02",
+   "type": "news",
+   "rank": 6,
+   "title": "内核争议：Squashfs 作者为应对「AI 生成的漏洞报告潮」提交 23 个补丁，Andrew Morton 把补丁丢给 Claude Fable 审查并转述结果，作者当场爆发：「一个 AI 要求加这个检查，另一个 AI 又说不该加」",
+   "summary": "Fable 确实找到一个真 bug（开启动态调试时 squashfs_lookup 会解引用空指针），但其余意见被作者认为缺少上下文；他要求 Morton 以后不再经手 Squashfs，并抄送了 Phoronix。",
+   "url": "https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html",
+   "tags": [
+    "Coding Agent",
+    "代码审查",
+    "有争议"
+   ],
+   "raw_tags": [
+    "Coding Agent",
+    "代码审查",
+    "争议"
+   ],
+   "score": 216,
+   "score_label": "HN 216 · 182 评",
+   "detail": {
+    "heat": "HN 216 · 182 评",
+    "highlight": false,
+    "event": "Squashfs 作者 Phillip Lougher 提交的《[PATCH v3 00/23] Squashfs: fix a lot of AI issues and AI style issues》，是为了回应最近大量 AI 生成的代码问题报告。Andrew Morton 回信说他把补丁交给 Claude Fable 审查（「它能在沙箱里编译内核并在 VM 里跑」），转述了几条意见：08/23 补丁里 TRACE 用了值为 NULL 的 inode 而不是 dir，开启 CONFIG_DYNAMIC_DEBUG 后任何未命中 dcache 的查找都会触发 page fault；10/23 要求 fragment 索引必须紧接下一张表，一个带 8 字节填充、今天能正常挂载的镜像会被拒绝（返回 -EINVAL）；15/23 同样会拒绝大小等于块大小的压缩块，问是否确认没有任何 mksquashfs 或第三方实现生成过这种镜像；还指出这些补丁在 changelog 里描述了权限绕过，却没有抄送 stable。Lougher 承认 08/23 是笔误，但反驳说元数据之间本来就不该有填充，这个检查正是另一个 AI 审查工具 Sashiko 抱怨「不够严格」后才加的，「现在你又说另一个 AI 抱怨它不该加」，「AI 找茬的能力让人筋疲力尽，它缺少上下文和洞察」。他在邮件最后表示几乎要辞去维护者职务，要求 Morton 不再经手 Squashfs。这封邮件是 11/23 发的，在窗口内被顶上 HN。评论区有人认为看不出 Morton 有「霸凌」，也有人指出核心问题是项目大量隐性知识没写下来，AI 照本宣科提出的修改会让维护者陷入反复改回的循环。",
+    "why": "这是「AI 审查 AI 时代的代码」在顶级开源项目里的真实摩擦：AI 审查能抓到人漏掉的 bug，但不同工具的意见可能互相矛盾，而判断「这个检查是否会破坏历史兼容」需要只有维护者才有的上下文。企业里引入 AI code review、让 agent 修安全扫描结果，也会遇到同样的问题。",
+    "use": "1）把模块的设计不变量和兼容性约束（例如「元数据之间不允许填充」「必须兼容哪些历史版本生成的数据」）写进 REVIEW.md / AGENTS.md，让 AI 审查有据可依；2）AI 审查意见分级：可复现的 bug（附重现步骤）优先处理，风格和「更严格的检查」类意见必须说明兼容性影响才接受；3）不要让多个 AI 审查工具的意见直接互相「打架」，团队指定一个工具为准，冲突时由模块负责人裁决；4）收紧格式校验（报文、文件、协议）前，先用历史生产数据回放，确认不会拒掉以前合法的输入——支付报文尤其如此。",
+    "links": [
+     {
+      "name": "LKML：Re: [PATCH v3 00/23] Squashfs: fix a lot of AI issues",
+      "url": "https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html"
+     },
+     {
+      "name": "HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50713966"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-02-07",
+   "date": "2026-12-02",
+   "type": "news",
+   "rank": 7,
+   "title": "Agent 支付两则：Mastercard 与泰国 Krungthai 银行做 agent 购物「银行账户直付」PoC，泰国清算机构称这是首笔经 PromptPay「Request to Pay」完成的 agent 实时支付；Meta 的 299 美元 Muse Charm 目前只能让 Muse agent 帮你下单",
+   "summary": "一个是把实时支付（A2A）接进 Mastercard Agent Pay 的信任框架，一个是消费级 agent 成了唯一的下单渠道——agent 支付从卡组织试点走向真实销售入口。",
+   "url": "https://www.prnewswire.com/apac/news-releases/mastercard-and-krungthai-bank-expand-agentic-commerce-with-bank-account-payments-302952620.html",
+   "tags": [
+    "支付",
+    "AI Agent",
+    "Agentic Commerce"
+   ],
+   "raw_tags": [
+    "支付系统",
+    "AI Agent",
+    "Agentic Commerce"
+   ],
+   "score": 7,
+   "score_label": "Muse Charm 帖 HN 7 · 3 评；Mastercard × Krungthai 无 HN 讨论（官方新闻稿）",
+   "detail": {
+    "heat": "Muse Charm 帖 HN 7 · 3 评；Mastercard × Krungthai 无 HN 讨论（官方新闻稿）",
+    "highlight": false,
+    "event": "12/1 Mastercard 与 Krungthai Bank 宣布合作：消费者通过 AI agent 购物时，可以用绑定的银行账户付款，方案可能使用泰国国家实时跨行支付系统 PromptPay 做基于账户的支付授权，商户沿用现有的收单接入。泰国清算机构 National ITMX 的总经理表示支持「首笔通过 PromptPay Request to Pay 服务完成的 agentic commerce 实时支付交易」。Mastercard 强调 Agent Pay 由 agent 身份识别、token 化凭证和认证三部分组成，让商户知道「是 agent 在交易、它被授权做什么、由谁授权」，并在与 Google 共同开发 Verifiable Intent（防篡改地记录消费者指令）。同日 Engadget 报道：Meta 的 Muse Charm（299 美元、含 12 个月 5G 服务）门店周四才开卖，目前唯一的下单方式是让 Meta 的 Muse agent 代买——首次需要给 Muse 绑定一张信用卡，以前用 Muse 买过东西的可跳过；Meta CTO Bosworth 也发帖说「让你的 Muse 给你买一个 Muse Charm」。",
+    "why": "亚太的 agent 支付在快速向「账户直付 + 实时支付」扩展（11/26 已报连连 × Visa、11/28 报过英国 Pay by Bank）。对接入 PromptPay、FPS、PIX 这类实时支付的团队来说，Request to Pay 是最自然的「agent 发起、用户确认」模式。Meta 让 agent 成为唯一下单渠道，说明商户侧很快会遇到大量「agent 代付」订单。",
+    "use": "1）实时支付通道评估 Request to Pay（R2P）作为 agent 场景的默认流程：agent 发起请求，用户在银行 App 确认，资金流不经过 agent；2）订单和支付报文里预留「agent 身份 / 授权范围 / 用户指令摘要」字段，为日后对接 Agent Pay、Verifiable Intent 和争议处理做准备；3）风控把「agent 发起」作为独立维度建模（额度、商户类别、频次），不要和普通 CNP 交易混在一个模型里；4）关注 Mastercard 新加坡创新中心后续公布的 PoC 细节，尤其是 R2P 下的退款和争议流程。",
+    "links": [
+     {
+      "name": "Mastercard × Krungthai Bank 新闻稿（PR Newswire）",
+      "url": "https://www.prnewswire.com/apac/news-releases/mastercard-and-krungthai-bank-expand-agentic-commerce-with-bank-account-payments-302952620.html"
+     },
+     {
+      "name": "Engadget：Meta's Muse Charm is on sale now, but you have to ask your agent to buy one",
+      "url": "https://www.engadget.com/2332605/metas-muse-charm-is-on-sale-now-for-dollar299-b"
+     },
+     {
+      "name": "HN 讨论（Muse Charm）",
+      "url": "https://news.ycombinator.com/item?id=50720208"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-02-08",
+   "date": "2026-12-02",
+   "type": "news",
+   "rank": 8,
+   "title": "JDK 28 功能集定型：JEP 548 Vector API（第 13 次孵化）12/1 正式进入 Targeted，共 12 个 JEP——Structured Concurrency 和 PEM 编码 API 转正，Value Objects 首次预览，12/3 进入 Rampdown 第一阶段",
+   "summary": "JDK 28 计划 2027-03-09 GA；对 Java 后端和支付系统最相关的是结构化并发转正、PEM 密钥/证书编解码进入标准 API、AOT 代码编译和 ZGC 启动优化。",
+   "url": "https://openjdk.org/projects/jdk/28/",
+   "tags": [
+    "Java",
+    "JDK"
+   ],
+   "raw_tags": [
+    "Java",
+    "JDK"
+   ],
+   "score": null,
+   "score_label": "无社区热度数据（OpenJDK 官方页面，12/1 21:03 UTC 更新）",
+   "detail": {
+    "heat": "无社区热度数据（OpenJDK 官方页面，12/1 21:03 UTC 更新）",
+    "highlight": false,
+    "event": "OpenJDK JDK 28 项目页 12/1 更新：JEP 548 Vector API（第十三次孵化，负责人 Paul Sandoz）进入 Targeted。目前 JDK 28 已定的 JEP 共 12 个：401 Value Objects（预览，值对象不可变、没有对象身份，JVM 可以更高效地表示）；535 Shenandoah 默认改为分代模式；539 JVM 严格字段初始化（预览）；540 Simple JSON API（孵化，标准库解析和生成 JSON，不再依赖外部库）；541 弃用 macOS/x64 移植并计划移除；542 PEM 编码加密对象（JDK 25、26、27 三次预览后转正，可把密钥、证书、CRL 与 PEM 互相转换）；543 Structured Concurrency（转正）；544 AOT 代码编译（在训练运行里把应用代码编译成本地代码并存进 AOT 缓存）；545 ZGC 更快的启动和预热；546 ZGC 自适应堆大小；547 Lazy Constants（第四次预览）；548 Vector API。时间表：2026/12/03 Rampdown 第一阶段（从主线分支），2027/01/14 第二阶段，2027/02/04 进入 RC，2027/03/09 GA。",
+    "why": "12/3 分支之后，JDK 28 基本不会再加新特性，团队可以开始按确定的功能集做升级规划。结构化并发转正后，用虚拟线程扇出调用（查余额、风控、路由）并统一取消和超时就有了稳定 API；PEM API 让证书和密钥处理可以不再依赖 BouncyCastle 的部分功能。",
+    "use": "1）用 JDK 28 EA 构建跑一遍现有测试，重点看 Shenandoah 默认分代模式和 ZGC 自适应堆对延迟敏感服务的影响；2）把用 StructuredTaskScope 预览 API 写的代码改成正式 API，检查转正时的 API 变化；3）盘点代码里手写 PEM 解析或为此引入 BouncyCastle 的地方，评估迁移到 java.security 的 PEM API；4）冷启动敏感的服务（如按需扩容的支付网关）试验 JEP 544 的 AOT 缓存，比较启动和预热时间。",
+    "links": [
+     {
+      "name": "OpenJDK：JDK 28 项目页",
+      "url": "https://openjdk.org/projects/jdk/28/"
+     },
+     {
+      "name": "JEP 548: Vector API (Thirteenth Incubator)",
+      "url": "https://openjdk.org/jeps/548"
+     },
+     {
+      "name": "JEP 543: Structured Concurrency",
+      "url": "https://openjdk.org/jeps/543"
+     },
+     {
+      "name": "JEP 542: PEM Encodings of Cryptographic Objects",
+      "url": "https://openjdk.org/jeps/542"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-02-09",
+   "date": "2026-12-02",
+   "type": "news",
+   "rank": 9,
+   "title": "高赞观点：Armin Ronacher《Bob's Company》——一位老板迷上 vibe coding，裁掉 16 名工程师中的 13 人，让剩下 3 人审他和 agent 周末产出的 PR；可同样的工具也让别人能轻易复制他的小众生意",
+   "summary": "Flask 作者用一则短寓言讨论「AI 降低护城河」的两面：老板以为 agent 能替代工程师，却忽视了 agent 同样在消解自己行业的进入门槛。",
+   "url": "https://lucumr.pocoo.org/2026/11/28/bob/",
+   "tags": [
+    "有争议",
+    "Coding Agent",
+    "工程管理"
+   ],
+   "raw_tags": [
+    "争议",
+    "Coding Agent",
+    "工程管理"
+   ],
+   "score": 484,
+   "score_label": "HN 484 · 283 评",
+   "detail": {
+    "heat": "HN 484 · 283 评",
+    "highlight": false,
+    "event": "文章发表于 11/28，12/1 登上 HN。故事主角 Bob 27 年前做出一款汽车爱好者软件，公司一直靠这个小众市场养活 16 名工程师。过去九个月他沉迷 Claude 和 Codex，看了财报后裁到只剩 3 名最好的工程师，他们每天的工作就是「审」Bob 周末口述给 agent 生成的大量 PR。Ronacher 指出：这个小众市场以前没人进来，是因为需要专门知识、逆向工程的动力和接触特定车型的条件，而现在「模型已经知道了大部分要花多年才能摸清的东西」；剩下三名工程师士气低落，也可能离开。结尾：Bob 可能得到一家更精简、更好的公司，也可能最后只剩自己、客户越来越少。评论区分歧明显：有人认为客户关系和行业判断才是 Bob 真正的护城河；有人认为「让资深工程师专职审 slop」的设定不现实，好工程师会自己用 agent 写或者直接走人；也有人担心这种模式已经很常见。",
+    "why": "这篇文章戳中了当前用 agent 提效的一个常见误区：把「产出更多代码」等同于「需要更少工程师」，把审查负担转嫁给少数人，同时忽略了对手也在用同样的工具。对靠领域知识（如支付清算、监管规则）建立壁垒的团队，这也是一次提醒。",
+    "use": "1）引入 agent 后，同时统计「审查负担」：每人每周需要审的 PR 数和行数、返工率，而不只看合入数量；2）明确规定谁能直接向主干提 agent 生成的 PR，非工程角色的产出必须先由提交者自己跑通测试和验收；3）重新评估自家的壁垒：哪些领域知识已经能被模型轻易获得，哪些（客户关系、牌照、清算接入、数据）才是真正难复制的，把资源投到后者。",
+    "links": [
+     {
+      "name": "Armin Ronacher：Bob's Company",
+      "url": "https://lucumr.pocoo.org/2026/11/28/bob/"
+     },
+     {
+      "name": "HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50712373"
+     }
+    ]
+   }
+  }
+ ]
+}
