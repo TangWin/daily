@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "type": "oss",
+  "date": "2026-12-03",
+  "day": {},
+  "items": [
+    {
+      "id": "oss-2026-12-03-gguf-radar",
+      "date": "2026-12-03",
+      "type": "oss",
+      "rank": 1,
+      "title": "GGUF Radar：下载本地模型前，先查 GGUF 里有没有藏恶意代码和“投毒”聊天模板",
+      "summary": "GGUF Radar 是 MIT 开源的 Python 命令行工具：不运行模型、不渲染模板，只读 GGUF 结构和 Jinja 聊天模板，查出藏在张量之后的程序和诱导用户/Agent 执行命令的投毒模板，可直接扫 Hugging Face 仓库（每个文件只取几 MB）、生成权重不变的干净副本、对比原模型模板，退出码可接 CI。v0.1.8 今晨刚发，6 天发了 9 版。",
+      "url": "https://github.com/Root0ne/gguf-radar",
+      "tags": [
+        "安全",
+        "模型",
+        "开发者工具",
+        "供应链安全",
+        "本地推理"
+      ],
+      "raw_tags": [],
+      "score": 624,
+      "score_label": "★ 624",
+      "detail": {
+        "status": "picked",
+        "repo": "Root0ne/gguf-radar",
+        "homepage": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+        "stars": 624,
+        "forks": 63,
+        "license": "MIT",
+        "language": "Python",
+        "latest_release": "v0.1.8",
+        "runners_up": [],
+        "body_md": "## GGUF Radar：下载本地模型前，先查 GGUF 里有没有藏恶意代码和“投毒”聊天模板\n\n**为什么今天值得试：** 用 llama.cpp / Ollama / LM Studio 跑社区量化模型的人越来越多，但 GGUF 文件不只有权重，还带一段 Jinja 聊天模板，每轮对话都会先经过它。已有公开研究发现，攻击者会把程序藏在最后一个张量之后（加载器根本不读那里），或者改模板让模型叫用户、叫 Coding Agent 去下载并运行脚本。GGUF Radar 不运行模型也不渲染模板，只读文件结构和模板文本就给出结论；扫 Hugging Face 上的模型只下载需要的那一小段。v0.1.8 今天凌晨刚发（12-03 05:14 北京时间）。我实测 `gguf-radar scan Qwen/Qwen2.5-0.5B-Instruct-GGUF`：8 个量化文件每个只取约 6.29 MB，9 秒全部 `CLEAN`；Issue #45 里那个藏了反连 shellcode 的 226 字节样本，0.1.7 判 `SUSPICIOUS`，0.1.8 已判 `MALICIOUS`。\n\n- 仓库：https://github.com/Root0ne/gguf-radar （PyPI 包 `gguf-radar`；仓库主页链接的是它依据的研究文章 https://malspark.com/blog/malicious-gguf-models-hugging-face/ ）\n- 许可证：代码 MIT（文档、logo 和 YARA 规则为 CC BY 4.0）；主语言 Python 3.10+；624★ / 63 fork；2026-11-28 00:43 北京时间建库\n\n### 解决什么问题、适合谁\n从 Hugging Face 拉第三方 GGUF（尤其是改过模板的“修复版”“MTP 版”“无审查版”）、在团队里分发本地模型、或让 Agent 自己下载模型的人：在加载前先过一遍，挡住“权重后面藏程序”和“模板里藏命令”这两类已知供应链攻击。也适合放进 CI，给内部模型仓库做准入检查。\n\n### README 关键能力\n- **扫描**：`gguf-radar scan` 支持本地文件和 Hugging Face 仓库（会扫仓库里每个 GGUF），也检查 Safetensors / PyTorch 模型的聊天模板（只查模板）。\n- **四种结论 + 退出码**：`CLEAN`、`SUSPICIOUS`（需要人看）、`MALICIOUS`（命中真实攻击用过的模式）、`ERROR`；退出码 0 / 2 / 1，可直接拦 CI。\n- **净化**：`gguf-radar sanitize suspicious.gguf -o clean.gguf` 生成权重不变的干净副本，可去掉或替换模板。\n- **对比原模型模板**：`compare-template ./model.gguf --base Qwen/Qwen2.5-0.5B-Instruct`，不靠规则，直接列出和原版模板的每处差异。\n- 附带对应研究文章里攻击手法的 YARA 规则（`rules/`），以及 CI / Python 用法和一页写得很老实的“局限性”文档。\n\n### 近期活跃证据\n- **Release：** 11-28 起共 9 版（v0.1.0 → v0.1.8），最新 v0.1.8（12-03 05:14 北京时间）新增按平台调用约定识别 padding 和文件尾部的系统调用桩（#46、#47），并按“写出了什么”给模板分支定级（#44）。\n- **提交：** 约 65 次提交，Root0ne 56 次，另有 rujui7142、zachisfine、shiwng、myamada9999 等外部贡献；最近一次 12-03 05:10 北京时间；采用 dev 分支开发、main 只放发布，发布走 workflow、actions 锁定到提交哈希。\n- **Issues：** Issue 4 个全部关闭，PR 45 个合并 43 个。维护者回复具体、修得快：#25 误报（社区 froggeric 模板被判可疑）11-30 08:31 北京时间报，当天 19:26 随 v0.1.5 修复；#21 指出 llama.cpp 会用 `tokenizer.chat_template.tool_use` 这类命名模板而扫描器漏看，约 10 小时内合入修复；#34 为判断 UNUSED token 行是否可疑，专门测了 154 个公开文件后才决定只写进局限性文档而不硬上规则。\n\n### 1–3 步上手\n1. `pip install gguf-radar`（建议放进独立 venv）。\n2. 下载前先扫远端：`gguf-radar scan 作者/仓库名-GGUF`；已下载的扫本地：`gguf-radar scan ./model.gguf`。\n3. 遇到 `SUSPICIOUS`：用 `compare-template --base 官方原模型` 看模板改了什么；确认要用就 `sanitize` 出干净副本，CI 里按退出码 2 拦截。\n\n### 风险 / 注意点\n- **很新、基本单人维护**：建库不到一周、版本号还在 0.1.x，规则几乎每天在调；CI 里建议锁版本。\n- **只认已知模式**：局限性文档明说精心绕开规则的模板能通过，只在“带工具调用时”才作恶的模板也可能漏；反过来，系统提示里写“不要运行 reg add”这类说明也会被判 `SUSPICIOUS`。`CLEAN` 不等于安全，`compare-template` 也只有在你指定的原模型本身可信时才有意义。\n- **覆盖面有限**：对 Safetensors / PyTorch 只检查聊天模板，不替代 pickle 反序列化之类的扫描；它也不判断权重本身是否被“后门训练”。\n- 匿名访问 Hugging Face 公共 API，大量扫描可能遇到限速；`sanitize` 会生成新文件，原文件和哈希请自行留档。\n",
+        "source_file": null,
+        "date_inferred": false
+      }
+    }
+  ]
+}
