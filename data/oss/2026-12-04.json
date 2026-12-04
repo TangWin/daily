@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "type": "oss",
+  "date": "2026-12-04",
+  "day": {},
+  "items": [
+    {
+      "id": "oss-2026-12-04-freehand",
+      "date": "2026-12-04",
+      "type": "oss",
+      "rank": 1,
+      "title": "Freehand：微软研究院的极简 Agent 外壳，只给前沿模型一个 bash 和自管上下文",
+      "summary": "Freehand 是微软研究院 MIT 开源的编程/终端 Agent 外壳：约 200 词提示词、一个 bash 工具、模型自己设超时、自己管理上下文。官方在 5 个基准上对比 Codex、Claude Code 等，分数更高、花费更低。12-03 刚发论文和 v0.1.0/v0.1.1，提供终端、Web 和桌面三种界面，支持 ChatGPT 登录、Anthropic 和 OpenAI 兼容接口。",
+      "url": "https://github.com/microsoft/FreeHand",
+      "tags": [
+        "AI Agent",
+        "Coding Agent",
+        "开发者工具",
+        "Agent 外壳"
+      ],
+      "raw_tags": [],
+      "score": 1168,
+      "score_label": "★ 1168",
+      "detail": {
+        "status": "picked",
+        "repo": "microsoft/FreeHand",
+        "homepage": "https://microsoft.github.io/FreeHand/",
+        "stars": 1168,
+        "forks": 97,
+        "license": "MIT",
+        "language": "Python",
+        "latest_release": "v0.1.1",
+        "runners_up": [],
+        "body_md": "# Freehand：微软研究院的极简 Agent 外壳，只给模型一个 bash 和自管上下文\n\n**今天为什么值得试：** 论文和 PyPI 包（freehand-ai）12 月 3 日刚公开，24 小时内发了 v0.1.0、v0.1.1 两版，合入几十个修复。它的思路和 Codex、Claude Code 正好相反：不预设工具、流程和自动压缩，让前沿模型自己决定怎么做。官方基准称分数更高、花费更低。手上有 ChatGPT Plus/Pro 或 Anthropic Key 的人，今天就能拿来和现有编程 Agent 对比。\n\n仓库：https://github.com/microsoft/FreeHand\n\n## 它解决什么问题 / 适合谁\n主流 Agent 外壳会塞进很长的系统提示词、20 多个预设工具、固定超时和按阈值自动压缩。Freehand 认为这些对前沿模型是束缚，于是只给模型约 200 词的运行时描述（开始前约 0.35K token）、一个 `bash` 工具和每轮的“仪表”（上下文大小、token 与缓存占比、花费、耗时），并让模型自己裁剪历史。适合用 GPT-6-astra、Claude Opus 5.5 这类顶级模型写代码、跑终端任务的人，也适合研究 Agent 外壳设计的人。\n\n## README 要点\n- **四件事交给模型：** 策略不写规则，只做描述；执行只给一个 bash，每条命令的超时由模型设，也能放到后台跑；上下文由模型自己管理。自动压缩仍可在 Settings → Context 里开启，默认关闭（实现改编自 pi）。\n- **官方结果：** 5 个基准、3 个模型家族、11 种设置下，分数和花费每项都最好，平均耗时也最短。与官方外壳相比平均高 5.1 分、便宜 49%。例如 Terminal-Bench 4 + Claude Opus 5.5：61.9%/每任务 $3.38，Claude Code 是 54.9%/$4.91。**但 README 也说明，换成较弱的模型时顺序会反过来**（GPT-6 Sol、Sonnet 5.5、DeepSeek V4.1 Flash 都是各家官方外壳更好）。\n- **三种界面：** 终端（`freehand`、`-c` 续接、`-p` 无头模式）、浏览器（`freehand web`），以及桌面 App 测试版（文件、改动、Git、终端放在对话旁边）。三者共享会话，并支持逐轮撤销、切换模型、显示花费，以及导出 HTML。\n- **模型来源：** 默认 OpenAI（ChatGPT Plus/Pro 登录或 API Key），也支持 Anthropic、实验性 GitHub Copilot、任意 OpenAI 兼容 Chat Completions，或通过 LiteLLM 等网关接入；`/model` 可在会话中切换。\n- **安全模型：** 无遥测；`AGENTS.md` 和项目 skill 只在你信任的目录加载。\n\n## 近期活跃证据\n- **Issues：** 共 35 个、开放 15 个。最近有 Copilot 推理设置、Chat Completions 422 卡住会话、`/undo` 误删嵌套 Git 仓库等真实问题报告，以及 Bedrock、Azure OpenAI、MiMo 预设和 ACP 支持等需求。多数在当天就由 PR 修复或合入，例如 #59 嵌套仓库数据丢失由 #89 修复、#85 User-Agent 由 #90 修复。Issue 下的讨论回复不多，主要靠 PR 解决。\n- **Release：** v0.1.0（12-03 09:21 北京时间）首个公开预览版，带未签名 macOS/Linux 桌面安装包；v0.1.1（12-03 12:53 北京时间）修了终端主题、Office 附件、升级时的后台服务和 deb 打包问题。\n- **提交：** 共约 79 次，其中 12-03 以来 66 次。主力是 ClarenceStark（64 次），其次是 Yif-Yang。最近一次在 12-04 05:42 北京时间。PR 共 63 个、合并 25 个，方向集中在多模型接入、会话回滚和桌面端稳定性。\n\n## 快速上手\n1. `uv tool install freehand-ai`（或 `pip install freehand-ai`，需 Python 3.10+；支持 macOS、Linux、WSL2）。\n2. `freehand login` 用 ChatGPT Plus/Pro 登录，或 `freehand login anthropic` 后加 `--provider anthropic`。\n3. **在容器或虚拟机里**进入一个测试项目，运行 `freehand -p \"fix the failing test\"`，或 `freehand web` 开浏览器界面，再和你常用的 Codex/Claude Code 比较花费与结果。\n\n## 风险与注意点\n- **没有沙箱，也没有审批提示**：模型的命令用你的权限直接执行，能动你的文件、网络、凭据和环境变量。官方建议不受信任的代码放在容器或虚拟机里跑。\n- 只在前沿模型上占优，用弱模型反而更差；基准数据来自团队自己的论文。\n- Alpha 阶段，项目公开才 1 天左右，变化很快。刚修过 `/undo` 误删嵌套 Git 仓库这类数据风险，务必升到最新版。\n- 桌面包未签名（macOS 需 `xattr -cr`），原生 Windows 还不支持；Web/桌面界面会向 Google favicon 服务加载网站图标。\n",
+        "source_file": null,
+        "date_inferred": false
+      }
+    }
+  ]
+}

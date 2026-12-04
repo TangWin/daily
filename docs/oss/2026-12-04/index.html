@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开源 2026-12-04 · Peter 的每日雷达</title>
+<meta name="description" content="12月4日 开源推荐：Freehand：微软研究院的极简 Agent 外壳，只给前沿模型一个 bash 和自管上下文">
+<link rel="canonical" href="https://tangwin.github.io/daily/oss/2026-12-04/">
+<meta property="og:title" content="开源 2026-12-04 · Peter 的每日雷达"><meta property="og:description" content="12月4日 开源推荐：Freehand：微软研究院的极简 Agent 外壳，只给前沿模型一个 bash 和自管上下文"><meta property="og:url" content="https://tangwin.github.io/daily/oss/2026-12-04/"><meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
+<link rel="alternate" type="application/rss+xml" title="AI 工程新闻 · Peter 的每日雷达" href="/daily/news/rss.xml"><link rel="alternate" type="application/rss+xml" title="产品 Idea Top 5 · Peter 的每日雷达" href="/daily/idea/rss.xml"><link rel="alternate" type="application/rss+xml" title="开源推荐 · Peter 的每日雷达" href="/daily/oss/rss.xml">
+<script>/* mark JS + apply saved theme before paint */(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('hub-theme');if(t)d.dataset.theme=t}catch(e){}})()</script>
+<link rel="stylesheet" href="/daily/assets/style.css">
+</head>
+<body data-base="/daily/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site">
+  <div class="bar wrap">
+    <a class="brand" href="/daily/"><span class="logo" aria-hidden="true"></span><span>Peter 的每日雷达</span></a>
+    <nav class="nav" aria-label="频道"><a href="/daily/" data-nav="home">今天</a><a href="/daily/news/" data-nav="news">新闻</a><a href="/daily/idea/" data-nav="idea">产品 Idea</a><a href="/daily/oss/" data-nav="oss" class="on" aria-current="page">开源</a><a href="/daily/x/" data-nav="x">信源</a></nav>
+    <form class="search" role="search" id="searchForm" action="/daily/search/" method="get">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" name="q" type="search" placeholder="搜索标题、标签、内容" aria-label="搜索" autocomplete="off">
+    </form>
+    <div class="acts">
+      <a class="icon-btn blog" href="https://tangwin.github.io/blog/" title="博客">博客</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题" title="主题：跟随系统（点击切换）"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<div class="narrow ch-oss"><div class="crumbs"><a href="/daily/">今天</a> / <a href="/daily/oss/">开源</a> / 2026-12-04</div>
+<header class="page-h"><div class="eyebrow"><i style="background:var(--oss)"></i>Daily OSS Pick · 12.04</div>
+<h1>2026年12月4日 <small>周五 · 开源推荐</small></h1>
+<div class="facts"><a class="rss" href="/daily/oss/rss.xml" title="开源 RSS"><svg viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/></svg>RSS</a></div></header>
+<article class="repo-card" id="c-oss-2026-12-04-freehand">
+<div class="repo"><a href="https://github.com/microsoft/FreeHand" target="_blank" rel="noopener">microsoft/FreeHand ↗</a> <span class="badge ch-oss">当日推荐</span></div>
+<div class="t">Freehand：微软研究院的极简 Agent 外壳，只给前沿模型一个 bash 和自管上下文</div><p>Freehand 是微软研究院 MIT 开源的编程/终端 Agent 外壳：约 200 词提示词、一个 bash 工具、模型自己设超时、自己管理上下文。官方在 5 个基准上对比 Codex、Claude Code 等，分数更高、花费更低。12-03 刚发论文和 v0.1.0/v0.1.1，提供终端、Web 和桌面三种界面，支持 ChatGPT 登录、Anthropic 和 OpenAI 兼容接口。</p>
+<div class="kv"><span class="star"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>1,168</span><span class="tag">97 forks</span><span class="tag">MIT</span><span class="tag">Python</span><span class="tag">最新发布 v0.1.1</span><a class="tag" href="https://microsoft.github.io/FreeHand/" target="_blank" rel="noopener">主页 ↗</a></div>
+<div class="kv"><span class="badge ch-oss">AI Agent</span><span class="badge ch-oss">Coding Agent</span><span class="badge ch-oss">开发者工具</span><span class="badge ch-oss">Agent 外壳</span></div></article>
+<div class="prose"><p># Freehand：微软研究院的极简 Agent 外壳，只给模型一个 bash 和自管上下文</p><p><strong>今天为什么值得试：</strong> 论文和 PyPI 包（freehand-ai）12 月 3 日刚公开，24 小时内发了 v0.1.0、v0.1.1 两版，合入几十个修复。它的思路和 Codex、Claude Code 正好相反：不预设工具、流程和自动压缩，让前沿模型自己决定怎么做。官方基准称分数更高、花费更低。手上有 ChatGPT Plus/Pro 或 Anthropic Key 的人，今天就能拿来和现有编程 Agent 对比。</p><p>仓库：https://github.com/microsoft/FreeHand</p><h2>它解决什么问题 / 适合谁</h2><p>主流 Agent 外壳会塞进很长的系统提示词、20 多个预设工具、固定超时和按阈值自动压缩。Freehand 认为这些对前沿模型是束缚，于是只给模型约 200 词的运行时描述（开始前约 0.35K token）、一个 <code>bash</code> 工具和每轮的“仪表”（上下文大小、token 与缓存占比、花费、耗时），并让模型自己裁剪历史。适合用 GPT-6-astra、Claude Opus 5.5 这类顶级模型写代码、跑终端任务的人，也适合研究 Agent 外壳设计的人。</p><h2>README 要点</h2><ul><li><strong>四件事交给模型：</strong> 策略不写规则，只做描述；执行只给一个 bash，每条命令的超时由模型设，也能放到后台跑；上下文由模型自己管理。自动压缩仍可在 Settings → Context 里开启，默认关闭（实现改编自 pi）。</li><li><strong>官方结果：</strong> 5 个基准、3 个模型家族、11 种设置下，分数和花费每项都最好，平均耗时也最短。与官方外壳相比平均高 5.1 分、便宜 49%。例如 Terminal-Bench 4 + Claude Opus 5.5：61.9%/每任务 $3.38，Claude Code 是 54.9%/$4.91。<strong>但 README 也说明，换成较弱的模型时顺序会反过来</strong>（GPT-6 Sol、Sonnet 5.5、DeepSeek V4.1 Flash 都是各家官方外壳更好）。</li><li><strong>三种界面：</strong> 终端（<code>freehand</code>、<code>-c</code> 续接、<code>-p</code> 无头模式）、浏览器（<code>freehand web</code>），以及桌面 App 测试版（文件、改动、Git、终端放在对话旁边）。三者共享会话，并支持逐轮撤销、切换模型、显示花费，以及导出 HTML。</li><li><strong>模型来源：</strong> 默认 OpenAI（ChatGPT Plus/Pro 登录或 API Key），也支持 Anthropic、实验性 GitHub Copilot、任意 OpenAI 兼容 Chat Completions，或通过 LiteLLM 等网关接入；<code>/model</code> 可在会话中切换。</li><li><strong>安全模型：</strong> 无遥测；<code>AGENTS.md</code> 和项目 skill 只在你信任的目录加载。</li></ul><h2>近期活跃证据</h2><ul><li><strong>Issues：</strong> 共 35 个、开放 15 个。最近有 Copilot 推理设置、Chat Completions 422 卡住会话、<code>/undo</code> 误删嵌套 Git 仓库等真实问题报告，以及 Bedrock、Azure OpenAI、MiMo 预设和 ACP 支持等需求。多数在当天就由 PR 修复或合入，例如 #59 嵌套仓库数据丢失由 #89 修复、#85 User-Agent 由 #90 修复。Issue 下的讨论回复不多，主要靠 PR 解决。</li><li><strong>Release：</strong> v0.1.0（12-03 09:21 北京时间）首个公开预览版，带未签名 macOS/Linux 桌面安装包；v0.1.1（12-03 12:53 北京时间）修了终端主题、Office 附件、升级时的后台服务和 deb 打包问题。</li><li><strong>提交：</strong> 共约 79 次，其中 12-03 以来 66 次。主力是 ClarenceStark（64 次），其次是 Yif-Yang。最近一次在 12-04 05:42 北京时间。PR 共 63 个、合并 25 个，方向集中在多模型接入、会话回滚和桌面端稳定性。</li></ul><h2>快速上手</h2><ol><li><code>uv tool install freehand-ai</code>（或 <code>pip install freehand-ai</code>，需 Python 3.10+；支持 macOS、Linux、WSL2）。</li><li><code>freehand login</code> 用 ChatGPT Plus/Pro 登录，或 <code>freehand login anthropic</code> 后加 <code>--provider anthropic</code>。</li><li><strong>在容器或虚拟机里</strong>进入一个测试项目，运行 <code>freehand -p &quot;fix the failing test&quot;</code>，或 <code>freehand web</code> 开浏览器界面，再和你常用的 Codex/Claude Code 比较花费与结果。</li></ol><h2>风险与注意点</h2><ul><li><strong>没有沙箱，也没有审批提示</strong>：模型的命令用你的权限直接执行，能动你的文件、网络、凭据和环境变量。官方建议不受信任的代码放在容器或虚拟机里跑。</li><li>只在前沿模型上占优，用弱模型反而更差；基准数据来自团队自己的论文。</li><li>Alpha 阶段，项目公开才 1 天左右，变化很快。刚修过 <code>/undo</code> 误删嵌套 Git 仓库这类数据风险，务必升到最新版。</li><li>桌面包未签名（macOS 需 <code>xattr -cr</code>），原生 Windows 还不支持；Web/桌面界面会向 Google favicon 服务加载网站图标。</li></ul></div>
+<nav class="pager" aria-label="翻页"><span><a href="/daily/oss/2026-12-03/" rel="prev">← 12月3日</a></span><a href="/daily/oss/">开源 · 全部往期</a><span></span></nav></div>
+</main>
+<footer class="site-foot wrap">
+  <span>Peter 的每日雷达 · 新闻 08:30、产品 Idea 07:00、开源 10:00 每日更新（北京时间）· 信源每天多次更新</span>
+  <span><a href="/daily/news/">新闻</a> · <a href="/daily/idea/">产品 Idea</a> · <a href="/daily/oss/">开源</a> · <a href="https://tangwin.github.io/blog/">博客</a> · <a href="https://github.com/TangWin/daily">GitHub</a></span>
+</footer>
+<script src="/daily/assets/app.js" defer></script>
+</body>
+</html>
