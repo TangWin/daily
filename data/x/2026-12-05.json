@@ -1,0 +1,43 @@
+{
+ "schema_version": 1,
+ "type": "x",
+ "date": "2026-12-05",
+ "day": {
+  "digest": "今天信源中只有 Dan Koe 发了一条新帖，谈成长需要走出重复、主动承担超出能力的事。",
+  "by_source": {
+   "thedankoe": "强调想成长就要做新的事，承担超出能力范围的挑战并成长为能应对的人。"
+  },
+  "updated_at": "2026-12-05T07:20:00+08:00"
+ },
+ "items": [
+  {
+   "id": "x-2128911886167023722",
+   "date": "2026-12-05",
+   "type": "x",
+   "source": "thedankoe",
+   "post_id": "2128911886167023722",
+   "url": "https://x.com/thedankoe/status/2128911886167023722",
+   "posted_at": "2026-12-05T01:58+08:00",
+   "kind": "post",
+   "text": "It sounds so simple it seems stupid, but you have to do something new if you want to grow. You can't just repeat the same day every day for the rest of your life and expect good to come of it. You need to take on more than you can handle and become the person who can handle it.",
+   "article_title": null,
+   "reply_to": null,
+   "quoted": null,
+   "links": [],
+   "translation_zh": "这话听起来简单得近乎愚蠢，但如果你想成长，就必须去做一些新的事情。你不能余生每天都重复同样的一天，还指望会有好结果。你需要承担超出自己能力范围的事，然后成为能够应对它的那个人。",
+   "analysis": {
+    "summary": "Dan Koe 发了一条关于成长的原创短帖：想成长就得做新的事，不能每天重复同样的日子，要主动承担超出当前能力的事并因此成长为能胜任的人。",
+    "points": [
+     "成长需要做新的事情，这个道理简单到看似愚蠢",
+     "日复一日重复同样的一天，不能指望带来好结果",
+     "主动承担超出自己当前能力的事，再成长为能应对它的人"
+    ],
+    "why": "这是作者的个人观点和激励式表达，没有给出具体方法或数据；核心是“通过主动加码来逼自己成长”的思路，与他一贯的个人成长/创作者主题一致。",
+    "tags": [
+     "个人成长",
+     "思维方式"
+    ]
+   }
+  }
+ ]
+}
