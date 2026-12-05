@@ -1,0 +1,392 @@
+{
+ "schema_version": 1,
+ "type": "idea",
+ "date": "2026-12-06",
+ "day": {
+  "sample": "样本：主清单 142（HN42 Lobsters6 Reddit48 IH20 PH26） + Reddit 深翻页抱怨 128（5200 帖） + HN 句式评论/Ask/Show 593；未使用 X 付费 API。"
+ },
+ "items": [
+  {
+   "id": "idea-2026-12-06-01",
+   "date": "2026-12-06",
+   "type": "idea",
+   "rank": 1,
+   "title": "客服机器人不肯转人工、取消了还在扣费：按公司给出已验证的「直达真人」路径，替你排队、留证据，到时限没转人工就按当地法规自动升级投诉或发起拒付",
+   "summary": "一个「找真人」助手：①按公司和问题类型（扣费、账号锁定、退款、企业管理员）众包维护已验证的真人入口：电话按键序列、聊天中有效的关键词、企业后台工单入口，以及最近一次验证成功的时间；②替你打电话排队或在聊天窗口里坚持要求转人工，接通真人后再呼叫你；③全程自动录屏/录音转文字，记下取消时间、确认邮件和每次扣费，生成时间线；④按所在地法规（如加州新规的等待时限）判断对方是否违规，到时限自动生成投诉、监管举报或信用卡拒付材料；⑤成功案例反哺路径库。",
+   "url": "https://news.ycombinator.com/item?id=50772356",
+   "tags": [
+    "运营/客服",
+    "支付",
+    "电商"
+   ],
+   "raw_tags": [
+    "运营/客服",
+    "支付/计费",
+    "电商"
+   ],
+   "score": null,
+   "score_label": "潜力 None/5 · 难度 None/5",
+   "detail": {
+    "problem": "越来越多公司用 AI 客服挡在前面：机器人只会把你引回帮助页面，或者坚持「转人工也一样」；取消订阅后照样扣费、App 里却查不到订阅；企业用户被锁在管理员账号外几天找不到一个真人。加州新法要求提供客服的企业必须给出转人工的选项、不得冒充真人，但评论区指出等待上限 15 分钟太长、罚款太低、要消费者自己举报，而且没人告诉你每家公司真正能找到人的入口在哪里。",
+    "target_users": "订阅很多服务、遇到错扣费或账号被锁的普通消费者；被 Microsoft 365、Google Workspace 等锁在管理员账号外的小公司 IT；替父母处理账单和售后的子女。",
+    "quotes": [
+     {
+      "text": "I've been locked out of the admin account for one of my Microsoft 365 tenants for 72 hours now because I misconfigured MFA settings, and I've been unable to reach a human being to fix this problem.",
+      "links": [
+       {
+        "label": "HN 评论（California to require businesses to provide customers with human support，626 分、366 条评论）",
+        "url": "https://news.ycombinator.com/item?id=50772356"
+       }
+      ]
+     },
+     {
+      "text": "I repeatedly asked it for a human and it just repeated over and over that it wasn’t going to connect me to a human because a human would just say the same thing.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50777909"
+       }
+      ]
+     },
+     {
+      "text": "if the chatbot could do what I need then the actual interface could do what I need, and it can't—so it can't.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50774974"
+       }
+      ]
+     },
+     {
+      "text": "Why would a customer need to wait up to 15 minutes? It should be 1 or 2 minutes.",
+      "links": [
+       {
+        "label": "HN 评论（同帖）",
+        "url": "https://news.ycombinator.com/item?id=50772135"
+       }
+      ]
+     },
+     {
+      "text": "you must provide an option for human support, and must not mislead a customer into thinking an AI is human.",
+      "links": [
+       {
+        "label": "HN 评论（同帖，解读法规范围）",
+        "url": "https://news.ycombinator.com/item?id=50775490"
+       }
+      ]
+     },
+     {
+      "text": "I'm incredibly frustrated that I'm having to chase a company to stop taking money from my account",
+      "links": [
+       {
+        "label": "r/OpenAI 帖子（Unable to Cancel my Plus Subscription，11 条评论）",
+        "url": "https://www.reddit.com/r/OpenAI/comments/1ybq3s4/unable_to_cancel_my_plus_subscription/"
+       }
+      ]
+     }
+    ],
+    "existing": "GetHuman（公司客服电话和转人工按键汇总）；DoNotPay、Pine AI 等代办客服/退订的 AI；Rocket Money 等订阅管理；信用卡拒付；各地消费者投诉平台",
+    "defects": "GetHuman 的路径很多已过时，也不覆盖聊天机器人和企业账号场景；代办类 AI 多为通用聊天，不知道各家公司的升级路径和当地法规时限；订阅管理只能看到银行流水，处理不了「已取消仍扣费」的争议；拒付和投诉的材料要自己整理，常因证据不全失败",
+    "solution": "一个「找真人」助手：①按公司和问题类型（扣费、账号锁定、退款、企业管理员）众包维护已验证的真人入口：电话按键序列、聊天中有效的关键词、企业后台工单入口，以及最近一次验证成功的时间；②替你打电话排队或在聊天窗口里坚持要求转人工，接通真人后再呼叫你；③全程自动录屏/录音转文字，记下取消时间、确认邮件和每次扣费，生成时间线；④按所在地法规（如加州新规的等待时限）判断对方是否违规，到时限自动生成投诉、监管举报或信用卡拒付材料；⑤成功案例反哺路径库。",
+    "mvp": "浏览器插件 + 网页：先覆盖 30 家最常被抱怨的订阅和云服务公司（含 OpenAI、Microsoft 365、Adobe、Amazon），提供真人入口路径卡、聊天过程自动存证和一键生成拒付/投诉信。",
+    "difficulty": null,
+    "potential": null
+   }
+  },
+  {
+   "id": "idea-2026-12-06-02",
+   "date": "2026-12-06",
+   "type": "idea",
+   "rank": 2,
+   "title": "passkey 越推越多，却不知道自己存在哪、换不换得走：一张清单列出所有账号的 passkey 存在哪个管理器、用的什么算法、有没有备用登录方式，算法要换或账号被封时按顺序重新注册",
+   "summary": "一个 passkey 账本：①读取各密码管理器导出的清单（或用浏览器插件在登录时记录），汇总成一张表：网站、存放位置、算法、是否同步、有没有第二把 passkey 和恢复码；②结合公开目录标出每个网站支持的算法和恢复方式，提示「只有一把 passkey 且存在可能被封的账号里」这类高风险项；③一键生成「被封/丢设备」应急卡：哪些网站该先补备用 passkey 或恢复码；④算法升级时按银行、邮箱、云服务等重要程度给出重新注册顺序和每站直达设置页的链接，逐个打勾；⑤管理器支持导入导出协议后，帮你整体搬家。",
+   "url": "https://news.ycombinator.com/item?id=50777729",
+   "tags": [
+    "安全"
+   ],
+   "raw_tags": [
+    "安全/隐私"
+   ],
+   "score": null,
+   "score_label": "潜力 None/5 · 难度 None/5",
+   "detail": {
+    "problem": "网站拼命推 passkey，但普通人根本不知道自己在哪些网站建了 passkey、存在 iCloud 钥匙串、Google 密码管理器还是 1Password 里；导入导出标准尚未普及，一旦大厂账号被封，存在里面的 passkey 全没了。本周 P-256 可能被削弱的消息又让人担心：多数网站的 passkey 只支持 P-256，真要换算法，就得一个个网站重新注册。也有评论认为对 passkey 的直接影响不大，用户需要的是一张清楚的清单和应急方案，而不是恐慌。",
+    "target_users": "已经在几十个网站启用 passkey 的普通用户和技术爱好者；同时用苹果、谷歌、Windows 多台设备的人；帮全家管理账号安全的人。",
+    "quotes": [
+     {
+      "text": "I believe for non-technical folks having to re-register all their Passkeys is going to be a huge pain.",
+      "links": [
+       {
+        "label": "HN 评论（Yes, P-256 is probably cooked，165 分、84 条评论）",
+        "url": "https://news.ycombinator.com/item?id=50777729"
+       }
+      ]
+     },
+     {
+      "text": "I checked last night and the majority of web apps supporting Passkeys are only supporting P-256.",
+      "links": [
+       {
+        "label": "HN 评论（同上）",
+        "url": "https://news.ycombinator.com/item?id=50777729"
+       }
+      ]
+     },
+     {
+      "text": "I'm still skeptical because there's still a huge concern of lock-in, because AFAIK there's no standardization around import/export.",
+      "links": [
+       {
+        "label": "HN 评论（Ask HN: Is anyone else sick of the relentless push for passkeys?）",
+        "url": "https://news.ycombinator.com/item?id=50776710"
+       }
+      ]
+     },
+     {
+      "text": "If they somehow close your account (there are multiple reports online of this happening with Google accounts with no way to reach out to human support) your passkeys are gone.",
+      "links": [
+       {
+        "label": "HN 评论（同上）",
+        "url": "https://news.ycombinator.com/item?id=50776710"
+       }
+      ]
+     },
+     {
+      "text": "There's not much immediate impact on passkey (different key for each website, and you need the website to be hacked to get access to the public key, maybe you have other problems already).",
+      "links": [
+       {
+        "label": "HN 评论（Yes, P-256 is probably cooked，反方观点）",
+        "url": "https://news.ycombinator.com/item?id=50778181"
+       }
+      ]
+     }
+    ],
+    "existing": "iCloud 钥匙串、Google 密码管理器、1Password、Bitwarden 等各自的 passkey 列表；FIDO 联盟的凭据交换协议（CXP/CXF）；passkeys.directory 等支持网站目录",
+    "defects": "每个管理器只看得到自己存的 passkey，跨管理器、跨设备没有总清单；导入导出协议刚起步，多数管理器和平台尚未支持；没有地方告诉你某网站支持哪些算法、能不能注册多把 passkey、有没有备用登录方式；算法迁移或账号被封时，没有按重要程度排好的重新注册清单",
+    "solution": "一个 passkey 账本：①读取各密码管理器导出的清单（或用浏览器插件在登录时记录），汇总成一张表：网站、存放位置、算法、是否同步、有没有第二把 passkey 和恢复码；②结合公开目录标出每个网站支持的算法和恢复方式，提示「只有一把 passkey 且存在可能被封的账号里」这类高风险项；③一键生成「被封/丢设备」应急卡：哪些网站该先补备用 passkey 或恢复码；④算法升级时按银行、邮箱、云服务等重要程度给出重新注册顺序和每站直达设置页的链接，逐个打勾；⑤管理器支持导入导出协议后，帮你整体搬家。",
+    "mvp": "浏览器插件：登录时识别 passkey 使用并记录网站与存放位置，支持导入 1Password/Bitwarden 导出文件，生成风险清单和「每站补一把备用 passkey」的引导。",
+    "difficulty": null,
+    "potential": null
+   }
+  },
+  {
+   "id": "idea-2026-12-06-03",
+   "date": "2026-12-06",
+   "type": "idea",
+   "rank": 3,
+   "title": "AI 假医生、假代言、假产品广告举报了也不删：一键识别视频和广告里的 AI 生成「专家」和虚假产品，替家里长辈拦截，并把同类举报汇总成平台和监管躲不开的证据包",
+   "summary": "一个家庭版「反 AI 骗局护盾」：①浏览器插件/手机 App 在视频和广告上标出疑似 AI 生成的人物、未经证实的医疗宣称、跳转的可疑落地页（域名注册时间、是否冒充正规品牌）；②长辈模式：命中高风险时遮挡并提示「先问家人」，同时通知绑定的子女；③一键举报时自动截图、保存广告 ID、落地页快照，并把相同脚本/相同落地页的广告聚类；④同类举报累积到阈值，自动生成证据包，提交给平台、消费者保护机构或记者；⑤公开一个「AI 假医生」黑名单，供医生核对自己是否被冒充。",
+   "url": "https://news.ycombinator.com/item?id=50777445",
+   "tags": [
+    "增长/转化",
+    "个人/生活"
+   ],
+   "raw_tags": [
+    "增长/转化",
+    "个人/生活"
+   ],
+   "score": null,
+   "score_label": "潜力 None/5 · 难度 None/5",
+   "detail": {
+    "problem": "YouTube 上 AI 生成的「医生」推荐保健品、AI 假人做产品见证、宣称装了核聚变反应堆的手持吹雪机广告随处可见，点进去是骗钱网站；用户举报后平台回复「符合政策」。受害最深的是急于治病的病人和长辈。巴西已向 Google 索赔，但普通用户手里没有任何工具能提前识别，也没法让举报真正产生效果。",
+    "target_users": "担心父母被保健品、理财广告骗的子女；经常刷 YouTube、Facebook 的中老年用户；医生、科普作者（被冒充或要辟谣）；消费者保护组织和记者。",
+    "quotes": [
+     {
+      "text": "I am sick and tired of AI influencer promoting health cures and supplements targeting vulnerable people desperate to get better.",
+      "links": [
+       {
+        "label": "HN 评论（AI-Driven Scam Economy，95 分、41 条评论）",
+        "url": "https://news.ycombinator.com/item?id=50777445"
+       }
+      ]
+     },
+     {
+      "text": "Report them and nothing gets removed.",
+      "links": [
+       {
+        "label": "HN 评论（同上）",
+        "url": "https://news.ycombinator.com/item?id=50777445"
+       }
+      ]
+     },
+     {
+      "text": "I reported the ad and got a response from Google that after review, they found the ad to be in compliance.",
+      "links": [
+       {
+        "label": "HN 评论（Brazil Sends Google the Bill for YouTube's Fake AI Doctors，87 分、24 条评论）",
+        "url": "https://news.ycombinator.com/item?id=50778416"
+       }
+      ]
+     },
+     {
+      "text": "It should be illegal for AI generated “people” to offer testimonials.",
+      "links": [
+       {
+        "label": "HN 评论（同上）",
+        "url": "https://news.ycombinator.com/item?id=50778665"
+       }
+      ]
+     },
+     {
+      "text": "We're gonna need personal WAFs or something real fast.",
+      "links": [
+       {
+        "label": "HN 评论（AI-Driven Scam Economy）",
+        "url": "https://news.ycombinator.com/item?id=50778343"
+       }
+      ]
+     }
+    ],
+    "existing": "平台自带举报；Hive、Reality Defender 等面向企业的 AI 内容检测；广告拦截插件；各国反诈 App 和消费者投诉平台",
+    "defects": "平台举报是一条条孤立处理，批量相同骗局不会合并；AI 检测工具卖给企业，不在普通人刷视频的地方工作；广告拦截一刀切，不提示「这是骗局」，长辈也不会装；没有人把同一骗局在不同账号、不同广告里的证据串起来交给监管",
+    "solution": "一个家庭版「反 AI 骗局护盾」：①浏览器插件/手机 App 在视频和广告上标出疑似 AI 生成的人物、未经证实的医疗宣称、跳转的可疑落地页（域名注册时间、是否冒充正规品牌）；②长辈模式：命中高风险时遮挡并提示「先问家人」，同时通知绑定的子女；③一键举报时自动截图、保存广告 ID、落地页快照，并把相同脚本/相同落地页的广告聚类；④同类举报累积到阈值，自动生成证据包，提交给平台、消费者保护机构或记者；⑤公开一个「AI 假医生」黑名单，供医生核对自己是否被冒充。",
+    "mvp": "Chrome 插件 + YouTube：识别健康类视频和广告中的 AI 人物与夸大宣称，提供风险标签、长辈遮挡模式和一键存证举报，后台按落地页域名聚类。",
+    "difficulty": null,
+    "potential": null
+   }
+  },
+  {
+   "id": "idea-2026-12-06-04",
+   "date": "2026-12-06",
+   "type": "idea",
+   "rank": 4,
+   "title": "Mac 接不同显示器每次都要重新摆：按接口和显示器自动记住排列、Dock 和应用切换器出现的屏幕、热角和窗口位置，HDMI 被 AirPlay 抢走时一键诊断",
+   "summary": "一个「显示器场景」App：①按显示器序列号 + 接口识别场景（家里双屏、公司单屏、客厅电视），自动恢复排列、主屏、分辨率和缩放；②同一场景里固定 Dock、Command-Tab 切换器和通知出现的屏幕，按屏设置热角；③记住每个场景里各 App 的窗口位置，接上即复原；④「投屏诊断」：检测 AirPlay 接收、镜像、隔空播放设置和 HDMI 握手状态，一步步告诉你是哪项抢占，并给出一键恢复默认的方案；⑤场景可导出，换新 Mac 直接导入。",
+   "url": "https://www.reddit.com/r/MacOS/comments/1ydn5lg/i_got_tired_of_rearranging_my_display_every_time/",
+   "tags": [
+    "Mac/桌面",
+    "开发者工具"
+   ],
+   "raw_tags": [
+    "Mac/桌面工具",
+    "开发者工具"
+   ],
+   "score": null,
+   "score_label": "潜力 None/5 · 难度 None/5",
+   "detail": {
+    "problem": "MacBook 用户在家、公司、会议室接不同显示器或电视，macOS 只记一种排列，换个接口就得进系统设置重新拖；Dock 和 Command-Tab 切换器跳到别的屏幕，热角在副屏上误触；有人用了多年 HDMI 投电视，突然被 AirPlay 抢占，关掉一切无线功能也没用，折腾两晚。现在要靠 DockLock、各种小工具分别解决，每个只修一处。",
+    "target_users": "经常在家/办公室/会议室之间切换外接显示器的 MacBook 用户；用 Mac 接电视看片的用户；多屏办公的开发者和设计师。",
+    "quotes": [
+     {
+      "text": "macOS keeps the same display arrangement regardless of your physical setup (monitor left, monitor above the built-in screen, or even a TV).",
+      "links": [
+       {
+        "label": "r/MacOS 帖子（I got tired of rearranging my display every time I plugged into a different port…）",
+        "url": "https://www.reddit.com/r/MacOS/comments/1ydn5lg/i_got_tired_of_rearranging_my_display_every_time/"
+       }
+      ]
+     },
+     {
+      "text": "Every time you need to go to System Settings and re-arrange your displays.",
+      "links": [
+       {
+        "label": "r/MacOS 帖子（同上）",
+        "url": "https://www.reddit.com/r/MacOS/comments/1ydn5lg/i_got_tired_of_rearranging_my_display_every_time/"
+       }
+      ]
+     },
+     {
+      "text": "my Dock kept jumping to the wrong monitor and I couldn't find a tool that would keep it where I put it.",
+      "links": [
+       {
+        "label": "r/macapps 帖子（DockLock - Finally choose where the Dock and App Switcher appear…）",
+        "url": "https://www.reddit.com/r/macapps/comments/1yb88vc/docklock_finally_choose_where_the_dock_and_app/"
+       }
+      ]
+     },
+     {
+      "text": "Triggering it on another monitor drove me nuts.",
+      "links": [
+       {
+        "label": "r/macapps 帖子（同上）",
+        "url": "https://www.reddit.com/r/macapps/comments/1yb88vc/docklock_finally_choose_where_the_dock_and_app/"
+       }
+      ]
+     },
+     {
+      "text": "I’m so frustrated with this. Two nights wasted with troubleshooting.",
+      "links": [
+       {
+        "label": "r/MacOS 帖子（Mac/Tv no longer cannot via HDMI. AirPlay permanently overrides this.，19 条评论）",
+        "url": "https://www.reddit.com/r/MacOS/comments/1y9ro9h/mactv_no_longer_cannot_via_hdmi_airplay/"
+       }
+      ]
+     }
+    ],
+    "existing": "DockLock（Dock/切换器/热角按屏锁定）；de-monitor（按接口记排列，仅支持一块外接屏）；BetterDisplay、Display Maid、Stay、Moom（分辨率、窗口布局）",
+    "defects": "每个工具只解决一处：排列、Dock、窗口位置分属不同 App，要分别买、分别设；按接口记忆的工具只支持一块外接屏；没有「场景」概念（家里 / 公司 / 电视）一键切换；HDMI 与 AirPlay 冲突这类问题没有诊断工具，只能上论坛求助",
+    "solution": "一个「显示器场景」App：①按显示器序列号 + 接口识别场景（家里双屏、公司单屏、客厅电视），自动恢复排列、主屏、分辨率和缩放；②同一场景里固定 Dock、Command-Tab 切换器和通知出现的屏幕，按屏设置热角；③记住每个场景里各 App 的窗口位置，接上即复原；④「投屏诊断」：检测 AirPlay 接收、镜像、隔空播放设置和 HDMI 握手状态，一步步告诉你是哪项抢占，并给出一键恢复默认的方案；⑤场景可导出，换新 Mac 直接导入。",
+    "mvp": "菜单栏 App：支持多块外接屏的按接口场景记忆（排列 + 主屏 + 分辨率）和 Dock 固定屏幕，附一个 HDMI/AirPlay 冲突诊断向导。",
+    "difficulty": null,
+    "potential": null
+   }
+  },
+  {
+   "id": "idea-2026-12-06-05",
+   "date": "2026-12-06",
+   "type": "idea",
+   "rank": 5,
+   "title": "离开 Cursor 之后 AI 代码审查怎么选：用你仓库里过去的 PR 实测各家审查机器人抓到多少真问题、每个 PR 花多少钱，再一键换成自带密钥的审查流程",
+   "summary": "一个「AI 代码审查试驾场」：①连接仓库，挑过去 50 个已合并、后来有修复提交或线上事故的 PR 作为考题；②用各家审查机器人和自带密钥方案（不同模型）在沙箱里重跑，统计命中的真问题、噪音评论数和每个 PR 的实际花费；③给出「每发现一个真问题花多少钱」排行和按团队 PR 量估算的月账单；④选定后一键生成 GitHub Action（PR-Agent + 你的 Bedrock/Vertex 密钥），并把 Cursor 规则文件转换成对应提示词；⑤上线后每月对账，提示是否该换更便宜的模型。",
+   "url": "https://www.reddit.com/r/cursor/comments/1ychas2/cheaper_alternative_to_bugbot/",
+   "tags": [
+    "Coding Agent",
+    "开发者工具",
+    "安全"
+   ],
+   "raw_tags": [
+    "Agent/AI编码",
+    "开发者工具",
+    "安全/隐私"
+   ],
+   "score": null,
+   "score_label": "潜力 None/5 · 难度 None/5",
+   "detail": {
+    "problem": "一批团队准备离开 Cursor：有人只把它当编辑器、模型全走 Bedrock，却还得每月付 20 美元；有人被扣费和封号流程恶心到；喜欢 Bugbot 的团队想换，但各家 AI 审查按席位、按 PR、按 Token 计费，根本没法横向比，用 Claude 直接审 PR 又觉得太贵。",
+    "target_users": "正在评估或已离开 Cursor 的小型开发团队；用自有模型额度（Bedrock、Vertex、OpenAI API）想控成本的工程负责人；开源维护者。",
+    "quotes": [
+     {
+      "text": "I’ve tried to do a search myself but struggling to do cost comparisons. Claude seems extremely expensive for PR reviews.",
+      "links": [
+       {
+        "label": "r/cursor 帖子（Cheaper / alternative to bugbot?，10 条评论）",
+        "url": "https://www.reddit.com/r/cursor/comments/1ychas2/cheaper_alternative_to_bugbot/"
+       }
+      ]
+     },
+     {
+      "text": "We loved bugbot, but like everyone else will be jumping ship after Cursors sad demise.",
+      "links": [
+       {
+        "label": "r/cursor 帖子（同上）",
+        "url": "https://www.reddit.com/r/cursor/comments/1ychas2/cheaper_alternative_to_bugbot/"
+       }
+      ]
+     },
+     {
+      "text": "It doesn't make sense to me at this stage to continue paying $20/month to use this purely as a harness.",
+      "links": [
+       {
+        "label": "r/cursor 帖子（Any way to use Cursor as a harness / IDE only without paying the large costs?，20 条评论）",
+        "url": "https://www.reddit.com/r/cursor/comments/1yctqu6/any_way_to_use_cursor_as_a_harness_ide_only/"
+       }
+      ]
+     },
+     {
+      "text": "The model is bad and expensive.",
+      "links": [
+       {
+        "label": "r/cursor 帖子（Overall a very bad experience.）",
+        "url": "https://www.reddit.com/r/cursor/comments/1ycudnu/overall_a_very_bad_experience/"
+       }
+      ]
+     }
+    ],
+    "existing": "Cursor Bugbot、CodeRabbit、Greptile、Graphite Reviewer、GitHub Copilot 代码审查；开源的 PR-Agent（Qodo）可自带密钥",
+    "defects": "各家计费口径不同（席位/PR/Token），没有在同一批 PR 上比较「抓到的真问题数 ÷ 花费」；评测都是厂商自己的案例；自带密钥的开源方案要自己调提示词和规则，迁移 Bugbot 规则（.mdc 等）没有工具；团队无法预估月账单",
+    "solution": "一个「AI 代码审查试驾场」：①连接仓库，挑过去 50 个已合并、后来有修复提交或线上事故的 PR 作为考题；②用各家审查机器人和自带密钥方案（不同模型）在沙箱里重跑，统计命中的真问题、噪音评论数和每个 PR 的实际花费；③给出「每发现一个真问题花多少钱」排行和按团队 PR 量估算的月账单；④选定后一键生成 GitHub Action（PR-Agent + 你的 Bedrock/Vertex 密钥），并把 Cursor 规则文件转换成对应提示词；⑤上线后每月对账，提示是否该换更便宜的模型。",
+    "mvp": "GitHub App：对 30 个历史 PR 用 PR-Agent 搭配 3 个模型和 CodeRabbit 免费层重跑，输出命中率 + 单 PR 成本报告，并生成自带密钥的 Action 配置。",
+    "difficulty": null,
+    "potential": null
+   }
+  }
+ ]
+}
