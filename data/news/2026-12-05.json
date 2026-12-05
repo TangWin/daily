@@ -1,0 +1,327 @@
+{
+ "schema_version": 1,
+ "type": "news",
+ "date": "2026-12-05",
+ "day": {
+  "window": "12/04 08:30 – 12/05 08:30 北京时间",
+  "note": "来源：HN（Algolia API）、GitHub Releases、官方博客与公告、中文支付媒体；未使用 X 付费 API",
+  "footer": "MCP 协议本身、Ontology 今日没有新的值得报的内容。HN 前排的 OpenAI 融资/营收传闻、Weavon（Rust 版 Pandoc）、Claude 旧越狱仍有效（IEEE Spectrum）等与关注主题关系较弱或信息不足，未收录。",
+  "highlights": [
+   1,
+   2,
+   3
+  ]
+ },
+ "items": [
+  {
+   "id": "news-2026-12-05-01",
+   "date": "2026-12-05",
+   "type": "news",
+   "rank": 1,
+   "title": "阿里开源 Qwen4-35B-A3B：每 token 只激活约 3.8B、1M 上下文、Apache-2.0，day-0 支持 llama.cpp / vLLM / SGLang / MLX",
+   "summary": "Qwen4 新一代混合架构首个正式开放权重模型，主打端侧和本地 agent，HN 当日第一。",
+   "url": "https://huggingface.co/blog/qwen4",
+   "tags": [
+    "模型",
+    "开源",
+    "Coding Agent"
+   ],
+   "raw_tags": [
+    "模型",
+    "开源",
+    "Coding Agent"
+   ],
+   "score": 966,
+   "score_label": "HN 966 · 238 评",
+   "detail": {
+    "heat": "HN 966 · 238 评",
+    "highlight": true,
+    "event": "Qwen 团队在 Hugging Face 发布 Qwen4-35B-A3B：原生多模态（文本/图片/视频输入）MoE，256 个路由专家、主参数约 35B、每 token 激活约 3.8B，另有约 20.5B 的逐层 N-gram 嵌入（PLE），总计约 56B；原生 1M 上下文，Apache-2.0。解码器每 4 层一组：前 3 层是 Gated DeltaNet（固定大小记忆），第 4 层是 Qwen Sparse Attention，按 4 token 一组索引、每个 query 最多挑 512 组回看。提供 BF16/FP8/GGUF/OMLX 版本、MTP 投机解码草稿头，reasoning_effort 可调（xhigh/high/low/off）。HF 博客演示了让它配合 skills 零样本做动画视频和幻灯片。",
+    "why": "3.8B 激活意味着笔记本/单卡就能跑 1M 上下文的 agent 底座，且许可证宽松，是目前私有化 coding / 文档 agent 很现实的候选。可调推理强度对控成本也直接有用。",
+    "use": "可以拿它在本地跑一遍自己的 agent 回归集（工具调用、长上下文检索），和现在用的闭源模型比成功率与单任务成本；在需要数据不出域的场景（如支付日志分析）优先评估。",
+    "links": [
+     {
+      "name": "Hugging Face 博客",
+      "url": "https://huggingface.co/blog/qwen4"
+     },
+     {
+      "name": "模型页",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+     },
+     {
+      "name": "HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50755448"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-05-02",
+   "date": "2026-12-05",
+   "type": "news",
+   "rank": 2,
+   "title": "Spring 团队联合 JetBrains 推出 Spring AI Agent：Java/Kotlin 的类型安全 agent 框架，Agent<I,O> + 类型安全图编排 + 持久化 + A2A",
+   "summary": "基于 Spring AI 2.1，借鉴 JetBrains Koog；虚拟线程友好的流式 API，计划 2027 年 5 月并入 Spring AI 3.0。",
+   "url": "https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/",
+   "tags": [
+    "Java",
+    "AI Agent",
+    "Harness"
+   ],
+   "raw_tags": [
+    "Java",
+    "AI Agent",
+    "Harness Engineering"
+   ],
+   "score": null,
+   "score_label": "Spring 官方博客（12/03 发布，此前未收录）",
+   "detail": {
+    "heat": "Spring 官方博客（12/03 发布，此前未收录）",
+    "highlight": true,
+    "event": "Spring 官方博客宣布 Spring AI Agent（孵化于 spring-projects-experimental/spring-ai-agent）：新增 Agent<I, O> 抽象，输入输出通常是 Java record / Kotlin data class，支持同步和异步运行以及按 RunIdentification 恢复（resumeResult/resumeRun，适合人工审批后继续）；ChatClient 可以包装成 Agent，Agent 也能反过来当 ChatClient 的工具；用类型安全的图来编排多 agent；提供持久化（durability）等企业级能力和 A2A 协议互通。它是第一个用 Spring 新库 stream-source 的项目——用阻塞循环读流，底下跑虚拟线程，不必再学 Reactive。与 JetBrains Koog 团队合作设计。",
+    "why": "Java 生态终于有了官方背书、强类型的 agent 编排层，而且把「等人确认再恢复」做成了一等公民，这正是支付等强合规场景需要的。",
+    "use": "Java 后端团队可以先在非核心流程（对账差异分析、工单分派）试用 Agent<I,O> + 图编排，把输入输出定义成 record 便于审计；需要人工审批的节点用 resumeRun 实现，留意它还在孵化期，API 可能变。",
+    "links": [
+     {
+      "name": "Spring 博客",
+      "url": "https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/"
+     },
+     {
+      "name": "Spring AI 2.1 GA",
+      "url": "https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-05-03",
+   "date": "2026-12-05",
+   "type": "news",
+   "rank": 3,
+   "title": "微信支付「AI 专属卡」新协议 12/31 生效：可对单个商户预设累计额度+授权期限、锁定资金后免逐笔确认；商户越权扣款归商户，agent 选错商品归 agent 运营方",
+   "summary": "国内第一份把 agent 支付授权、资金锁定和三方责任写细的支付协议，接入走 x402 机制。",
+   "url": "https://cj.sina.com.cn/articles/view/5816954579/15ab7aed300101jto7",
+   "tags": [
+    "支付",
+    "AI Agent"
+   ],
+   "raw_tags": [
+    "支付系统",
+    "AI Agent"
+   ],
+   "score": null,
+   "score_label": "支付之家 / 新浪财经 12/04 报道（无可比社区热度）",
+   "detail": {
+    "heat": "支付之家 / 新浪财经 12/04 报道（无可比社区热度）",
+    "highlight": true,
+    "event": "财付通把《微信支付智能体支付用户服务协议》改为《微信支付 AI 专属卡服务协议》，12 月 31 日生效。AI 专属卡是微信支付账户的子账户，余额分可用和锁定两部分。新增「对特定商户设累计上限+授权期限」：财付通锁定对应资金，期限内按商户扣款指令执行、无需逐笔确认；到期或撤销后剩余锁定资金即时释放，期内退款回补锁定额度。配套双重限额、实时异常监测与熔断、可信设备校验、7×24 人工复核（24 小时内响应）；不支持跨境和理财/信贷等金融产品。责任划分：商户未经授权、超授权或重复扣款由商户担责；因 agent 自身原因导致商品展示错误、订单传错或超授权发起请求由 agent 运营主体担责。支付组件只检测对话中的支付链接，不读其他对话。接入上，商户先用 Native/JSAPI 正常下单，再经 x402 机制把预支付标识转成 agent 内可拉起支付的凭据，回调、查单、退款沿用原接口。",
+    "why": "把「支付授权执行正确」和「agent 是否正确理解意图」拆成两类责任，这是 agent 支付绕不开的核心问题；「额度锁定+期限」的模式也很可能成为国内 agent 支付的参考设计。",
+    "use": "做支付系统的可以对照它设计自己的 agent 授权模型：授权对象（商户）、累计额度、期限、资金锁定、退款回补规则；同时在订单侧保留用户原始意图和 agent 决策证据，便于日后区分是商户、agent 还是用户的问题。",
+    "links": [
+     {
+      "name": "支付之家解读（新浪财经）",
+      "url": "https://cj.sina.com.cn/articles/view/5816954579/15ab7aed300101jto7"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-05-04",
+   "date": "2026-12-05",
+   "type": "news",
+   "rank": 4,
+   "title": "Peregrine 复盘：把单体搜索 agent 拆成「前沿模型主 agent + 快模型专家子 agent」，中位延迟降约 17%，主 agent 上下文增长降 41%",
+   "summary": "一篇带生产数据的子 agent 拆分实践：按能力纵向拆（schema 发现、记录检索、文件检索），答案质量保持不变。",
+   "url": "https://peregrine.io/resources/specialist-subagents-for-faster-agentic-search",
+   "tags": [
+    "Context Engineering",
+    "AI Agent"
+   ],
+   "raw_tags": [
+    "Context Engineering",
+    "AI Agent"
+   ],
+   "score": 11,
+   "score_label": "HN 11 · 1 评（热度低但有生产数据）",
+   "detail": {
+    "heat": "HN 11 · 1 评（热度低但有生产数据）",
+    "highlight": false,
+    "event": "Peregrine 工程博客介绍他们的搜索 agent 从「一个 agent、一个模型、一个上下文」改成 orchestrator-workers 结构：用户可见的答案仍由前沿模型的主 agent 负责，探索性的检索、核对交给更快的专家子 agent。文中区分「纵向扩展」（同一请求内按能力拆：schema 发现、记录搜索、文件和媒体搜索）和「横向扩展」（独立任务并行）。生产对比：中位延迟估计降 17%，主 agent 中位输出降约 39%，每次运行的净上下文增长降 41%，内部质量基准保持一致。",
+    "why": "「要不要上子 agent」常被争论，这里给出了一个能落地的拆法和量化收益：省的主要是主 agent 的上下文和输出，而不是总 token。",
+    "use": "如果自家 agent 有大量「试搜—看结果—再搜」的过程，可以把这段交给便宜模型的子 agent，只把核对后的结论回传主 agent；上线前像他们一样同时记录延迟、主上下文增长和质量三项指标。",
+    "links": [
+     {
+      "name": "原文",
+      "url": "https://peregrine.io/resources/specialist-subagents-for-faster-agentic-search"
+     },
+     {
+      "name": "HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50765391"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-05-05",
+   "date": "2026-12-05",
+   "type": "news",
+   "rank": 5,
+   "title": "Coding Agent 更新四则：Copilot CLI 允许组织「只有强制沙箱时才能开 allow-all」；Claude Code 2.1.337 给 hook 标出 built_in MCP；OpenCode 2.4.5 MCP 断线不丢工具；Qwen Code 0.29.4 hook 可 onFailure=block",
+   "summary": "几家 harness 同时在补「权限放开时的护栏」和「MCP 连接韧性」。",
+   "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.122-1",
+   "tags": [
+    "Coding Agent",
+    "Harness",
+    "MCP"
+   ],
+   "raw_tags": [
+    "Coding Agent",
+    "Harness Engineering",
+    "MCP"
+   ],
+   "score": null,
+   "score_label": "GitHub Releases",
+   "detail": {
+    "heat": "GitHub Releases",
+    "highlight": false,
+    "event": "Copilot CLI 1.0.122：组织可以规定只有在强制沙箱下才允许 allow-all 模式，外部工具仍单独授权；MCP 配置新增 workspaceIndependent: true，让合格的本地 MCP 工具跨工作区更快可用；Windows 上 Entra 登录窗口会显示是哪个 MCP 服务器在请求登录。Claude Code 2.1.337：传给 hooks 的 MCP 服务器详情新增 built_in 字段（Claude Desktop 自带、部分可执行命令或控制电脑的服务器会带此标记）；终端里 /plugin install 可直接贴 git 地址安装；Desktop/云端会话里运行中的 skill 可转后台。OpenCode 2.4.5：MCP 服务器掉线时工具仍列出、下次调用自动重连，新会话用保存的工具列表启动、不再等慢服务器；明确不存在的服务器（命令缺失或 404/410）直接剔除。Qwen Code 0.29.4：命令/HTTP hook 可设 onFailure 为 block，PreToolUse、UserPromptSubmit、PermissionRequest 失败即拦截；Managed Agent 监听端支持原生 TLS/mTLS 和证书原地轮换。",
+    "why": "「检查失败就放行」是 hook 型护栏最常见的漏洞，onFailure=block 已经在 Codex、Qwen Code 先后出现；allow-all 绑定沙箱、built_in 标记都说明各家在给高权限模式加硬约束。",
+    "use": "团队如果用 hook 做安全检查，统一改成失败即阻断；在 hook 里可以根据 built_in 字段对能执行命令的内置 MCP 单独审计。用 Copilot 的组织可以直接配置「allow-all 必须带沙箱」。",
+    "links": [
+     {
+      "name": "Copilot CLI 1.0.122-1",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.122-1"
+     },
+     {
+      "name": "Copilot CLI 1.0.122-0",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.122-0"
+     },
+     {
+      "name": "Claude Code 2.1.337",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
+     },
+     {
+      "name": "OpenCode 2.4.5",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.5"
+     },
+     {
+      "name": "Qwen Code 0.29.4",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-05-06",
+   "date": "2026-12-05",
+   "type": "news",
+   "rank": 6,
+   "title": "GCP 用户的「20 分钟 AI 预算告警」晚了 10 小时才响，账单 7.6 万美元并被转催收；HN 共识：告警不是限额，要靠配额和自建计数器",
+   "summary": "AI 调用失控的成本事故，评论区给出可执行的止损做法。",
+   "url": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/",
+   "tags": [
+    "AI Agent",
+    "Harness"
+   ],
+   "raw_tags": [
+    "AI Agent",
+    "Harness Engineering"
+   ],
+   "score": 561,
+   "score_label": "HN 561 · 319 评",
+   "detail": {
+    "heat": "HN 561 · 319 评",
+    "highlight": false,
+    "event": "一位 GCP 用户在 r/googlecloud 发帖：设置的 AI 相关 20 分钟告警延迟约 10 小时才触发，最终产生约 7.6 万美元账单，并被 Google 转入催收。HN 高赞评论指出：GCP 预算告警只是通知不是上限，且基于可能延迟数小时的计费数据，失控的 Vertex AI 任务可能跑大半天才被看到；真正能快速止损的是把模型的每分钟请求/token 配额降到业务实际所需，再在自己这边维护用量计数器、达到日上限就停止调用。也有人认为最终责任仍在用户自己。",
+    "why": "agent 会自主循环调用模型，成本失控的速度远快于普通应用；依赖云厂商的账单告警是不够的。",
+    "use": "给内部 agent 平台加两道硬闸：云侧把模型配额压到合理值，应用侧在 harness/网关层做按用户、按任务的实时 token/金额计数并熔断，而不是事后看账单。",
+    "links": [
+     {
+      "name": "Reddit 原帖",
+      "url": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/"
+     },
+     {
+      "name": "HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50760520"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-05-07",
+   "date": "2026-12-05",
+   "type": "news",
+   "rank": 7,
+   "title": "后续：Anthropic 的 Jared Kaplan 公开自家预训练 loss 曲线，回应 OpenAI 的「用 loss 给前沿限速」提议——认为 loss 漏掉 RL 带来的能力提升、也容易被刻意做差",
+   "summary": "接续 Dario / Dwarkesh 的「节奏」之争：实验室开始交换真实数据讨论怎么避免无人监督的递归自我改进。",
+   "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+   "tags": [
+    "AI Agent",
+    "有争议"
+   ],
+   "raw_tags": [
+    "AI Agent",
+    "争议观点"
+   ],
+   "score": 122,
+   "score_label": "HN 122 · 54 评",
+   "detail": {
+    "heat": "HN 122 · 54 评",
+    "highlight": false,
+    "event": "Anthropic 联合创始人兼首席科学家 Jared Kaplan 发文，回应 OpenAI 首席科学家 Jakub Pachocki 上月公开预训练 loss 趋势、提议各实验室以 loss 等指标设定「共同上限」的建议，并公开了 Anthropic 自己的预训练 loss 曲线。他认为 loss 作为限速依据有三个缺陷：大规模 RL 带来了大幅能力提升（如 Epoch Capabilities Index）但 loss 几乎不变；容易被 Goodhart——实验室可以让 loss 看起来更差而模型并不更弱；以及单纯限制预训练的局限。文章立场是「在对齐不确定的情况下，必须避免没有人类监督的递归自我改进」。",
+    "why": "两家头部实验室开始拿真实训练数据讨论「如何给能力增长设闸」，这会直接影响后续模型发布节奏，也是近期 HN 上的高热争议线。",
+    "use": "主要作为趋势参考：评估模型能力时别只看预训练指标或单一榜单，内部选型也应该以自己任务上的 RL 后表现（如 agent 成功率）为准。",
+    "links": [
+     {
+      "name": "Anthropic 原文",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+     },
+     {
+      "name": "HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50765700"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-05-08",
+   "date": "2026-12-05",
+   "type": "news",
+   "rank": 8,
+   "title": "高赞推测：NSA 突然要求弃用 256 位椭圆曲线，可能是因为 LLM 已能「重新发现」它自 2015 年就掌握的攻击",
+   "summary": "接昨天的后量子迁移：作者从 CNSA 1.0 只要求 P-384 等线索推断 P-256/Curve25519 早有弱点，属未证实观点。",
+   "url": "https://an.dywa.ng/ecc.html",
+   "tags": [
+    "有争议",
+    "支付"
+   ],
+   "raw_tags": [
+    "争议观点",
+    "支付系统"
+   ],
+   "score": 723,
+   "score_label": "HN 723 · 516 评（另有 Schneier 相关帖 HN 227）",
+   "detail": {
+    "heat": "HN 723 · 516 评（另有 Schneier 相关帖 HN 227）",
+    "highlight": false,
+    "event": "博文《Did AI rediscover a cryptographic attack NSA had known since 2015?》称：NSA 宣布「近期发现影响部分现有密码系统」，指向椭圆曲线密码（不影响 RSA），而 2015 年发布的 CNSA 1.0 早就把 ECDSA/ECDH 的最低要求定为 P-384。作者推测这一弱点 NSA 早已知晓，如今因为 LLM 已展示出能复现它的能力，继续保密的代价超过了监听收益。若成立，长期作为 Chrome、Firefox、WireGuard、Signal 默认的 256 位曲线可能早被针对性破解。这是推测，没有直接证据，评论区争论激烈。",
+    "why": "无论推测真假，「AI 让密码学弱点保不住秘密」本身是个新论点；支付链路大量依赖 P-256（TLS、令牌签名、部分 HSM 密钥），迁移压力是真实的。",
+    "use": "支付系统可以先做一次密钥盘点：哪些签名/密钥交换还在用 P-256 或 Curve25519，能否切到 P-384 或混合后量子方案；关注后续权威机构是否给出实质证据，避免恐慌式改造。",
+    "links": [
+     {
+      "name": "原文",
+      "url": "https://an.dywa.ng/ecc.html"
+     },
+     {
+      "name": "HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50762585"
+     },
+     {
+      "name": "Schneier 相关帖 HN",
+      "url": "https://news.ycombinator.com/item?id=50767100"
+     }
+    ]
+   }
+  }
+ ]
+}
