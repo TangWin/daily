@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开源 2026-12-05 · Peter 的每日雷达</title>
+<meta name="description" content="12月5日 开源推荐：Forma：给 AI Agent 用的纯 Rust 无头 Blender，1.7MB 二进制带 MCP">
+<link rel="canonical" href="https://tangwin.github.io/daily/oss/2026-12-05/">
+<meta property="og:title" content="开源 2026-12-05 · Peter 的每日雷达"><meta property="og:description" content="12月5日 开源推荐：Forma：给 AI Agent 用的纯 Rust 无头 Blender，1.7MB 二进制带 MCP"><meta property="og:url" content="https://tangwin.github.io/daily/oss/2026-12-05/"><meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
+<link rel="alternate" type="application/rss+xml" title="AI 工程新闻 · Peter 的每日雷达" href="/daily/news/rss.xml"><link rel="alternate" type="application/rss+xml" title="产品 Idea Top 5 · Peter 的每日雷达" href="/daily/idea/rss.xml"><link rel="alternate" type="application/rss+xml" title="开源推荐 · Peter 的每日雷达" href="/daily/oss/rss.xml">
+<script>/* mark JS + apply saved theme before paint */(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('hub-theme');if(t)d.dataset.theme=t}catch(e){}})()</script>
+<link rel="stylesheet" href="/daily/assets/style.css">
+</head>
+<body data-base="/daily/">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site">
+  <div class="bar wrap">
+    <a class="brand" href="/daily/"><span class="logo" aria-hidden="true"></span><span>Peter 的每日雷达</span></a>
+    <nav class="nav" aria-label="频道"><a href="/daily/" data-nav="home">今天</a><a href="/daily/news/" data-nav="news">新闻</a><a href="/daily/idea/" data-nav="idea">产品 Idea</a><a href="/daily/oss/" data-nav="oss" class="on" aria-current="page">开源</a><a href="/daily/x/" data-nav="x">信源</a></nav>
+    <form class="search" role="search" id="searchForm" action="/daily/search/" method="get">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" name="q" type="search" placeholder="搜索标题、标签、内容" aria-label="搜索" autocomplete="off">
+    </form>
+    <div class="acts">
+      <a class="icon-btn blog" href="https://tangwin.github.io/blog/" title="博客">博客</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题" title="主题：跟随系统（点击切换）"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<div class="narrow ch-oss"><div class="crumbs"><a href="/daily/">今天</a> / <a href="/daily/oss/">开源</a> / 2026-12-05</div>
+<header class="page-h"><div class="eyebrow"><i style="background:var(--oss)"></i>Daily OSS Pick · 12.05</div>
+<h1>2026年12月5日 <small>周六 · 开源推荐</small></h1>
+<div class="facts"><a class="rss" href="/daily/oss/rss.xml" title="开源 RSS"><svg viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/></svg>RSS</a></div></header>
+<article class="repo-card" id="c-oss-2026-12-05-forma">
+<div class="repo"><a href="https://github.com/wrong-nebula/forma" target="_blank" rel="noopener">wrong-nebula/forma ↗</a> <span class="badge ch-oss">当日推荐</span></div>
+<div class="t">Forma：给 AI Agent 用的纯 Rust 无头 Blender，1.7MB 二进制带 MCP</div><p>Forma 用纯 Rust 重写了无头 Blender 的建模、布尔运算和预览，做成约 1.7MB 的 CLI/WASM/MCP 工具，用声明式 Forma-Pipe 和语义选择器代替 bpy 脚本，默认严格检查网格是否封闭。作者用 12 个模型自测，通过率更高、token 少 3.49 倍。公开两天发了 5 版，社区报的 bug 当天就修。</p>
+<div class="kv"><span class="star"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>7,790</span><span class="tag">641 forks</span><span class="tag">GPL-3.0</span><span class="tag">Rust</span><span class="tag">最新发布 v0.4.5</span></div>
+<div class="kv"><span class="badge ch-oss">AI Agent</span><span class="badge ch-oss">MCP</span><span class="badge ch-oss">开发者工具</span><span class="badge ch-oss">3D 建模</span></div></article>
+<div class="prose"><p># Forma：给 AI Agent 用的纯 Rust「无头 Blender」，1.7MB 二进制，带 MCP</p><p><strong>今天为什么值得试：</strong> 项目 12 月 3 日凌晨才公开，两天内发了 v0.4.1→v0.4.5 共 5 版，已有 7790★。社区报来的布尔运算、导出、文档问题大多当天就修复合入。如果你让 Claude Code、Codex 或 Cursor 用 <code>bpy</code> 脚本建模时，经常遇到 Blender 启动慢、脚本出错、网格不封闭，它值得拿来直接对比一次。</p><p>仓库：https://github.com/wrong-nebula/forma</p><h2>它解决什么问题 / 适合谁</h2><p>Agent 想做 3D 零件或资产时，常见做法是在无头 Blender 里跑 <code>bpy</code> 脚本。这样要装 953MB 的桌面软件，脚本依赖顶点编号、很脆，产出的网格也常常不封闭。Forma 用纯 Rust 重写了这条链路，做成一个约 1.7MB 的原生程序（WASM 版约 0.8MB）。它提供声明式管道语言 Forma-Pipe（写法如 <code>box | bevel | shell | cut</code>）、默认严格检查封闭性的布尔运算、事务快照，以及不用 GPU 的预览渲染。适合让 Agent 做机械零件、3D 打印件、游戏道具白模的人，也适合在沙箱或边缘环境里生成 3D 的开发者。</p><h2>README 要点</h2><ul><li><strong>Forma-Pipe 语言：</strong> 用语义选择器（<code>top</code>、<code>sides</code>、<code>top_rim</code>、<code>vertical</code> 等）代替顶点编号。支持倒角、抽壳、Catmull-Clark 细分、loft、螺纹、扫掠、3D 文字、线性/环形阵列；<code>forma spec</code> 输出的语言参考只有约 485 token。</li><li><strong>几何检查：</strong> <code>--strict</code> 默认要求结果封闭、无非流形。提供 <code>clearance</code> 间隙、<code>section</code> 截面、<code>features</code> 壁厚/孔/对称性提取，以及 <code>forma lint</code> 工艺检查和零件接触关系图，Agent 可以据此自查。</li><li><strong>渲染与导出：</strong> 内置 4 视图 PNG 渲染（约 3ms），能出带尺寸标注的 SVG 图纸。导出 glb/obj/stl/3mf/step/svg，导入 glb/obj/stl。注意 STEP 只有平面拼接的实体，没有解析圆柱或 NURBS。</li><li><strong>接入 Agent：</strong> MCP 服务器只有 eval/inspect/tx/export 4 个工具，工具描述约 900 token，可以在一轮里完成求值和导出。另外还有 SKILL.md、AGENTS.md、llms.txt 和 GBNF 约束解码语法；npm 包 <code>forma-3d</code> 在 Node、Cloudflare Workers 和浏览器里都能跑。Release 还提供可在 ChatGPT 代码解释器这类断网沙箱里用的离线包。</li><li><strong>官方基准（自测）：</strong> 用 12 个模型对比 Blender 5.3 <code>bpy</code>，Pass@3 从 79.1% 提高到 95.5%，生成 token 少 3.49 倍，冷启动快约 80 倍，内存只有 6–14MB。</li></ul><h2>近期活跃证据</h2><ul><li><strong>Issues：</strong> 共 67 个、开放 27 个。最近的有布尔结果不封闭、iso 视图渲染镜像、MCP 回滚报错、毫米尺度体积显示为 0 等具体 bug，以及一篇用 bpy 脚本重做两个游戏资产的实测报告。#116（格构桅杆布尔）、#117（README 快速上手缺文件）当天 2–3 小时内修复并加了回归测试。也有个别玩笑帖和像推广的帖子。</li><li><strong>Release：</strong> 最新 v0.4.5（12-04 15:37 北京时间）合入了内核加速、MCP 合并 eval/export、增量 observe、lint、闭合布尔接缝、GLB 单位换算、半透明和自发光材质等改动，有 4 位新贡献者首次合入。v0.4.2 把许可证改为 GPL-3.0-or-later，和 Blender 保持一致。</li><li><strong>提交：</strong> 共 122 次，主力是作者 wrong-nebula（94 次），finalpantasy、onlinegill 等外部贡献者也在合 PR。最新一次在 12-05 02:39 北京时间，内容是 Clippy lint 和 WASM FFI 加固。PR 共 110 个、合并 43 个。</li></ul><h2>快速上手</h2><ol><li>免安装试跑：<code>npx -y forma-3d eval --strict --out flange.glb --render flange.png --draw flange.svg</code>，再用 heredoc 喂一段 README 里的法兰盘脚本，就能看到 glb、4 视图 PNG 和 SVG 图纸。</li><li>接入 Agent：在 MCP 配置里加 <code>&quot;forma&quot;: {&quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;,&quot;-p&quot;,&quot;forma-3d&quot;,&quot;forma-3d-mcp&quot;]}</code>，然后让 Agent 做一个带孔、带倒角的零件。</li><li>拿一个你以前用 bpy 做过的模型，让 Agent 用两种方式各做一次，对比轮数、token 和网格是否封闭。</li></ol><h2>风险与注意点</h2><ul><li><strong>非常新：</strong> 公开不到 3 天，基本靠作者一人主导，版本变化快，接口和行为可能随时变。</li><li><strong>基准是作者自测：</strong> 布尔运算和网格封闭性还有不少开放 bug，复杂模型要自己验证。</li><li><strong>能力有边界：</strong> 只做多边形网格建模，STEP 没有解析曲面，不能替代 Blender 的雕刻、动画和材质节点；.blend 导出要可选的 Blender 桥接。</li><li><strong>许可证：</strong> GPL-3.0-or-later，嵌入闭源产品要注意传染性。</li><li><strong>小心「让 Agent 去 curl 读安装文档」这类做法：</strong> README 推荐让 Agent 拉取远程 setup 文档后照做，最好先自己看一遍；加载外部文件时，可以用 <code>--no-fs</code> 或 <code>--allow-import-dir</code> 限制文件访问。</li></ul></div>
+<nav class="pager" aria-label="翻页"><span><a href="/daily/oss/2026-12-04/" rel="prev">← 12月4日</a></span><a href="/daily/oss/">开源 · 全部往期</a><span></span></nav></div>
+</main>
+<footer class="site-foot wrap">
+  <span>Peter 的每日雷达 · 新闻 08:30、产品 Idea 07:00、开源 10:00 每日更新（北京时间）· 信源每天多次更新</span>
+  <span><a href="/daily/news/">新闻</a> · <a href="/daily/idea/">产品 Idea</a> · <a href="/daily/oss/">开源</a> · <a href="https://tangwin.github.io/blog/">博客</a> · <a href="https://github.com/TangWin/daily">GitHub</a></span>
+</footer>
+<script src="/daily/assets/app.js" defer></script>
+</body>
+</html>
