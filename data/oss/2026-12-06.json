@@ -1,0 +1,40 @@
+{
+ "schema_version": 1,
+ "type": "oss",
+ "date": "2026-12-06",
+ "day": {},
+ "items": [
+  {
+   "id": "oss-2026-12-06-h3-ncnn-vulkan",
+   "date": "2026-12-06",
+   "type": "oss",
+   "rank": 1,
+   "title": "h3-ncnn-vulkan：不装 CUDA/PyTorch，用 Vulkan 在任意显卡上本地跑 MiniMax-H3 文生视频（带立体声）",
+   "summary": "ncnn 作者 nihui 用 ncnn+Vulkan 重写了 MiniMax-H3 的完整推理链路，打包成 13–20MB 的独立程序，在 AMD、NVIDIA、Intel 显卡和 Mac 上都能离线生成带立体声的视频，支持文生视频、首尾帧和多模态参考，可按显存预算把权重流式放到磁盘，还能叠加 LoRA。10 天发了 3 版，最新版在 RTX 3060 上比 stable-diffusion.cpp 快约 4.5 倍。缺点是模型约 128GB、很慢，多种显卡还有兼容问题。",
+   "url": "https://github.com/nihui/h3-ncnn-vulkan",
+   "tags": [
+    "模型",
+    "开发者工具",
+    "本地推理",
+    "视频生成"
+   ],
+   "raw_tags": [],
+   "score": 2110,
+   "score_label": "★ 2110",
+   "detail": {
+    "status": "picked",
+    "repo": "nihui/h3-ncnn-vulkan",
+    "homepage": null,
+    "stars": 2110,
+    "forks": 230,
+    "license": "Apache-2.0",
+    "language": "C++",
+    "latest_release": "20261205",
+    "runners_up": [],
+    "body_md": "# h3-ncnn-vulkan：不装 CUDA/PyTorch，用 Vulkan 在 A 卡、N 卡、Intel、Mac 上本地跑 MiniMax-H3 文生视频（带立体声）\n\n**今天为什么值得试：** 作者是 ncnn 的作者 nihui。项目 11-25 首发后 10 天出了 3 个预编译版本，最新 20261205 在 12-06 00:41（北京时间）发布，合入了全上下文 Vulkan Flash Attention：在 RTX 3060 上，832×480、124 帧时 DiT 每步 82.57 s，stable-diffusion.cpp（Vulkan）要 375.59 s。前两个版本合计下载约 1.8 万次。如果你想在没有 CUDA 的显卡上本地生成「画面+声音」一起出的视频，这是现在最省事的路线之一。\n\n仓库：https://github.com/nihui/h3-ncnn-vulkan\n\n## 它解决什么问题 / 适合谁\nMiniMax-H3 是能同时生成视频和立体声音轨的开源模型，官方方案通常要 PyTorch+CUDA 和大显存。h3-ncnn-vulkan 用腾讯 ncnn 把整条推理链路（文本编码器、DiT、视频/音频 VAE、WebM 编码）重写成一个独立可执行文件：只要有支持 Vulkan 的 GPU 和驱动，不需要 CUDA、PyTorch、Python，也不需要 FFmpeg。它会按 RAM/VRAM 预算把权重流式放到磁盘，所以 8–12GB 显存的卡也能跑。适合手上是 AMD/Intel 显卡或 Mac、想离线做 AI 视频的人，也适合研究 Vulkan 端侧推理的开发者。\n\n## README 要点\n- **三种工作流：** T2VA 文生视频+音频；FL2VA 用首帧/尾帧（可以串多个关键帧拼出更长视频，每段用一条 prompt）；Ref2VA 最多支持 9 张图、3 段视频、3 段音频做多模态参考，prompt 里用 `<Picture 1>`、`<Video 1>`、`<Audio 1>` 指代。\n- **精度与输出：** 文本编码器和 DiT 用 BF16，视觉和 VAE 用 FP32。分辨率是 32 的倍数（32–4096），每段 22–345 帧，24fps。`.webm` 输出 VP9+Opus，`.mkv` 输出无损 VP9 RGB 4:4:4 + FP32 PCM。\n- **显存规划：** `--ram-budget`/`--vram-budget`（0 表示自动）配合 `--estimate-memory`，不加载权重就能估算需求。README 的表格给的参考值：832×480、124 帧约需 1.4GB 内存 + 3.5GB 显存；1280×736、124 帧约需 6.6GB 显存；1080p、243 帧约需 26GB 显存。显存不够时权重会分页到 `H3_WEIGHT_TMPDIR`（需要几十 GB 的空闲磁盘）。\n- **加速选项：** `--rough-mode 1/2/3` 复用 K/V 换速度（可能改变动作和声音）；`--lora` 可叠加多个 LoRA，已适配 360 Orbit、Character Swap、Larry/Pika Turbo、pi-H3 2/4 步等；预计算的 modulation bank 可以拷到别的机器复用。\n- **平台：** Release 提供 Linux x86-64（glibc 2.28+）、macOS universal、Windows x86-64 三个 ZIP，每个约 13–20MB。也可以用 CMake 从源码编译，macOS 通过 MoltenVK 运行。\n\n## 近期活跃证据\n- **Issues：** 共 24 个 Issue，全部未关闭，大多是各种显卡的兼容报告，写得很细（带 minidump、显存采样）：RX 9070/R9700（RDNA4）加载文本编码器时崩溃、RX 7800 XT 输出马赛克、Intel Arc 输出绿屏、RADV 卡死、Mac M5 Pro 没用上矩阵单元等。nihui 回复得很勤：#10 在 12-03 15:56 复现了 RDNA4 崩溃，当天就提了 ncnn 补丁 PR #7364；#14 的 1080p 彩噪问题从回复到出修复版不到一天；量化（int8/fp8/int4）他明确说「正在做」。\n- **Release：** 已出 20261127、20261201、20261205 三版。说明只有一张图，具体改动要看 PR。PR #23 写明：全上下文 Flash Attention 让 RX 9060 XT 上 T2VA 每步从 51.15 s 降到 40.85 s，RTX 3060 从 101.46 s 降到 89.49 s，显存规划也重写了，在 H20 上验证过 1080p。\n- **提交：** 共 17 次提交，全部来自 nihui，方向集中在 DiT/注意力分块、显存规划、发布流水线。最新一次在 12-06 00:19（北京时间），新增约 5800 行，同时更新了 ncnn 子模块。\n\n## 快速上手\n1. 从 Releases 下载对应平台的 ZIP 并解压，在包根目录执行 `export PATH=\"$PWD:$PATH\"`。\n2. 下载 T2VA 所需模型（约 128GB）：`hf download nihui-szyl/h3-ncnn --local-dir models --include 'h3/LICENSE' 'h3/NOTICE' 'h3/processor/*' 'h3/text_encoder/*' ...`，完整 include 列表照 README 复制；国内可以走 ModelScope 镜像 `nihuisyzl/h3-ncnn`。\n3. 先估算显存：`h3-ncnn-vulkan --estimate-memory -p \"A red ceramic teapot slowly rotates on a pale oak table in daylight.\" -s 384,256 -f 56 -o teapot.webm`。确认可行后去掉 `--estimate-memory` 正式生成。想快一点可以加 pi-H3 4 步 LoRA。\n\n## 风险与注意点\n- **模型体积很大：** T2VA 约 128GB，加上 Ref2VA 再多约 70GB，全套约 206GB。权重分页还要几十 GB 临时盘，还会长时间读写磁盘（有用户反馈预加载要 7–22 分钟）。\n- **慢：** 即使是中端卡，每个 DiT 步也要几十到上百秒，50 步跑下来是小时级。要实用基本得配合 Turbo/pi-H3 少步 LoRA 或 rough mode。\n- **兼容性仍在打磨：** 目前所有 Issue 都没关，RDNA4、RDNA3、Intel 核显/Arc、部分 Linux RADV 机器都有崩溃、卡死或花屏报告；Mac 走 MoltenVK 非常慢。开工前先查一下 Issue 里有没有你的显卡。\n- **单人项目：** 只有 nihui 一个人在提交，Release 没有文字说明，接口和显存行为还在快速变化。\n- **许可证分两层：** 代码是 Apache-2.0，但 MiniMax-H3 权重及转换后的 ncnn 权重受 MiniMax H3 Community License 约束，商用前要读模型协议。\n",
+    "source_file": null,
+    "date_inferred": false
+   }
+  }
+ ]
+}
