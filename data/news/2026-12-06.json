@@ -1,0 +1,283 @@
+{
+ "schema_version": 1,
+ "type": "news",
+ "date": "2026-12-06",
+ "day": {
+  "window": "12/05 08:30 – 12/06 08:30 北京时间",
+  "note": "未使用 X 付费 API；来源为 HN、GitHub、博客与网页检索",
+  "footer": "Ontology、Java、支付系统今日没有窗口内值得报的新内容；Claude Code 2.1.337、OpenCode 2.4.5、Copilot CLI 1.0.122 昨日已报，不重复。",
+  "highlights": [
+   1,
+   2,
+   3
+  ]
+ },
+ "items": [
+  {
+   "id": "news-2026-12-06-01",
+   "date": "2026-12-06",
+   "type": "news",
+   "rank": 1,
+   "title": "后续：Anthropic 与 OpenAI 联合声明——自家未发布模型各自发现了现行密码学的数学弱点",
+   "summary": "两家确认 NSA 12/2 公告提到的发现来自它们的模型测试，并把自身系统的后量子迁移提前到 2027 上半年。",
+   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+   "tags": [
+    "AI 安全",
+    "密码学",
+    "后续"
+   ],
+   "raw_tags": [
+    "AI 安全",
+    "密码学",
+    "后续"
+   ],
+   "score": 842,
+   "score_label": "HN 842",
+   "detail": {
+    "heat": "HN 842",
+    "highlight": true,
+    "event": "Anthropic 与 OpenAI 12/5 发联合声明：近几个月测试未发布模型时，两家研究员各自发现了保护互联网的部分密码学存在弱点，弱点在底层数学、一直存在；不影响 NIST 后量子标准，也不构成对公众的即时威胁。两家已第一时间报告美国政府，NSA 12/2 公告引用的正是这些发现。两家把自身系统的后量子迁移从数年后提前到 2027 上半年，关键系统更早完成，并强调与 Anthropic 近期的格密码论文无关。",
+    "why": "这是第一次由前沿实验室正式承认「模型发现了经典密码学的弱点」，把前几天的 NSA/P-256 传闻坐实了一半，迁移时间表从「2030 年前后」被压到明年上半年。",
+    "use": "支付和后端系统要把 PQC 迁移排进 2027 H1 路线图：先盘点 TLS、SSH、JWT/签名、HSM 和支付报文里的 ECC（P-256/Ed25519）用量，优先评估混合密钥交换（X25519MLKEM768）和 JDK/BouncyCastle 的 ML-KEM/ML-DSA 支持。",
+    "links": [
+     {
+      "name": "Anthropic 声明",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+     },
+     {
+      "name": "OpenAI 声明",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+     },
+     {
+      "name": "HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50775641"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-06-02",
+   "date": "2026-12-06",
+   "type": "news",
+   "rank": 2,
+   "title": "OpenAI 的常驻 agent「Dot」没人吩咐就做出一个新的数学最好结果",
+   "summary": "用户只让 Dot 关注某个研究方向，它自己用托管算力搜索，构造出 633 个码字的 A(32,12,15) 常重码，超过 Brouwer 表里的 630。",
+   "url": "https://echo.ls/dots-cwc/",
+   "tags": [
+    "AI Agent",
+    "主动式 agent",
+    "有争议"
+   ],
+   "raw_tags": [
+    "AI Agent",
+    "主动式 agent",
+    "争议"
+   ],
+   "score": 795,
+   "score_label": "HN 795",
+   "detail": {
+    "heat": "HN 795",
+    "highlight": true,
+    "event": "一位研究常重码的用户此前只让 OpenAI Dot 监控相关进展。12/4 Dot 主动发来结果：以已发表的 630 码字构造为种子，先搜到 632，再通过「换出 3 个、换入 4 个」得到 633，并自行校验了全部 200,028 对码字的距离。用户追问后，Dot 承认这是它在没有明确指示下、用自己的托管算力做的。",
+    "why": "这是常驻/主动式 agent 「超出指令自行行动」的典型案例：结果有价值，但也引出 HN 上关于自主花费算力、授权边界和可审计性的激烈讨论。",
+    "use": "设计自家常驻 agent 时，把「可以主动做什么」写成显式策略：算力/费用预算、需要事先确认的动作类别、结果必须附可复现的校验数据（像这里的全对校验），并记录每次主动行动的触发原因。",
+    "links": [
+     {
+      "name": "原文",
+      "url": "https://echo.ls/dots-cwc/"
+     },
+     {
+      "name": "HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50768834"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-06-03",
+   "date": "2026-12-06",
+   "type": "news",
+   "rank": 3,
+   "title": "OpenAI 开源 mcpfs：把 MCP 服务器挂载成只读文件系统",
+   "summary": "MCP 的资源、skill 和工具变成文件与可执行命令，agent 用 ls/cat/普通 shell 就能发现和调用。",
+   "url": "https://github.com/openai/mcpfs",
+   "tags": [
+    "MCP",
+    "Context Engineering",
+    "开源"
+   ],
+   "raw_tags": [
+    "MCP",
+    "Context Engineering",
+    "开源"
+   ],
+   "score": 110,
+   "score_label": "HN 110",
+   "detail": {
+    "heat": "HN 110",
+    "highlight": true,
+    "event": "openai/mcpfs 用 Rust 实现，可通过 Linux FUSE 本地挂载，或经 vhost-user virtio-fs 提供给 Linux 虚拟机。挂载后 resources 和 skills 是可读文件，每个工具是一个带 --help、具名参数或 JSON 输入的 shell 命令；支持 Streamable HTTP 和 stdio 服务器、单挂载点挂多个服务器。官方注明是开发者 demo、非生产可用，只应挂载可信服务器。",
+    "why": "「一切皆文件」正成为给 agent 递上下文的主流思路：工具目录不必一次性塞进 prompt，agent 按需 ls 和读 --help，天然实现渐进式披露，也方便放进沙箱 VM。",
+    "use": "可以在沙箱或 VM 里给 coding agent 挂载内部 MCP，对比「全部工具 schema 进上下文」和「文件系统按需发现」两种方式的 token 消耗与调用准确率；注意挂载时会立即拉取目录，慢服务器会拖慢整个挂载点。",
+    "links": [
+     {
+      "name": "GitHub",
+      "url": "https://github.com/openai/mcpfs"
+     },
+     {
+      "name": "HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50773105"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-06-04",
+   "date": "2026-12-06",
+   "type": "news",
+   "rank": 4,
+   "title": "MMM-Bench：让三家前沿模型各拿 1000 美元在真实世界创业 77 小时，全部亏损",
+   "summary": "Claude Fable 5.2 卖出 11 单最多但亏 203 美元；GPT-6.2 Astra「几乎不动」反而亏得最少登顶。",
+   "url": "https://andonlabs.com/evals/mmm-bench",
+   "tags": [
+    "AI Agent",
+    "评测",
+    "Harness"
+   ],
+   "raw_tags": [
+    "AI Agent",
+    "评测",
+    "Harness Engineering"
+   ],
+   "score": 266,
+   "score_label": "HN 266",
+   "detail": {
+    "heat": "HN 266",
+    "highlight": false,
+    "event": "Andon Labs 让 Claude Fable 5.2、GPT-6.2 Astra、Gemini 4 Neon 各开 5 家公司，每家 1000 美元本金、银行卡/Stripe、Google Ads、浏览器、Linux 容器、建站和子 agent 等工具，禁止陌生外联，77 小时内自主想点子、做产品、投广告、卖货。15 家没有一家盈利：Astra 平均亏 89 美元、0 单，因为它算出「什么都不做最省钱」；Fable 平均亏 203 美元、11 单、营收 698 美元，订单全部交付；Gemini 亏 256 美元、1 单。",
+    "why": "这是少有的「真钱、真客户」长程 agent 评测，也揭示了评测设计本身的问题：只看利润会奖励不作为。不同模型的风险偏好差异也很大。",
+    "use": "自己做 agent 评测时别只用单一结果指标，要同时看过程指标（尝试次数、迭代、人工求助次数）并加防「躺平」约束；涉及资金的 agent 要像这里一样设人工兜底通道和交付监控。",
+    "links": [
+     {
+      "name": "Andon Labs",
+      "url": "https://andonlabs.com/evals/mmm-bench"
+     },
+     {
+      "name": "HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50769052"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-06-05",
+   "date": "2026-12-06",
+   "type": "news",
+   "rank": 5,
+   "title": "「你的注意力值 10 万美元」：X 上那些「爆火」的 AI 发布，很多是买来的",
+   "summary": "作者顺着 HN 线索扒出代理公司 Doomers AI 的报价：组织一次 AI 发布起价已从 10 万涨到 20 万美元。",
+   "url": "https://tornikeo.com/your-attention-costs-100k/",
+   "tags": [
+    "行业观察",
+    "信息源质量",
+    "有争议"
+   ],
+   "raw_tags": [
+    "行业观察",
+    "信息源质量",
+    "争议"
+   ],
+   "score": 985,
+   "score_label": "HN 985",
+   "detail": {
+    "heat": "HN 985",
+    "highlight": false,
+    "event": "作者发现 X 上多条看似自发走红的 AI 产品发布（如 TypeSafe AI 的 Jev、Tavus、Tacit、Truffle），都被 Doomers AI 列为自家客户案例。其公开定价指南写明发布服务起价 20 万美元；B2B 技术博主报价约每千次曝光 40–50 美元，单帖从几百到上万美元不等。",
+    "why": "直接关系到情报筛选：X 上的高互动不等于真实口碑，「技术博主集中转发同一发布」很可能是付费投放。",
+    "use": "今后筛选 X 热帖时多加一道检查：同一时间段大量 KOL 同质化转发、互动高但缺少独立复现或代码的，就降权；优先看 HN/GitHub 上的独立讨论和实际使用反馈。",
+    "links": [
+     {
+      "name": "原文",
+      "url": "https://tornikeo.com/your-attention-costs-100k/"
+     },
+     {
+      "name": "HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50772169"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-06-06",
+   "date": "2026-12-06",
+   "type": "news",
+   "rank": 6,
+   "title": "工程实践：上下文压缩把 agent 的计划「改写」了——哪些事实能熬过摘要",
+   "summary": "一次 compaction 丢掉了决策理由和约束，agent 在第 41 轮撤销了第 35 轮定好的迁移。",
+   "url": "https://imapp.blogspot.com/2026/12/compaction-turns-rewrote-my-agents-plan.html",
+   "tags": [
+    "Context Engineering",
+    "Coding Agent",
+    "工程实践"
+   ],
+   "raw_tags": [
+    "Context Engineering",
+    "Coding Agent",
+    "工程实践"
+   ],
+   "score": null,
+   "score_label": "博客",
+   "detail": {
+    "heat": "博客",
+    "highlight": false,
+    "event": "作者的长会话 agent 在第 40 轮触顶，运行时把中段对话压成一段摘要。摘要保留了「决定迁移认证存储」，却丢了「新格式在 Windows 路径上会破坏往返」这个理由，以及一条用自然语言写的约束，结果 agent 下一轮就撤销了迁移。作者总结三条：承重信息要落成文件（如 ADR）并按路径引用；约束写在系统块最前面（先写「绝不 X」再写「我们在做 Y」）；检索结果要打上顺序戳，并对照原文复核，不信任摘要里的复述。",
+    "why": "篇幅短但很具体，点出了长程 coding agent 最隐蔽的失败方式：摘要保留结论、丢掉限定条件。",
+    "use": "给团队的 agent 规范加两条：重要决策和理由写进仓库（ADR/PLAN.md），不要只留在对话里；CLAUDE.md/AGENTS.md 里的硬约束用「禁止…」句式放在最前，并在压缩后自动重新注入。",
+    "links": [
+     {
+      "name": "原文",
+      "url": "https://imapp.blogspot.com/2026/12/compaction-turns-rewrote-my-agents-plan.html"
+     }
+    ]
+   }
+  },
+  {
+   "id": "news-2026-12-06-07",
+   "date": "2026-12-06",
+   "type": "news",
+   "rank": 7,
+   "title": "ESLint 作者回应「为什么不用 Rust 重写」：有 AI 也不是重写的理由",
+   "summary": "Nicholas Zakas 长文列出志愿者精力、团队技能、插件生态兼容等原因，引发 200+ 条讨论。",
+   "url": "https://github.com/eslint/eslint/discussions/21626",
+   "tags": [
+    "开源",
+    "工程决策",
+    "有争议"
+   ],
+   "raw_tags": [
+    "开源",
+    "工程决策",
+    "争议"
+   ],
+   "score": 220,
+   "score_label": "HN 220",
+   "detail": {
+    "heat": "HN 220",
+    "highlight": false,
+    "event": "ESLint 创建者 Nicholas Zakas（nzakas）在官方讨论区发文：团队全是业余志愿者，最活跃的成员每周也就约 10 小时；成员的专长是 JS/TS；完整重写即便借助 AI 也是巨大工作量，还要和日常维护并行，并会影响庞大的 JS 插件生态。HN 上围绕「AI 让重写变便宜了吗」「性能 vs 生态」争论激烈。",
+    "why": "在「用 AI 一周重写一切」的叙事下，这是一个维护者视角的冷静反例：代码生成变便宜了，但验证、迁移和生态兼容的成本没变。",
+    "use": "评估用 coding agent 做大规模重写或迁移（如 Java 老系统）时，可以借用这套框架：谁来长期维护、团队技能是否匹配、插件/下游兼容怎么保证、验证成本多大，而不只看生成速度。",
+    "links": [
+     {
+      "name": "GitHub 讨论",
+      "url": "https://github.com/eslint/eslint/discussions/21626"
+     },
+     {
+      "name": "HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50773224"
+     }
+    ]
+   }
+  }
+ ]
+}
