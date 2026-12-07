@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "type": "oss",
+  "date": "2026-12-07",
+  "day": {},
+  "items": [
+    {
+      "id": "oss-2026-12-07-opengame",
+      "date": "2026-12-07",
+      "type": "oss",
+      "rank": 1,
+      "title": "OpenGame：让你的编程 Agent 从模板改出能玩、经过自动测试的 3D 小游戏和试玩广告",
+      "summary": "OpenDesign 团队开源的游戏 Agent 工具包，通过本地 MCP 和 Skill 接入 Claude Code、Codex、DeepSeek Harness 等 22 种 Agent。自带 25 个可玩的 HTML5/Three.js 模板，Agent 改完游戏要先过逻辑校验、三档平衡模拟和无头 Chrome 试玩，再自动出封面和预告片，可导出小游戏平台包和 9 个广告网络的试玩广告。12 天拿到约 5800★，近 7 天 222 次提交。缺点是没有正式版本、有商业导流，Issue 基本没人回复。",
+      "url": "https://github.com/nexu-io/opengame",
+      "tags": [
+        "AI Agent",
+        "Coding Agent",
+        "MCP",
+        "开发者工具",
+        "游戏开发"
+      ],
+      "raw_tags": [],
+      "score": 5838,
+      "score_label": "★ 5838",
+      "detail": {
+        "status": "picked",
+        "repo": "nexu-io/opengame",
+        "homepage": null,
+        "stars": 5838,
+        "forks": 892,
+        "license": "Apache-2.0",
+        "language": "TypeScript",
+        "latest_release": null,
+        "runners_up": [],
+        "body_md": "# OpenGame：把 Claude Code / Codex / DeepSeek Harness 变成「游戏工作室」，从模板改出能玩、经过自动测试的 3D 小游戏和试玩广告\n\n**今天为什么值得试：** OpenGame 是 OpenDesign 团队（nexu-io）开源的游戏 Agent 工具包。它通过本地 MCP 和 Skill 接入你已经在用的编程 Agent，自带 25 个能直接玩、源码完整的 HTML5/Three.js 游戏模板。Agent 改完游戏后，会先跑逻辑校验、三档平衡模拟和无头 Chrome 试玩，再生成封面和预告片，不是写完代码就交差。项目 11-25 建库，12 天拿到约 5800★、890 fork，主线已合入约 350 个 PR，12-06 21:07（北京时间）还在合入新功能。\n\n仓库：https://github.com/nexu-io/opengame\n\n## 它解决什么问题 / 适合谁\n让 Agent 从空白提示词直接写出一个好玩、不崩的游戏，成功率很低。OpenGame 的思路是「游戏即代码」：先给出已验证的玩法工程（确定性的 `logic.js`、操控、胜负规则），再让 Agent 只换题材、角色、美术和音乐，并用固定的测试步骤把关。适合想用 AI 快速做 H5/小程序小游戏、9:16 试玩广告或 Three.js 原型的独立开发者、做投放素材的团队，也适合想看「Agent + 自动 QA」怎么落地的开发者。\n\n## README 要点\n- **接入方式（BYOA）：** 支持 22 种本地 Agent（DeepSeek TUI/Harness、Claude Code、Codex、Cursor、Gemini CLI、WorkBuddy 等）。用 `npx skills add https://github.com/nexu-io/opengame/tree/skills --skill opengame` 安装入口 Skill，或者手动配置 stdio MCP：`node --experimental-strip-types /path/opengame/mcp.ts`，并设置 `MOTION_DATA_DIR`（放在仓库外，游戏、素材和密钥都存在这里）。Codex 可以直接运行 `bash scripts/install-motion.command`。\n- **12 个 `openmotion_game_*` MCP 工具：** create、read/write_files、validate（检查 `index.html` 和 CDN 策略，并跑 50 tick 冒烟测试）、simulate（三档确定性模拟：reference 必须能赢，weak 要吃力，idle 要输）、playtest（无头 Chrome 1–4 个客户端，模拟真实键鼠和触控，检查 390×844 移动布局、控制台无报错）、capture_cover、trailer（录 3 段实机画面，合成约 19 秒的 MP4）、publish 等。另附 18 本游戏工程手册（3C、手感、2D/3D 动画、试玩广告规范、质量门槛）。\n- **25 个内置模板：** 3D 赛艇、体素塔防、赛博跑酷、FPS、视觉小说、恐怖逃脱，以及 9:16 的门数跑酷、拔针解谜、.io 吞噬等爆款玩法。可以在 Game Studio 里一键 Remix，也可以让 Agent 按提示词换皮。\n- **多模态素材（BYOK）：** Model Gateway 可接图像、音乐、配音和视频模型，用你自己的 Key。没配 Key 时用程序化 Canvas/SVG、Web Audio 和 Three.js 兜底。\n- **发布：** 可以打包到本地商店、生成云端分享链接，导出微信/抖音/QQ 小游戏、TapTap（通过官方 CLI）、小红书、Telegram、itch.io，或者给 AppLovin、Meta、TikTok/Pangle 等 9 个广告网络导出 MRAID 试玩广告。\n\n## 近期活跃证据\n- **Issues：** 只有 7 个 Issue（1 个关闭）。报告质量不错，比如 #482 指出以 root 运行时无头浏览器不会退回 `--no-sandbox`，#479 指出 Codex 长会话恢复超过 8M 字符就断连。但这些 Issue 评论数都是 0，官方没有在 Issue 里回复；对应的修复 PR（#485、#481/#489）由社区提交，截至今天仍未合入。另有 #471 中文用户反馈「无法登录 OpenDesign」。\n- **Release：** 没有 GitHub Release，也没有 tag。CHANGELOG 沿用上游 OpenMotion 的「Unreleased」草稿，本仓库还没有正式版本号，只能跟着 main 分支用。\n- **提交：** 主线共 368 次提交，近 7 天 222 次。来自 16 位贡献者，其中团队机器人 open-design-crew[bot] 96 次、mason6662333 58 次、huihui-crypto 55 次。共 491 个 PR，已合并约 351 个、开放 124 个。最近的方向是统一 `@opengame/sdk`、广告位 schema 和 AST lint、Playgama/SUD 平台导出、离线 3D 生成和 3D 道具库。最新一次提交在 12-06 21:07（北京时间）。\n\n## 快速上手\n1. 准备 Git、Git LFS 和 Node.js 22.18+。克隆时跳过 LFS 大文件：`git -c filter.lfs.process= -c filter.lfs.smudge= -c filter.lfs.required=false clone --depth 1 --branch main https://github.com/nexu-io/opengame.git && cd opengame && git lfs install --local --skip-smudge`。\n2. 运行 `npm ci && npm run build:studio && npm start`，打开 Game Studio 先玩一下离线可用的 Tidebreaker。\n3. 在 Claude Code/Codex 里接好 MCP（或运行 `npx skills add …`），然后发一句：「Use openmotion-game to remix \"Lantern Hop\" into a cyberpunk cat runner… then validate, playtest, and capture a cover」，看它能不能走完校验、模拟和试玩的闭环。\n\n## 风险与注意点\n- **有商业导流：** README 里有大量 OpenDesign Go 订阅、黑五促销和 UTM 链接，部分模型和云分享要登录 OpenDesign 账号（#471 就是登录失败）。纯本地加自带 Key 也能跑，但要留意哪些功能其实依赖云端。\n- **很新，也没有版本号：** 建库不到两周，没有 Release，主线一天几十个 PR，接口在变（MCP 已开始改到 15 工具的 `opendesign_*` Kernel v2，同时兼容旧的 `openmotion_game_*`）。\n- **维护者对 Issue 响应弱：** Issue 基本没有官方回复，社区修复 PR 积压（124 个开放）。合并的多半是团队和机器人自己的 PR。\n- **仓库体积大：** GitHub 统计约 1.7GB，模板素材走 LFS，首次玩或 Remix 某个模板时才下载。Linux 容器以 root 运行时，playtest/封面截图目前会失败（#482）。\n- **「$100K 游戏」是营销口号：** 内置模板和导出都是 H5/Canvas/Three.js 小游戏，README 里说的 Unity/Unreal 更像定位口号。各平台上架、广告网络审核和素材版权（第三方模型生成的图、音乐）都需要自己把关。\n",
+        "source_file": null,
+        "date_inferred": false
+      }
+    }
+  ]
+}
